@@ -97,8 +97,16 @@ function renderCover(game) {
     </div>`;
 }
 
+// Câu hiện lên khi rê chuột vào thẻ: lấy phần giới thiệu, game chưa có giới thiệu thì ghép từ thể loại và tác giả
+function cardTeaser(game) {
+  if (game.intro) return game.intro;
+  const categories = game.categories.map((id) => CATEGORIES[id].name.toLowerCase()).join(", ");
+  return game.designer ? `Thể loại ${categories} · Tác giả ${game.designer}` : `Thể loại ${categories}`;
+}
+
 // Thẻ game ở trang chủ và trang Khám phá.
-// Giữ cấu trúc .card > .card-inner > .card-front / .card-back để gắn hiệu ứng hover.
+// Hover: ảnh phóng chậm, phía dưới trượt lên câu giới thiệu (CSS ở style.css, mục "Lưới thẻ game").
+// Giữ cấu trúc .card > .card-inner > .card-front / .card-back.
 function renderCard(game) {
   const level = difficultyLevel(game.weight);
   return `
@@ -112,6 +120,10 @@ function renderCard(game) {
               <p class="lux-card-rating">★ ${orDash(game.rating)}</p>
               <h3 class="lux-card-title">${game.nameVi || game.name}</h3>
               <p class="lux-card-meta">${formatRange(game.players)} người · ${formatTime(game.time)} · ${level.label}</p>
+              <div class="lux-card-more"><div>
+                <p>${cardTeaser(game)}</p>
+                <span>Xem chi tiết →</span>
+              </div></div>
             </div>
           </div>
           <div class="card-back" aria-hidden="true"></div>
@@ -137,6 +149,26 @@ function setupHeader() {
   window.addEventListener("scroll", update, { passive: true });
 }
 
+// ===== Nền sáng / tối =====
+
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const button = document.getElementById("theme-toggle");
+  button.textContent = dark ? "☀️" : "🌙";
+  button.setAttribute("aria-label", dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối");
+}
+
+function setupTheme() {
+  if (!document.getElementById("theme-toggle")) return;
+  updateThemeButton();
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+    updateThemeButton();
+  });
+}
+
 // Nút menu trên điện thoại
 function setupMenu() {
   const button = document.querySelector(".menu-toggle");
@@ -151,6 +183,7 @@ function setupMenu() {
 document.addEventListener("DOMContentLoaded", () => {
   setupMenu();
   setupHeader();
+  setupTheme();
 
   document.querySelectorAll("[data-stat]").forEach((el) => {
     el.textContent = STATS[el.dataset.stat]();

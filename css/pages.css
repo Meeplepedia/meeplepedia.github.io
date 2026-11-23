@@ -45,8 +45,10 @@
 .lux-page-title {
   margin: 0 0 14px;
   font-family: "Playfair Display", serif;
-  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   line-height: 1.1;
 }
 
@@ -267,7 +269,7 @@
   padding: 36px 32px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(10, 15, 26, 0.5);
+  background: color-mix(in srgb, var(--ink) 50%, transparent);
   transition: border-color 0.4s var(--ease), transform 0.4s var(--ease);
 }
 
@@ -291,7 +293,7 @@
   margin: 0 0 10px;
   font-family: "Playfair Display", serif;
   font-size: 1.35rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .lux-features p,
@@ -327,7 +329,7 @@
 .lux-team p {
   margin: 0;
   font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mist);
 }

@@ -41,7 +41,12 @@ docs/               file Excel danh sách game, slide báo cáo
 
 ## Nhóm thực hiện
 
-Thiên Bảo (trưởng nhóm) · An Bình · Phúc Bảo · Yến Nhi
+| Thành viên | Phụ trách |
+|---|---|
+| Trần Lê Thiên Bảo | Trưởng nhóm · Tính năng |
+| Huỳnh An Bình | Giao diện · Hình ảnh |
+| Nguyễn Hồ Phúc Bảo | Tính năng · Luật chơi |
+| Phạm Ngọc Yến Nhi | Hình ảnh · Luật chơi · Tính năng |
 
 ## Ghi nguồn
 

@@ -263,27 +263,7 @@ function idFromUrl() {
   return new URLSearchParams(window.location.search).get("id") || GAMES[0].id;
 }
 
-// ===== Nền sáng / tối =====
-
-function updateThemeButton() {
-  const dark = document.documentElement.dataset.theme === "dark";
-  const button = document.getElementById("theme-toggle");
-  button.textContent = dark ? "☀️" : "🌙";
-  button.setAttribute("aria-label", dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối");
-}
-
-function setupTheme() {
-  updateThemeButton();
-  document.getElementById("theme-toggle").addEventListener("click", () => {
-    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("theme", theme); } catch (e) {}
-    updateThemeButton();
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
-  setupTheme();
   selectGame(idFromUrl(), false);
   renderGameList("");
 

@@ -147,7 +147,38 @@ function render() {
     activeCol.innerHTML = `Bộ sưu tập: <strong>${collection.title}</strong>
       <button type="button" class="lux-chip-close" id="clear-col" aria-label="Bỏ lọc bộ sưu tập">✕</button>`;
   }
+  renderPageMode();
   writeUrl();
+}
+
+// Bật lọc "tủ game" thì trang trở thành "Tủ game của tôi": đổi tiêu đề, đường dẫn, tên tab và mục menu đang chọn
+const PAGE_MODES = {
+  explore: {
+    crumb: "Khám phá",
+    title: 'Khám phá <span class="metal-text">board game</span>',
+    text: "Lọc theo số người, thời gian và độ khó để tìm đúng game cho buổi chơi tối nay.",
+    tab: "Khám phá | MeeplePedia",
+    nav: "games.html"
+  },
+  shelf: {
+    crumb: "Tủ game",
+    title: 'Tủ game <span class="metal-text">của tôi</span>',
+    text: "Những game bạn đã lưu. Bỏ chọn \"Chỉ game trong tủ của tôi\" ở bộ lọc để xem toàn bộ game.",
+    tab: "Tủ game của tôi | MeeplePedia",
+    nav: "games.html?saved=1"
+  }
+};
+
+function renderPageMode() {
+  const mode = PAGE_MODES[state.saved ? "shelf" : "explore"];
+  document.getElementById("crumb-current").textContent = mode.crumb;
+  document.getElementById("page-title").innerHTML = mode.title;
+  document.getElementById("page-text").textContent = mode.text;
+  document.title = mode.tab;
+  document.querySelectorAll(".site-nav a").forEach((link) => {
+    if (link.getAttribute("href") === mode.nav) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
 }
 
 function update() {

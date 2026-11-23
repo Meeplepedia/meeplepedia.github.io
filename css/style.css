@@ -1,13 +1,14 @@
 /* ===== MeeplePedia: CSS dùng chung cho mọi trang + trang chủ (index.html) =====
    Nền xanh than, chữ và viền ánh vàng champagne, tiêu đề chữ có chân (Playfair Display).
-   Trang Khám phá, Giới thiệu nạp thêm css/pages.css; trang chi tiết nạp thêm css/game.css. */
+   Trang Khám phá, Giới thiệu nạp thêm css/pages.css; trang chi tiết nạp thêm css/game.css.
+   Nền sáng/tối: <html data-theme="light|dark">, đổi bằng nút ☀️/🌙 ở header (js/main.js). */
 
 :root {
   --ink: #0a0f1a;            /* xanh than gần đen */
   --ink-2: #111a2b;
   --ink-3: #1a2539;
   --pearl: #ece6da;          /* chữ chính, trắng ngà */
-  --mist: #9aa3b2;           /* chữ phụ, xám bạc */
+  --mist: #b4bcc9;           /* chữ phụ, xám bạc */
   --gold: #c9a45c;
   --gold-light: #f3e2b3;
   --gold-dark: #8a6a2f;
@@ -16,6 +17,35 @@
   --radius: 4px;
   --header-h: 76px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+/* ===== Nền sáng: trắng ngà, chữ xanh than, nhấn vàng đậm ===== */
+:root[data-theme="light"] {
+  --ink: #f6f1e7;
+  --ink-2: #efe7d8;
+  --ink-3: #fffdf8;
+  --pearl: #1a2030;
+  --mist: #4a463f;
+  --gold: #8f6d2e;
+  --gold-light: #6e5220;
+  --metal: linear-gradient(110deg, #5e4618 0%, #8a6a2f 25%, #b8913f 35%, #6e5424 50%, #9a7634 70%, #5e4618 100%);
+  --line: rgba(138, 106, 47, 0.32);
+  color-scheme: light;
+}
+
+/* Header, ảnh hero, ảnh bộ sưu tập, thẻ game, footer luôn tối vì chữ sáng nằm trên ảnh */
+:root[data-theme="light"] :is(.lux-header, .lux-hero, .lux-page-hero, .lux-collection, .lux-card, .lux-footer) {
+  --ink: #0a0f1a;
+  --ink-2: #111a2b;
+  --ink-3: #1a2539;
+  --pearl: #ece6da;
+  --mist: #b4bcc9;
+  --gold: #c9a45c;
+  --gold-light: #f3e2b3;
+  --metal: linear-gradient(110deg, #8a6a2f 0%, #d9bd7e 22%, #fff4d6 32%, #c9a45c 48%, #f1dca5 68%, #8a6a2f 100%);
+  --line: rgba(201, 164, 92, 0.35);
+  color: var(--pearl);
 }
 
 * { box-sizing: border-box; }
@@ -23,7 +53,7 @@
 body {
   margin: 0;
   font-family: "Be Vietnam Pro", system-ui, sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--pearl);
   background: var(--ink);
@@ -190,15 +220,36 @@ img { display: block; max-width: 100%; }
   text-decoration: none;
 }
 
+/* Logo: meeple vàng ánh kim, có vệt sáng chạy qua và đốm sao lấp lánh */
 .lux-logo-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--gold-light);
-  font-size: 1.1rem;
+  width: 42px;
+  height: 42px;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(201, 164, 92, 0.35));
+  transition: transform 0.4s var(--ease);
+}
+
+.lux-logo:hover .lux-logo-mark { transform: rotate(-8deg) scale(1.08); }
+
+.meeple-shine { animation: meeple-shine 4.5s ease-in-out infinite; }
+
+@keyframes meeple-shine {
+  0%, 50% { transform: translateX(0); }
+  100% { transform: translateX(150px); }
+}
+
+.meeple-spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meeple-twinkle 3s ease-in-out infinite;
+}
+
+.meeple-spark-2 { animation-delay: 1.5s; }
+
+@keyframes meeple-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
 }
 
 .site-nav { display: flex; gap: 36px; }
@@ -232,6 +283,23 @@ img { display: block; max-width: 100%; }
 .site-nav a[aria-current="page"]::after { transform: scaleX(1); }
 
 .site-nav a[aria-current="page"] { color: var(--gold-light); }
+
+.lux-header-right { display: flex; align-items: center; gap: 28px; }
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { border-color: var(--gold); }
+
+.theme-toggle:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
 .menu-toggle {
   display: none;
@@ -286,7 +354,7 @@ img { display: block; max-width: 100%; }
   margin: 0 0 20px;
   font-family: "Playfair Display", serif;
   font-size: clamp(2.6rem, 6.5vw, 5.2rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.08;
 }
 
@@ -382,8 +450,10 @@ img { display: block; max-width: 100%; }
 .lux-section-title {
   margin: 0;
   font-family: "Playfair Display", serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 600;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .lux-center { margin: 56px 0 0; text-align: center; }
@@ -443,8 +513,10 @@ img { display: block; max-width: 100%; }
 .lux-collection h3 {
   margin: 0 0 6px;
   font-family: "Playfair Display", serif;
-  font-size: 1.7rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .lux-collection-text p:last-child { margin: 0; color: var(--mist); }
@@ -472,9 +544,12 @@ img { display: block; max-width: 100%; }
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 
+/* Hover "ảnh phóng chậm + thông tin trượt lên":
+   ảnh phủ cả thẻ, chữ nằm trên lớp phủ tối ở đáy; hover thì ảnh phóng to và câu giới thiệu trượt lên */
 .lux-card .card-front {
   position: relative;
-  height: 100%;
+  aspect-ratio: 3 / 4.4;
+  max-width: 100%;
   border-radius: var(--radius);
   background: var(--ink-3);
   overflow: hidden;
@@ -482,27 +557,11 @@ img { display: block; max-width: 100%; }
 
 .lux-card .card-back { display: none; }
 
-/* Vệt sáng lướt qua khi hover */
-.lux-card .card-front::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 244, 214, 0.28) 50%, transparent 65%);
-  transform: translateX(-120%);
-  pointer-events: none;
-}
-
-.lux-card-link:hover .card-inner {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--gold);
-}
-
-.lux-card-link:hover .card-front::after { transform: translateX(120%); transition: transform 0.9s var(--ease); }
-
 .lux-card .cover {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
+  transition: transform 1.4s var(--ease), filter 0.6s var(--ease);
 }
 
 .lux-card .cover-placeholder {
@@ -514,7 +573,49 @@ img { display: block; max-width: 100%; }
 
 .lux-card .cover-name { display: none; }
 
-.lux-card-body { padding: 18px 18px 20px; }
+.lux-card-body {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 64px 18px 18px;
+  background: linear-gradient(0deg, rgba(10, 15, 26, 0.97) 40%, rgba(10, 15, 26, 0.6) 72%, transparent);
+}
+
+/* Phần trượt lên: hàng lưới cao 0 rồi mở ra 1fr */
+.lux-card-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--ease), opacity 0.5s var(--ease);
+}
+
+.lux-card-more > div { overflow: hidden; }
+
+.lux-card-more p {
+  display: -webkit-box;
+  margin: 10px 0 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--pearl);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.lux-card-more span {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.lux-card-link:is(:hover, :focus-visible) .card-inner { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--gold); }
+
+.lux-card-link:is(:hover, :focus-visible) .cover { transform: scale(1.1); filter: saturate(1.15); }
+
+.lux-card-link:is(:hover, :focus-visible) .lux-card-more { grid-template-rows: 1fr; opacity: 1; }
 
 .lux-card-rating {
   margin: 0 0 4px;
@@ -528,14 +629,14 @@ img { display: block; max-width: 100%; }
   margin: 0 0 6px;
   font-family: "Playfair Display", serif;
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.lux-card-meta { margin: 0; font-size: 0.8rem; color: var(--mist); }
+.lux-card-meta { margin: 0; font-size: 0.82rem; color: color-mix(in srgb, var(--pearl) 82%, transparent); }
 
 /* Thể loại: huy chương tròn viền kim loại */
 .lux-categories {
@@ -645,6 +746,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 720px) {
   .lux-container { padding: 0 16px; }
 
+  .lux-header-right { gap: 12px; }
+
   .menu-toggle { display: block; }
 
   .site-nav {
@@ -678,7 +781,7 @@ img { display: block; max-width: 100%; }
 
   .lux-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
-  .lux-card-body { padding: 12px; }
+  .lux-card-body { padding: 48px 12px 12px; }
 
   .lux-card-title { font-size: 1rem; }
 
@@ -687,8 +790,12 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .metal-text { animation: none; }
+  .meeple-shine,
+  .meeple-spark { animation: none; }
   .lux-hero-slides img,
   .lux-card .card-inner,
+  .lux-card .cover,
+  .lux-card-more,
   .lux-collection img { transition: none; }
 }
 
@@ -721,3 +828,71 @@ img { display: block; max-width: 100%; }
 }
 
 .lux-shelf-empty strong { color: var(--gold-light); font-weight: 600; }
+
+/* ===== Ánh sáng chạy =====
+   Tiêu đề: một dải sáng vàng lướt qua chữ, khoảng 6 giây một lần.
+   Nút: khi rê chuột, một vệt sáng vàng chạy vòng quanh viền (giống viền thẻ chạy vòng). */
+.lux-hero-title,
+.lux-page-title,
+.lux-section-title,
+.lux-collection h3 {
+  background: linear-gradient(110deg, var(--pearl) 0%, var(--pearl) 42%, var(--gold) 47%, var(--gold-light) 50%, var(--gold) 53%, var(--pearl) 58%, var(--pearl) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shine 6s ease-in-out infinite;
+}
+
+@keyframes text-shine {
+  0%, 40% { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:is(.lux-btn, .theme-toggle, .shelf-btn, .panel-close, .list-toggle) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Vòng sáng: gradient hình nón xoay, mask chỉ chừa lại phần viền */
+:is(.lux-btn, .theme-toggle, .shelf-btn, .panel-close, .list-toggle)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg 240deg, #8a6a2f 280deg, #fff4d6 325deg, #c9a45c 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+  animation: beam-spin 2.2s linear infinite paused;
+}
+
+:is(.lux-btn, .theme-toggle, .shelf-btn, .panel-close, .list-toggle):is(:hover, :focus-visible) {
+  box-shadow: 0 0 18px rgba(201, 164, 92, 0.3);
+}
+
+:is(.lux-btn, .theme-toggle, .shelf-btn, .panel-close, .list-toggle):is(:hover, :focus-visible)::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-hero-title,
+  .lux-page-title,
+  .lux-section-title,
+  .lux-collection h3 { animation: none; }
+  :is(.lux-btn, .theme-toggle, .shelf-btn, .panel-close, .list-toggle)::after { animation: none; }
+}
