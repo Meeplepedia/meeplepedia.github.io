@@ -218,4 +218,8 @@ document.addEventListener("DOMContentLoaded", () => {
     state.col = "";
     render();
   });
+
+  window.addEventListener("meeplepedia:shelfchange", () => {
+    if (state.saved) render();
+  });
 });

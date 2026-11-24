@@ -69,6 +69,21 @@ function isSaved(id) {
   return getShelf().includes(id);
 }
 
+function syncCardSavedBadges(id, saved) {
+  document.querySelectorAll(`.lux-card[data-game-id="${CSS.escape(id)}"] .card-front`).forEach((front) => {
+    const existing = front.querySelector(".lux-card-saved");
+    if (saved && !existing) {
+      const badge = document.createElement("span");
+      badge.className = "lux-card-saved";
+      badge.title = "Có trong tủ game của bạn";
+      badge.textContent = "♥";
+      front.appendChild(badge);
+    } else if (!saved && existing) {
+      existing.remove();
+    }
+  });
+}
+
 // Lưu hoặc bỏ lưu một game; trả về true nếu game vừa được lưu
 function toggleSaved(id) {
   const shelf = getShelf();
@@ -76,7 +91,10 @@ function toggleSaved(id) {
   if (index === -1) shelf.unshift(id);
   else shelf.splice(index, 1);
   try { localStorage.setItem(SHELF_KEY, JSON.stringify(shelf)); } catch (e) {}
-  return index === -1;
+  const saved = index === -1;
+  syncCardSavedBadges(id, saved);
+  window.dispatchEvent(new CustomEvent("meeplepedia:shelfchange", { detail: { id, saved } }));
+  return saved;
 }
 
 // Game trong tủ, game lưu sau cùng đứng đầu
@@ -97,6 +115,14 @@ function renderCover(game) {
     </div>`;
 }
 
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 // Câu hiện lên khi rê chuột vào thẻ: lấy phần giới thiệu, game chưa có giới thiệu thì ghép từ thể loại và tác giả
 function cardTeaser(game) {
   if (game.intro) return game.intro;
@@ -109,8 +135,9 @@ function cardTeaser(game) {
 // Giữ cấu trúc .card > .card-inner > .card-front / .card-back.
 function renderCard(game) {
   const level = difficultyLevel(game.weight);
+  const displayName = escapeHtml(game.nameVi || game.name);
   return `
-    <article class="card lux-card">
+    <article class="card lux-card" data-game-id="${game.id}">
       <a class="lux-card-link" href="game.html?id=${game.id}">
         <div class="card-inner">
           <div class="card-front">
@@ -118,10 +145,10 @@ function renderCard(game) {
             ${isSaved(game.id) ? '<span class="lux-card-saved" title="Có trong tủ game của bạn">♥</span>' : ""}
             <div class="lux-card-body">
               <p class="lux-card-rating">★ ${orDash(game.rating)}</p>
-              <h3 class="lux-card-title">${game.nameVi || game.name}</h3>
+              <h3 class="lux-card-title">${displayName}</h3>
               <p class="lux-card-meta">${formatRange(game.players)} người · ${formatTime(game.time)} · ${level.label}</p>
               <div class="lux-card-more"><div>
-                <p>${cardTeaser(game)}</p>
+                <p>${escapeHtml(cardTeaser(game))}</p>
                 <span>Xem chi tiết →</span>
               </div></div>
             </div>
@@ -129,7 +156,401 @@ function renderCard(game) {
           <div class="card-back" aria-hidden="true"></div>
         </div>
       </a>
+      <button type="button" class="lux-card-quick" data-quick-view="${game.id}"
+              aria-label="Xem nhanh ${displayName}" title="Xem nhanh">⤢</button>
     </article>`;
+}
+
+// ===== Xem trước 2 tầng: Tầng 1 (Hover Popover) + Tầng 2 (Quick-View Modal) =====
+
+const PREVIEW_DIFFICULTY_NOTES = {
+  "Dễ": "Luật ngắn, giải thích trong 5–10 phút. Hợp với người mới và chơi cùng gia đình.",
+  "Vừa": "Cần một ván làm quen, sau đó chơi trơn tru. Hợp với nhóm đã chơi vài game.",
+  "Khó": "Nhiều luật và lựa chọn, ván đầu nên có người biết chơi hướng dẫn.",
+  "Rất khó": "Luật dài, cần tính toán nhiều. Dành cho người đã quen board game.",
+  "Chưa rõ": "Chưa có số liệu độ khó cho game này."
+};
+
+function getPreviewSummary(game) {
+  if (game.intro) return game.intro;
+  if (Array.isArray(game.rulesSummary) && game.rulesSummary.length > 0) {
+    return game.rulesSummary.slice(0, 2).join(" ");
+  }
+  const level = difficultyLevel(game.weight);
+  return `${cardTeaser(game)}. ${PREVIEW_DIFFICULTY_NOTES[level.label]}`;
+}
+
+function getPrimaryVideo(game) {
+  if (game.previewVideo) return { type: "mp4", src: game.previewVideo };
+  if (Array.isArray(game.videos) && game.videos.length > 0) {
+    return { type: "youtube", id: game.videos[0] };
+  }
+  return null;
+}
+
+function renderPreviewMediaFallback(game, photoClass) {
+  const photo = game.banner || game.image;
+  if (photo) {
+    return `<img class="${photoClass}" src="${escapeHtml(photo)}" alt="">`;
+  }
+  const category = mainCategory(game);
+  return `
+    <div class="cover-placeholder ${photoClass}" style="--accent: ${category.color}" aria-hidden="true">
+      <span class="cover-icon">${category.icon}</span>
+    </div>`;
+}
+
+function setupGamePreview() {
+  if (typeof GAMES === "undefined") return;
+
+  const popover = document.createElement("div");
+  popover.id = "game-popover";
+  popover.className = "gp-popover";
+  popover.setAttribute("role", "region");
+  popover.setAttribute("aria-label", "Xem trước game");
+  popover.hidden = true;
+  document.body.appendChild(popover);
+
+  const modal = document.createElement("div");
+  modal.id = "game-modal";
+  modal.className = "gm-backdrop";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "gm-title");
+  modal.hidden = true;
+  document.body.appendChild(modal);
+
+  let activeCard = null;
+  let activePopoverId = null;
+  let openTimer = null;
+  let closeTimer = null;
+  let videoTimer = null;
+  let activeModalId = null;
+  let lastFocusedEl = null;
+
+  const OPEN_DELAY = 360;
+  const CLOSE_DELAY = 180;
+  const VIDEO_DELAY = 450;
+
+  function renderPopoverHtml(game) {
+    const level = difficultyLevel(game.weight);
+    const saved = isSaved(game.id);
+    const video = getPrimaryVideo(game);
+    const title = escapeHtml(game.nameVi || game.name);
+    const originalTitle = game.nameVi ? `<p class="gp-sub">${escapeHtml(game.name)}</p>` : "";
+    const cats = game.categories.slice(0, 3)
+      .map((id) => `<span class="gp-cat" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].icon} ${CATEGORIES[id].name}</span>`)
+      .join("");
+
+    return `
+      <div class="gp-media">
+        ${renderPreviewMediaFallback(game, "gp-media-img")}
+        <div class="gp-media-video"></div>
+        <div class="gp-badges">
+          <span class="gp-badge gp-badge-rating">★ ${orDash(game.rating)}</span>
+          ${game.year ? `<span class="gp-badge">${game.year}</span>` : ""}
+          ${video ? '<span class="gp-badge gp-badge-video">▶ Video</span>' : ""}
+        </div>
+      </div>
+      <div class="gp-body">
+        <h3 class="gp-title">${title}</h3>
+        ${originalTitle}
+        <div class="gp-cats">${cats}</div>
+        <div class="gp-meta">
+          <span>👥 ${formatRange(game.players)}</span>
+          <span>⏱ ${formatTime(game.time)}</span>
+          <span>🎂 ${orDash(game.age, "+")}</span>
+          <span class="gp-level" style="--level: ${level.color}">${level.label}</span>
+        </div>
+        <p class="gp-summary">${escapeHtml(getPreviewSummary(game))}</p>
+        <div class="gp-actions">
+          <button type="button" class="gp-btn gp-btn-primary" data-action="expand">⤢ Xem nhanh</button>
+          <button type="button" class="gp-btn gp-btn-save" data-action="save"
+                  aria-pressed="${saved}" title="${saved ? "Bỏ khỏi tủ game" : "Lưu vào tủ game"}">${saved ? "♥" : "♡"}</button>
+          <a class="gp-btn gp-btn-link" href="game.html?id=${game.id}">Chi tiết →</a>
+        </div>
+      </div>`;
+  }
+
+  function mountPopoverVideo(game) {
+    const video = getPrimaryVideo(game);
+    const slot = popover.querySelector(".gp-media-video");
+    if (!video || !slot || activePopoverId !== game.id || popover.hidden) return;
+    if (video.type === "mp4") {
+      slot.innerHTML = `<video class="gp-video" src="${escapeHtml(video.src)}" autoplay muted loop playsinline></video>`;
+    } else {
+      const safeId = encodeURIComponent(video.id);
+      slot.innerHTML = `<iframe class="gp-video" src="https://www.youtube-nocookie.com/embed/${safeId}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1" title="Xem trước ${escapeHtml(game.name)}" allow="autoplay; encrypted-media" tabindex="-1"></iframe>`;
+    }
+  }
+
+  function showPopover(card) {
+    if (activeModalId) return;
+    const game = getGame(card.dataset.gameId);
+    if (!game) return;
+
+    clearTimeout(videoTimer);
+    activeCard = card;
+    activePopoverId = game.id;
+
+    popover.classList.remove("is-open");
+    popover.innerHTML = renderPopoverHtml(game);
+    popover.hidden = false;
+
+    const margin = 16;
+    const headerOffset = 84;
+    const cardRect = card.getBoundingClientRect();
+    const popW = popover.offsetWidth;
+    const popH = popover.offsetHeight;
+    const maxLeft = Math.max(margin, window.innerWidth - popW - margin);
+    const maxTop = Math.max(headerOffset, window.innerHeight - popH - margin);
+    const desiredLeft = cardRect.left + (cardRect.width - popW) / 2;
+    const desiredTop = cardRect.top - 16;
+    const left = Math.min(Math.max(margin, desiredLeft), maxLeft);
+    const top = Math.min(Math.max(headerOffset, desiredTop), maxTop);
+    const originX = Math.max(0, Math.min(popW, cardRect.left + cardRect.width / 2 - left));
+    const originY = Math.max(0, Math.min(popH, cardRect.top + cardRect.height / 2 - top));
+
+    popover.style.left = `${Math.round(left)}px`;
+    popover.style.top = `${Math.round(top)}px`;
+    popover.style.transformOrigin = `${Math.round(originX)}px ${Math.round(originY)}px`;
+
+    void popover.offsetWidth;
+    requestAnimationFrame(() => {
+      if (activePopoverId === game.id && !popover.hidden) {
+        popover.classList.add("is-open");
+      }
+    });
+
+    if (getPrimaryVideo(game)) {
+      videoTimer = setTimeout(() => mountPopoverVideo(game), VIDEO_DELAY);
+    }
+  }
+
+  function hidePopover() {
+    clearTimeout(openTimer);
+    clearTimeout(closeTimer);
+    clearTimeout(videoTimer);
+    popover.classList.remove("is-open");
+    popover.hidden = true;
+    popover.innerHTML = "";
+    activeCard = null;
+    activePopoverId = null;
+  }
+
+  function renderModalHtml(game) {
+    const level = difficultyLevel(game.weight);
+    const saved = isSaved(game.id);
+    const video = getPrimaryVideo(game);
+    const title = escapeHtml(game.nameVi || game.name);
+    const subtitle = [game.nameVi ? game.name : "", game.year].filter(Boolean).map(escapeHtml).join(" · ");
+    const cats = game.categories
+      .map((id) => `<span class="gm-tag" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].icon} ${CATEGORIES[id].name}</span>`)
+      .join("");
+    const introText = game.intro
+      ? `<p>${escapeHtml(game.intro)}</p>`
+      : `<p class="gm-muted">${escapeHtml(cardTeaser(game))}. ${PREVIEW_DIFFICULTY_NOTES[level.label]}</p>`;
+    const rulesHtml = Array.isArray(game.rulesSummary) && game.rulesSummary.length > 0
+      ? `<ul class="gm-rules-list">${game.rulesSummary.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+      : `<p class="gm-note">Luật tóm tắt 1 phút và video hướng dẫn cho game này đang được nhóm cập nhật.</p>`;
+    const weightPct = Math.min(100, Math.max(0, ((game.weight || 0) / 5) * 100));
+
+    return `
+      <div class="gm-dialog">
+        <button type="button" class="gm-close" data-modal-close aria-label="Đóng">✕</button>
+        <div class="gm-scroll">
+          <div class="gm-hero">
+            ${renderPreviewMediaFallback(game, "gm-hero-img")}
+            <div class="gm-hero-video"></div>
+            <div class="gm-hero-overlay">
+              <div class="gm-hero-top">
+                <span class="gp-badge gp-badge-rating">★ ${game.rating ? `${game.rating}/10` : "—"}</span>
+                ${video ? '<button type="button" class="gm-play-btn" data-modal-play>▶ Xem video hướng dẫn</button>' : ""}
+              </div>
+              <div class="gm-hero-text">
+                <h2 class="gm-title" id="gm-title">${title}</h2>
+                ${subtitle ? `<p class="gm-sub">${subtitle}</p>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div class="gm-body">
+            <div class="gm-tags">${cats}</div>
+
+            <dl class="gm-specs">
+              <div class="gm-spec">
+                <dt>Số người chơi</dt>
+                <dd>👥 ${formatRange(game.players)} người</dd>
+              </div>
+              <div class="gm-spec">
+                <dt>Thời gian</dt>
+                <dd>⏱ ${formatTime(game.time)}</dd>
+              </div>
+              <div class="gm-spec">
+                <dt>Độ tuổi</dt>
+                <dd>🎂 ${orDash(game.age, "+")}</dd>
+              </div>
+              <div class="gm-spec">
+                <dt>Độ khó</dt>
+                <dd>
+                  <span class="gm-level" style="--level: ${level.color}">${level.label} ${game.weight ? `(${game.weight}/5)` : ""}</span>
+                  <span class="gm-meter" style="--level: ${level.color}; --value: ${weightPct}%"><span></span></span>
+                </dd>
+              </div>
+              <div class="gm-spec">
+                <dt>Tác giả</dt>
+                <dd>${escapeHtml(orDash(game.designer))}</dd>
+              </div>
+              <div class="gm-spec">
+                <dt>Nhà phát hành</dt>
+                <dd>${escapeHtml(orDash(game.publisher))}</dd>
+              </div>
+            </dl>
+
+            <section class="gm-section">
+              <h3 class="gm-section-title">Giới thiệu</h3>
+              ${introText}
+            </section>
+
+            <section class="gm-section">
+              <h3 class="gm-section-title">Luật trong 1 phút</h3>
+              ${rulesHtml}
+            </section>
+          </div>
+        </div>
+
+        <footer class="gm-footer">
+          <button type="button" class="lux-btn lux-btn-outline gm-save-btn" data-modal-save aria-pressed="${saved}">
+            ${saved ? "♥ Đã lưu vào tủ game" : "♡ Lưu vào tủ game"}
+          </button>
+          <a class="lux-btn lux-btn-gold" href="game.html?id=${game.id}">Mở trang chi tiết →</a>
+        </footer>
+      </div>`;
+  }
+
+  function openModal(id) {
+    const game = getGame(id);
+    if (!game) return;
+    hidePopover();
+    lastFocusedEl = document.activeElement;
+    activeModalId = id;
+
+    modal.classList.remove("is-open");
+    modal.innerHTML = renderModalHtml(game);
+    modal.hidden = false;
+    document.body.classList.add("gm-open");
+
+    void modal.offsetWidth;
+    requestAnimationFrame(() => {
+      modal.classList.add("is-open");
+      modal.querySelector(".gm-close")?.focus();
+    });
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.hidden = true;
+    modal.innerHTML = "";
+    document.body.classList.remove("gm-open");
+    activeModalId = null;
+    if (lastFocusedEl && document.contains(lastFocusedEl)) {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
+  }
+
+  function mountModalVideo() {
+    const game = getGame(activeModalId);
+    const video = game ? getPrimaryVideo(game) : null;
+    const hero = modal.querySelector(".gm-hero");
+    const slot = modal.querySelector(".gm-hero-video");
+    if (!game || !video || !hero || !slot) return;
+    hero.classList.add("is-playing");
+    if (video.type === "mp4") {
+      slot.innerHTML = `<video class="gm-video" src="${escapeHtml(video.src)}" controls autoplay playsinline></video>`;
+    } else {
+      const safeId = encodeURIComponent(video.id);
+      slot.innerHTML = `<iframe class="gm-video" src="https://www.youtube-nocookie.com/embed/${safeId}?autoplay=1&rel=0" title="Video hướng dẫn ${escapeHtml(game.name)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    }
+  }
+
+  // Hover Tầng 1 (chỉ dùng cho chuột)
+  document.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse" || activeModalId) return;
+    const card = event.target.closest(".lux-card[data-game-id]");
+    if (!card) return;
+    clearTimeout(closeTimer);
+    if (card === activeCard && !popover.hidden) return;
+    clearTimeout(openTimer);
+    openTimer = setTimeout(() => showPopover(card), popover.hidden ? OPEN_DELAY : 160);
+  });
+
+  document.addEventListener("pointerout", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const card = event.target.closest(".lux-card[data-game-id]");
+    if (!card) return;
+    const to = event.relatedTarget;
+    if (to && (card.contains(to) || popover.contains(to))) return;
+    clearTimeout(openTimer);
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(hidePopover, CLOSE_DELAY);
+  });
+
+  popover.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  popover.addEventListener("pointerleave", (event) => {
+    const to = event.relatedTarget;
+    if (to && activeCard && activeCard.contains(to)) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(hidePopover, CLOSE_DELAY);
+  });
+
+  popover.addEventListener("click", (event) => {
+    const actionEl = event.target.closest("[data-action]");
+    if (!actionEl || !activePopoverId) return;
+    const action = actionEl.dataset.action;
+    if (action === "expand") {
+      openModal(activePopoverId);
+    } else if (action === "save") {
+      const saved = toggleSaved(activePopoverId);
+      actionEl.setAttribute("aria-pressed", saved);
+      actionEl.title = saved ? "Bỏ khỏi tủ game" : "Lưu vào tủ game";
+      actionEl.textContent = saved ? "♥" : "♡";
+    }
+  });
+
+  // Nút Xem nhanh trên thẻ (mở thẳng Tầng 2, hỗ trợ cả mobile & bàn phím)
+  document.addEventListener("click", (event) => {
+    const quickBtn = event.target.closest("[data-quick-view]");
+    if (!quickBtn) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openModal(quickBtn.dataset.quickView);
+  });
+
+  // Sự kiện trong Modal Tầng 2
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal || event.target.closest("[data-modal-close]")) {
+      closeModal();
+      return;
+    }
+    const saveBtn = event.target.closest("[data-modal-save]");
+    if (saveBtn && activeModalId) {
+      const saved = toggleSaved(activeModalId);
+      saveBtn.setAttribute("aria-pressed", saved);
+      saveBtn.textContent = saved ? "♥ Đã lưu vào tủ game" : "♡ Lưu vào tủ game";
+      return;
+    }
+    if (event.target.closest("[data-modal-play]")) {
+      mountModalVideo();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeModalId) closeModal();
+  });
+
+  window.addEventListener("scroll", hidePopover, { passive: true });
+  window.addEventListener("resize", hidePopover, { passive: true });
 }
 
 // Ô số liệu: <strong data-stat="games"></strong> → số game
@@ -184,6 +605,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMenu();
   setupHeader();
   setupTheme();
+  setupGamePreview();
 
   document.querySelectorAll("[data-stat]").forEach((el) => {
     el.textContent = STATS[el.dataset.stat]();

@@ -84,4 +84,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderLuxCollections();
   document.getElementById("lux-featured").innerHTML = topRated(8).map(renderCard).join("");
   renderLuxCategories();
+  window.addEventListener("meeplepedia:shelfchange", renderShelf);
 });
