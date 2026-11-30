@@ -24,3 +24,6 @@ CLAUDE.md
 
 # Sách luật PDF: chỉ lưu link trong rulebooks/*.md
 rulebooks/*.pdf
+
+# Ảnh gốc chờ xử lý (chỉ đẩy ảnh đã nén trong assets/images)
+anh-moi/
