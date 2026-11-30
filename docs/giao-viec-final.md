@@ -9,18 +9,18 @@ Phần giao diện và tính năng đã gần xong. Việc còn lại chủ yế
 Mỗi người đã có sẵn **một file nội dung riêng** trong thư mục `noi-dung/`, liệt kê đủ các game của mình và các ô cần điền. Chỉ sửa file của mình để push không bị xung đột.
 
 ### Huỳnh An Bình – `noi-dung/an-binh.md`
-1. **Giới thiệu + video** cho STT 1–50 (đã có giới thiệu sẵn cho 5 game).
+1. **Giới thiệu + video** cho STT 1–50; 155-201 (đã có giới thiệu sẵn cho 5 game).
 2. **Số liệu còn thiếu** của STT 1–50 và **17 game** thuộc STT 101–154 (Phần 2 trong file).
 3. **2 game Việt: Lên Mâm, Kinh Lược** (Phần 3 trong file): ảnh bìa, ảnh nền và thông tin.
 4. **Kiểm tra luật đầy đủ** của 4 game: Mèo Nổ (044), Mật Danh (046), Ma Sói (048), Love Letter (035).
 
 ### Nguyễn Hồ Phúc Bảo – `noi-dung/phuc-bao.md`
-1. **Giới thiệu + video** cho STT 51–100.
+1. **Giới thiệu + video** cho STT 51–100 202-252.
 2. **Số liệu còn thiếu** của STT 51–100 và **16 game** thuộc STT 101–154 (Phần 2 trong file).
 3. **Kiểm tra luật đầy đủ** của 4 game: Coup (053), Sheriff of Nottingham (052), Century: Spice Road (057), Wingspan (085).
 
 ### Phạm Ngọc Yến Nhi – `noi-dung/yen-nhi.md`
-1. **Giới thiệu + video** cho STT 101–154 (54 game, phần đông nhất nên không phải điền số liệu).
+1. **Giới thiệu + video** cho STT 101–154 253-298 (54 game, phần đông nhất nên không phải điền số liệu).
 2. **Kiểm tra luật đầy đủ** của 4 game: Ticket to Ride (122), Carcassonne (123), Pandemic (125), King of Tokyo (142).
 
 ---
