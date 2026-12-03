@@ -12,7 +12,7 @@
   --gold: #c9a45c;
   --gold-light: #f3e2b3;
   --gold-dark: #8a6a2f;
-  --metal: linear-gradient(110deg, #8a6a2f 0%, #d9bd7e 22%, #fff4d6 32%, #c9a45c 48%, #f1dca5 68%, #8a6a2f 100%);
+  --metal: linear-gradient(110deg, #8a6a2f 0%, #8a6a2f 8%, #d9bd7e 22%, #fff4d6 32%, #c9a45c 48%, #f1dca5 68%, #8a6a2f 92%, #8a6a2f 100%);
   --line: rgba(201, 164, 92, 0.35);
   --radius: 4px;
   --header-h: 76px;
@@ -29,7 +29,7 @@
   --mist: #4a463f;
   --gold: #8f6d2e;
   --gold-light: #6e5220;
-  --metal: linear-gradient(110deg, #5e4618 0%, #8a6a2f 25%, #b8913f 35%, #6e5424 50%, #9a7634 70%, #5e4618 100%);
+  --metal: linear-gradient(110deg, #5e4618 0%, #5e4618 8%, #8a6a2f 25%, #b8913f 35%, #6e5424 50%, #9a7634 70%, #5e4618 92%, #5e4618 100%);
   --line: rgba(138, 106, 47, 0.32);
   color-scheme: light;
 }
@@ -43,7 +43,7 @@
   --mist: #b4bcc9;
   --gold: #c9a45c;
   --gold-light: #f3e2b3;
-  --metal: linear-gradient(110deg, #8a6a2f 0%, #d9bd7e 22%, #fff4d6 32%, #c9a45c 48%, #f1dca5 68%, #8a6a2f 100%);
+  --metal: linear-gradient(110deg, #8a6a2f 0%, #8a6a2f 8%, #d9bd7e 22%, #fff4d6 32%, #c9a45c 48%, #f1dca5 68%, #8a6a2f 92%, #8a6a2f 100%);
   --line: rgba(201, 164, 92, 0.35);
   color: var(--pearl);
 }
@@ -126,7 +126,7 @@ img { display: block; max-width: 100%; }
 }
 
 @keyframes metal-shine {
-  to { background-position: -220% center; }
+  to { background-position: -183.3333% center; } 
 }
 
 .lux-eyebrow {
@@ -351,7 +351,8 @@ img { display: block; max-width: 100%; }
 
 .lux-hero-title {
   max-width: 760px;
-  margin: 0 0 20px;
+  margin: 0 0 calc(20px - 0.25em);
+  padding-bottom: 0.25em;
   font-family: "Playfair Display", serif;
   font-size: clamp(2.6rem, 6.5vw, 5.2rem);
   font-weight: 700;
@@ -882,7 +883,7 @@ img { display: block; max-width: 100%; }
 .lux-section-title,
 .lux-collection h3 {
   background: linear-gradient(110deg, var(--pearl) 0%, var(--pearl) 42%, var(--gold) 47%, var(--gold-light) 50%, var(--gold) 53%, var(--pearl) 58%, var(--pearl) 100%);
-  background-size: 250% 100%;
+  background-size: 300% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
   background-clip: text;

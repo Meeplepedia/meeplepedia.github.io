@@ -836,7 +836,7 @@ body { background: var(--bg); color: var(--text); }
 /* Tiêu đề bảng: dải sáng vàng lướt qua chữ (cùng kiểu với tiêu đề các trang, keyframes ở style.css) */
 .panel-title {
   background: linear-gradient(110deg, var(--text) 0%, var(--text) 42%, #c9a45c 47%, var(--gold-text) 50%, #c9a45c 53%, var(--text) 58%, var(--text) 100%);
-  background-size: 250% 100%;
+  background-size: 300% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
   background-clip: text;
