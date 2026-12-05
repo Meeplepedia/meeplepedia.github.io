@@ -52,6 +52,13 @@
           <a href="games.html?saved=1">Tủ game</a>
           <a href="about.html">Giới thiệu</a>
         </nav>
+        <!-- Đánh dấu "Tủ game" trước khi trang vẽ lần đầu, để gạch chân không chạy hiệu ứng lại -->
+        <script>
+          if (new URLSearchParams(location.search).get("saved") === "1") {
+            document.querySelector('.site-nav a[href="games.html"]').removeAttribute("aria-current");
+            document.querySelector('.site-nav a[href="games.html?saved=1"]').setAttribute("aria-current", "page");
+          }
+        </script>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Đổi nền sáng/tối">🌙</button>
       </div>
     </div>
