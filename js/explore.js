@@ -80,7 +80,7 @@ function renderControls() {
   document.getElementById("f-level").innerHTML = chip("level", "", "Tất cả") +
     LEVELS.map((label, index) => chip("level", label, label, `style="--level: ${difficultyLevel(index + 1).color}"`)).join("");
   document.getElementById("f-cat").innerHTML = chip("cat", "", "Tất cả") +
-    Object.entries(CATEGORIES).map(([id, category]) => chip("cat", id, `${category.icon} ${category.name}`)).join("");
+    Object.entries(CATEGORIES).map(([id, category]) => chip("cat", id, category.name)).join("");
 }
 
 // Đưa giá trị trong state lên các ô lọc
@@ -136,7 +136,7 @@ function render() {
   const emptyNote = document.getElementById("empty-note");
   emptyNote.hidden = results.length > 0;
   emptyNote.textContent = state.saved && getShelf().length === 0
-    ? "Tủ game đang trống. Mở một game và bấm \"♡ Lưu vào tủ game\" để lưu lại."
+    ? "Tủ game đang trống. Mở một game và bấm \"Lưu vào tủ game\" để lưu lại."
     : "Không có game nào khớp bộ lọc. Thử bỏ bớt điều kiện nhé.";
   document.getElementById("more-btn").hidden = state.shown >= results.length;
 
@@ -163,7 +163,7 @@ const PAGE_MODES = {
   shelf: {
     crumb: "Tủ game",
     title: 'Tủ game <span class="metal-text">của tôi</span>',
-    text: "Những game bạn đã lưu. Bỏ chọn \"Chỉ game trong tủ của tôi\" ở bộ lọc để xem toàn bộ game.",
+    text: "",
     tab: "Tủ game của tôi | MeeplePedia",
     nav: "games.html?saved=1"
   }
@@ -173,7 +173,9 @@ function renderPageMode() {
   const mode = PAGE_MODES[state.saved ? "shelf" : "explore"];
   document.getElementById("crumb-current").textContent = mode.crumb;
   document.getElementById("page-title").innerHTML = mode.title;
-  document.getElementById("page-text").textContent = mode.text;
+  const pageText = document.getElementById("page-text");
+  pageText.textContent = mode.text;
+  pageText.hidden = !mode.text;
   document.title = mode.tab;
   document.querySelectorAll(".site-nav a").forEach((link) => {
     if (link.getAttribute("href") === mode.nav) link.setAttribute("aria-current", "page");

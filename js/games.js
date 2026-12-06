@@ -31,12 +31,12 @@
 // Nội dung nhóm viết (noi-dung/*.md, rulebooks/*.md) đã nhập vào file này ngày 06/12/2026.
 
 const CATEGORIES = {
-  "chien-thuat": { name: "Chiến thuật", color: "#c0392b", icon: "♜" },
-  "party":       { name: "Party",       color: "#e6a817", icon: "🎉" },
-  "gia-dinh":    { name: "Gia đình",    color: "#2e8b57", icon: "🏠" },
-  "hop-tac":     { name: "Hợp tác",     color: "#2f6fb5", icon: "🤝" },
-  "the-bai":     { name: "Thẻ bài",     color: "#7d4bb5", icon: "🃏" },
-  "suy-luan":    { name: "Suy luận",    color: "#d35400", icon: "🔍" }
+  "chien-thuat": { name: "Chiến thuật", color: "#c0392b", mark: "C" },
+  "party":       { name: "Party",       color: "#e6a817", mark: "P" },
+  "gia-dinh":    { name: "Gia đình",    color: "#2e8b57", mark: "G" },
+  "hop-tac":     { name: "Hợp tác",     color: "#2f6fb5", mark: "H" },
+  "the-bai":     { name: "Thẻ bài",     color: "#7d4bb5", mark: "T" },
+  "suy-luan":    { name: "Suy luận",    color: "#d35400", mark: "S" }
 };
 
 const COLLECTIONS = [

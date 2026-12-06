@@ -1,7 +1,7 @@
 /* ===== MeeplePedia: CSS dùng chung cho mọi trang + trang chủ (index.html) =====
    Nền xanh than, chữ và viền ánh vàng champagne, tiêu đề chữ có chân (Playfair Display).
    Trang Khám phá, Giới thiệu nạp thêm css/pages.css; trang chi tiết nạp thêm css/game.css.
-   Nền sáng/tối: <html data-theme="light|dark">, đổi bằng nút ☀️/🌙 ở header (js/main.js). */
+   Nền sáng/tối: <html data-theme="light|dark">, đổi bằng nút Sáng/Tối ở header (js/main.js). */
 
 :root {
   --ink: #0a0f1a;            /* xanh than gần đen */
@@ -848,7 +848,7 @@ img { display: block; max-width: 100%; }
 }
 
 /* ===== Tủ game của tôi ===== */
-/* Dấu ♥ trên thẻ game đã lưu */
+/* Nhãn "Đã lưu" trên thẻ game đã lưu */
 .lux-card-saved {
   position: absolute;
   top: 10px;
@@ -1404,3 +1404,44 @@ body.gm-open { overflow: hidden; }
   .gm-dialog,
   .lux-card-quick { transition: none; }
 }
+
+/* ===== Chữ thay cho icon/emoji (06/12/2026) =====
+   Bỏ emoji, dùng chữ in đậm, chữ hoa, giãn chữ cho đồng bộ phong cách ánh kim. */
+.lux-card-quick,
+.lux-card-saved,
+.gp-btn-save {
+  width: auto;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Nút sáng/tối: giữ tròn, biểu tượng mặt trời / mặt trăng nét mảnh */
+.theme-toggle { display: grid; place-items: center; padding: 0; }
+.theme-toggle svg { display: block; }
+
+.lux-card-quick,
+.lux-card-saved {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+}
+
+.gp-btn-save { padding: 0 14px; font-size: 0.72rem; }
+
+.lux-card-rating,
+.gp-badge-rating { font-weight: 700; letter-spacing: 0.08em; }
+
+/* Chữ cái đầu của thể loại thay cho icon: huy chương trang chủ và ảnh tạm */
+.lux-medal,
+.cover-icon,
+.showcase-icon {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.lux-medal { font-size: 2rem; }

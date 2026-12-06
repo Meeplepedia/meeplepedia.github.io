@@ -76,7 +76,7 @@ function syncCardSavedBadges(id, saved) {
       const badge = document.createElement("span");
       badge.className = "lux-card-saved";
       badge.title = "Có trong tủ game của bạn";
-      badge.textContent = "♥";
+      badge.textContent = "Đã lưu";
       front.appendChild(badge);
     } else if (!saved && existing) {
       existing.remove();
@@ -110,7 +110,7 @@ function renderCover(game) {
   const category = mainCategory(game);
   return `
     <div class="cover cover-placeholder" style="--accent: ${category.color}" role="img" aria-label="Ảnh tạm của ${game.name}">
-      <span class="cover-icon">${category.icon}</span>
+      <span class="cover-icon">${category.mark}</span>
       <span class="cover-name">${game.name}</span>
     </div>`;
 }
@@ -142,14 +142,14 @@ function renderCard(game) {
         <div class="card-inner">
           <div class="card-front">
             ${renderCover(game)}
-            ${isSaved(game.id) ? '<span class="lux-card-saved" title="Có trong tủ game của bạn">♥</span>' : ""}
+            ${isSaved(game.id) ? '<span class="lux-card-saved" title="Có trong tủ game của bạn">Đã lưu</span>' : ""}
             <div class="lux-card-body">
-              <p class="lux-card-rating">★ ${orDash(game.rating)}</p>
+              <p class="lux-card-rating">${game.rating ? `${game.rating} / 10` : "Chưa có điểm"}</p>
               <h3 class="lux-card-title">${displayName}</h3>
               <p class="lux-card-meta">${formatRange(game.players)} người · ${formatTime(game.time)} · ${level.label}</p>
               <div class="lux-card-more"><div>
                 <p>${escapeHtml(cardTeaser(game))}</p>
-                <span>Xem chi tiết →</span>
+                <span>Xem chi tiết</span>
               </div></div>
             </div>
           </div>
@@ -157,7 +157,7 @@ function renderCard(game) {
         </div>
       </a>
       <button type="button" class="lux-card-quick" data-quick-view="${game.id}"
-              aria-label="Xem nhanh ${displayName}" title="Xem nhanh">⤢</button>
+              aria-label="Xem nhanh ${displayName}" title="Xem nhanh">Xem nhanh</button>
     </article>`;
 }
 
@@ -196,7 +196,7 @@ function renderPreviewMediaFallback(game, photoClass) {
   const category = mainCategory(game);
   return `
     <div class="cover-placeholder ${photoClass}" style="--accent: ${category.color}" aria-hidden="true">
-      <span class="cover-icon">${category.icon}</span>
+      <span class="cover-icon">${category.mark}</span>
     </div>`;
 }
 
@@ -239,7 +239,7 @@ function setupGamePreview() {
     const title = escapeHtml(game.nameVi || game.name);
     const originalTitle = game.nameVi ? `<p class="gp-sub">${escapeHtml(game.name)}</p>` : "";
     const cats = game.categories.slice(0, 3)
-      .map((id) => `<span class="gp-cat" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].icon} ${CATEGORIES[id].name}</span>`)
+      .map((id) => `<span class="gp-cat" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].name}</span>`)
       .join("");
 
     return `
@@ -247,9 +247,9 @@ function setupGamePreview() {
         ${renderPreviewMediaFallback(game, "gp-media-img")}
         <div class="gp-media-video"></div>
         <div class="gp-badges">
-          <span class="gp-badge gp-badge-rating">★ ${orDash(game.rating)}</span>
+          <span class="gp-badge gp-badge-rating">${orDash(game.rating, " / 10")}</span>
           ${game.year ? `<span class="gp-badge">${game.year}</span>` : ""}
-          ${video ? '<span class="gp-badge gp-badge-video">▶ Video</span>' : ""}
+          ${video ? '<span class="gp-badge gp-badge-video">Video</span>' : ""}
         </div>
       </div>
       <div class="gp-body">
@@ -257,17 +257,17 @@ function setupGamePreview() {
         ${originalTitle}
         <div class="gp-cats">${cats}</div>
         <div class="gp-meta">
-          <span>👥 ${formatRange(game.players)}</span>
-          <span>⏱ ${formatTime(game.time)}</span>
-          <span>🎂 ${orDash(game.age, "+")}</span>
+          <span>${formatRange(game.players)} người</span>
+          <span>${formatTime(game.time)}</span>
+          <span>${orDash(game.age, "+ tuổi")}</span>
           <span class="gp-level" style="--level: ${level.color}">${level.label}</span>
         </div>
         <p class="gp-summary">${escapeHtml(getPreviewSummary(game))}</p>
         <div class="gp-actions">
-          <button type="button" class="gp-btn gp-btn-primary" data-action="expand">⤢ Xem nhanh</button>
+          <button type="button" class="gp-btn gp-btn-primary" data-action="expand">Xem nhanh</button>
           <button type="button" class="gp-btn gp-btn-save" data-action="save"
-                  aria-pressed="${saved}" title="${saved ? "Bỏ khỏi tủ game" : "Lưu vào tủ game"}">${saved ? "♥" : "♡"}</button>
-          <a class="gp-btn gp-btn-link" href="game.html?id=${game.id}">Chi tiết →</a>
+                  aria-pressed="${saved}" title="${saved ? "Bỏ khỏi tủ game" : "Lưu vào tủ game"}">${saved ? "Đã lưu" : "Lưu"}</button>
+          <a class="gp-btn gp-btn-link" href="game.html?id=${game.id}">Chi tiết</a>
         </div>
       </div>`;
   }
@@ -345,7 +345,7 @@ function setupGamePreview() {
     const title = escapeHtml(game.nameVi || game.name);
     const subtitle = [game.nameVi ? game.name : "", game.year].filter(Boolean).map(escapeHtml).join(" · ");
     const cats = game.categories
-      .map((id) => `<span class="gm-tag" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].icon} ${CATEGORIES[id].name}</span>`)
+      .map((id) => `<span class="gm-tag" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].name}</span>`)
       .join("");
     const introText = game.intro
       ? `<p>${escapeHtml(game.intro)}</p>`
@@ -364,8 +364,8 @@ function setupGamePreview() {
             <div class="gm-hero-video"></div>
             <div class="gm-hero-overlay">
               <div class="gm-hero-top">
-                <span class="gp-badge gp-badge-rating">★ ${game.rating ? `${game.rating}/10` : "—"}</span>
-                ${video ? '<button type="button" class="gm-play-btn" data-modal-play>▶ Xem video hướng dẫn</button>' : ""}
+                <span class="gp-badge gp-badge-rating">${game.rating ? `${game.rating} / 10` : "Chưa có điểm"}</span>
+                ${video ? '<button type="button" class="gm-play-btn" data-modal-play>Xem video hướng dẫn</button>' : ""}
               </div>
               <div class="gm-hero-text">
                 <h2 class="gm-title" id="gm-title">${title}</h2>
@@ -380,15 +380,15 @@ function setupGamePreview() {
             <dl class="gm-specs">
               <div class="gm-spec">
                 <dt>Số người chơi</dt>
-                <dd>👥 ${formatRange(game.players)} người</dd>
+                <dd>${formatRange(game.players)} người</dd>
               </div>
               <div class="gm-spec">
                 <dt>Thời gian</dt>
-                <dd>⏱ ${formatTime(game.time)}</dd>
+                <dd>${formatTime(game.time)}</dd>
               </div>
               <div class="gm-spec">
                 <dt>Độ tuổi</dt>
-                <dd>🎂 ${orDash(game.age, "+")}</dd>
+                <dd>${orDash(game.age, "+")}</dd>
               </div>
               <div class="gm-spec">
                 <dt>Độ khó</dt>
@@ -421,9 +421,9 @@ function setupGamePreview() {
 
         <footer class="gm-footer">
           <button type="button" class="lux-btn lux-btn-outline gm-save-btn" data-modal-save aria-pressed="${saved}">
-            ${saved ? "♥ Đã lưu vào tủ game" : "♡ Lưu vào tủ game"}
+            ${saved ? "Đã lưu vào tủ game" : "Lưu vào tủ game"}
           </button>
-          <a class="lux-btn lux-btn-gold" href="game.html?id=${game.id}">Mở trang chi tiết →</a>
+          <a class="lux-btn lux-btn-gold" href="game.html?id=${game.id}">Mở trang chi tiết</a>
         </footer>
       </div>`;
   }
@@ -514,7 +514,7 @@ function setupGamePreview() {
       const saved = toggleSaved(activePopoverId);
       actionEl.setAttribute("aria-pressed", saved);
       actionEl.title = saved ? "Bỏ khỏi tủ game" : "Lưu vào tủ game";
-      actionEl.textContent = saved ? "♥" : "♡";
+      actionEl.textContent = saved ? "Đã lưu" : "Lưu";
     }
   });
 
@@ -537,7 +537,7 @@ function setupGamePreview() {
     if (saveBtn && activeModalId) {
       const saved = toggleSaved(activeModalId);
       saveBtn.setAttribute("aria-pressed", saved);
-      saveBtn.textContent = saved ? "♥ Đã lưu vào tủ game" : "♡ Lưu vào tủ game";
+      saveBtn.textContent = saved ? "Đã lưu vào tủ game" : "Lưu vào tủ game";
       return;
     }
     if (event.target.closest("[data-modal-play]")) {
@@ -572,10 +572,16 @@ function setupHeader() {
 
 // ===== Nền sáng / tối =====
 
+const THEME_ICONS = {
+  sun: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>'
+};
+
 function updateThemeButton() {
   const dark = document.documentElement.dataset.theme === "dark";
   const button = document.getElementById("theme-toggle");
-  button.textContent = dark ? "☀️" : "🌙";
+  // Biểu tượng mặt trời / mặt trăng nét mảnh, màu theo chữ của nút
+  button.innerHTML = dark ? THEME_ICONS.sun : THEME_ICONS.moon;
   button.setAttribute("aria-label", dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối");
 }
 

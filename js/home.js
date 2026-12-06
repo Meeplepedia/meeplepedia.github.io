@@ -1,4 +1,4 @@
-// Trang chủ (index.html): hero ảnh nền đổi dần, bộ sưu tập, game rating cao, thể loại.
+// Trang chủ (index.html): hero ảnh nền đổi dần, bộ sưu tập, game rating cao, tủ game.
 // Cần nạp js/games.js và js/main.js trước file này.
 
 function renderHero() {
@@ -13,7 +13,7 @@ function renderHero() {
   const showCaption = () => {
     const game = slides[current];
     caption.href = `game.html?id=${game.id}`;
-    caption.innerHTML = `<span>Đang trưng bày</span> ${game.name} →`;
+    caption.innerHTML = `<span>Đang trưng bày</span> ${game.name}`;
   };
   showCaption();
 
@@ -27,17 +27,6 @@ function renderHero() {
       showCaption();
     }, 6000);
   }
-
-  // Chưa có game nào có luật thì hiện số bộ sưu tập, tránh khoe con số 0
-  const withRules = GAMES.filter((game) => game.rulesSummary || game.rules).length;
-  const stats = [
-    [GAMES.length, "board game"],
-    [Object.keys(CATEGORIES).length, "thể loại"],
-    withRules ? [withRules, "game có luật"] : [COLLECTIONS.length, "bộ sưu tập"]
-  ];
-  document.getElementById("hero-stats").innerHTML = stats
-    .map(([number, label]) => `<li><strong class="metal-text">${number}</strong> ${label}</li>`)
-    .join("");
 }
 
 function renderLuxCollections() {
@@ -48,25 +37,10 @@ function renderLuxCollections() {
       <a class="lux-collection" href="games.html?col=${collection.id}">
         ${cover ? `<img src="${cover.banner}" alt="" loading="lazy">` : ""}
         <div class="lux-collection-text">
-          <p class="lux-eyebrow">${games.length} game</p>
           <h3>${collection.title}</h3>
           <p>${collection.desc}</p>
         </div>
       </a>`;
-  }).join("");
-}
-
-function renderLuxCategories() {
-  document.getElementById("lux-categories").innerHTML = Object.entries(CATEGORIES).map(([id, category]) => {
-    const count = GAMES.filter((game) => game.categories[0] === id).length;
-    return `
-      <li>
-        <a class="lux-category" href="games.html?cat=${id}" style="--accent: ${category.color}">
-          <span class="lux-medal" aria-hidden="true">${category.icon}</span>
-          <span class="lux-category-name">${category.name}</span>
-          <span class="lux-category-count">${count} game</span>
-        </a>
-      </li>`;
   }).join("");
 }
 
@@ -83,6 +57,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderShelf();
   renderLuxCollections();
   document.getElementById("lux-featured").innerHTML = topRated(8).map(renderCard).join("");
-  renderLuxCategories();
   window.addEventListener("meeplepedia:shelfchange", renderShelf);
 });

@@ -851,3 +851,66 @@ body { background: var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   .panel-title { animation: none; }
 }
+
+/* ===== Chữ thay cho icon/emoji (06/12/2026) ===== */
+/* 6 nút tròn: chỉ còn chữ nên cho to và đậm hơn */
+.node-label {
+  max-width: 82%;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.node-center .node-label { max-width: none; font-size: 0.7rem; }
+
+.quick-bar li { font-weight: 600; letter-spacing: 0.02em; }
+
+.badge-players { font-weight: 700; }
+
+.panel-close,
+.list-toggle {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .node-label { font-size: 0.6rem; letter-spacing: 0.08em; }
+}
+
+/* ===== Ảnh nền phủ kín khung trưng bày (06/12/2026) =====
+   Trước đây ảnh chỉ chiếm 70% bên phải, bên trái là nền trơn.
+   Nay ảnh phủ toàn bộ, phía trái chỉ phủ một lớp mờ nhẹ để chữ vẫn đọc được. */
+.showcase-photo { width: 100%; }
+
+.showcase-bg::after {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--surface) 82%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 55%, transparent) 35%,
+    color-mix(in srgb, var(--surface) 10%, transparent) 65%,
+    transparent 100%);
+}
+
+/* Tên game dài (ví dụ SETI: Search for Extraterrestrial Intelligence): chữ nhỏ hơn, không bị cắt */
+.showcase-title { overflow-wrap: break-word; hyphens: auto; }
+.showcase-title.is-long { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+
+/* 5 nút tròn: nút cuối (Tương tự) nằm giữa hàng dưới */
+.node-5 { grid-area: 3 / 3 / 4 / 5; }
+
+@media (max-width: 900px) {
+  .showcase-photo { opacity: 0.45; }
+}
+
+/* Vòng nút tròn nằm ngang hàng với khung thông số (hàng dưới), không còn căn giữa cả khung */
+@media (min-width: 901px) {
+  .showcase-content {
+    grid-template-areas:
+      "head ."
+      "info nodes";
+  }
+
+  .node-ring { align-self: end; margin-bottom: 8px; }
+}
