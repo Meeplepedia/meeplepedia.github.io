@@ -1393,3 +1393,21 @@ body.gm-open { overflow: hidden; }
 }
 
 .lux-medal { font-size: 2rem; }
+
+/* Biểu tượng SVG nét mảnh dùng chung cho chip và nhãn thể loại trên mọi trang */
+.cat-svg {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 5px;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+:is(.lux-medal, .cover-icon, .showcase-icon, .home-dropdown-thumb-fallback) .cat-svg {
+  margin-right: 0;
+  vertical-align: 0;
+}
+
+.cover-icon .cat-svg { width: 1.15em; height: 1.15em; }
+.showcase-icon .cat-svg { width: 1.2em; height: 1.2em; }

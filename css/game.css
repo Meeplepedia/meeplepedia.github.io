@@ -927,3 +927,44 @@ body { background: var(--bg); color: var(--text); }
 
   .node-ring { align-self: end; margin-bottom: 8px; }
 }
+
+/* ===== Icon SVG nét mảnh cho 5 nút tròn & tiêu đề panel ===== */
+.node { gap: 5px; }
+
+.node-icon {
+  display: grid;
+  place-items: center;
+  color: var(--gold-text);
+  line-height: 1;
+}
+
+.node-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.node[aria-pressed="true"] .node-icon { color: inherit; }
+
+.node-label {
+  max-width: 84%;
+  font-size: 0.64rem;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+}
+
+.panel-title-icon {
+  display: inline-flex;
+  color: var(--gold-text);
+}
+
+.panel-title-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 900px) {
+  .node-icon svg { width: 18px; height: 18px; }
+  .node-label { font-size: 0.56rem; letter-spacing: 0.06em; }
+}

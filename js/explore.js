@@ -80,7 +80,7 @@ function renderControls() {
   document.getElementById("f-level").innerHTML = chip("level", "", "Tất cả") +
     LEVELS.map((label, index) => chip("level", label, label, `style="--level: ${difficultyLevel(index + 1).color}"`)).join("");
   document.getElementById("f-cat").innerHTML = chip("cat", "", "Tất cả") +
-    Object.entries(CATEGORIES).map(([id, category]) => chip("cat", id, category.name)).join("");
+    Object.entries(CATEGORIES).map(([id, category]) => chip("cat", id, `${renderCategoryIcon(id)}${category.name}`)).join("");
 }
 
 // Đưa giá trị trong state lên các ô lọc

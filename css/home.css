@@ -1,0 +1,1163 @@
+/* ===== MeeplePedia: Giao diện Trang chủ mới (Kết hợp PA 1 + PA 2) =====
+   Cô lập riêng cho index.html, nạp sau css/style.css.
+   Giữ nguyên Header/Footer, biến màu data-theme (dark | light), 2 font chữ và .lux-grid/.lux-card. */
+
+/* Bảo toàn chữ sáng trên các khung ảnh tối mới khi bật Light Mode */
+:root[data-theme="light"] :is(.home-spotlight-media, .home-cat-preview) {
+  --ink: #0a0f1a;
+  --ink-2: #111a2b;
+  --ink-3: #1a2539;
+  --pearl: #ece6da;
+  --mist: #b4bcc9;
+  --gold: #c9a45c;
+  --gold-light: #f3e2b3;
+  --metal: linear-gradient(110deg, #8a6a2f 0%, #8a6a2f 8%, #d9bd7e 22%, #fff4d6 32%, #c9a45c 48%, #f1dca5 68%, #8a6a2f 92%, #8a6a2f 100%);
+  --line: rgba(201, 164, 92, 0.35);
+  color: var(--pearl);
+}
+
+/* ===== Nhịp section & tiêu đề mới ===== */
+.home-section { padding: 84px 0; }
+
+.home-section-alt {
+  background:
+    radial-gradient(ellipse at top, rgba(201, 164, 92, 0.08), transparent 62%),
+    var(--ink-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.home-head-text { max-width: 65ch; }
+
+.home-title {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--pearl);
+}
+
+.home-sub {
+  margin: 8px 0 0;
+  color: var(--mist);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.home-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-inline-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.home-inline-link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.home-inline-link:focus-visible,
+.home-dock-btn:focus-visible,
+.home-dropdown-item:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* ===== Chặng 1: Hero PA 1 (Live Search + Slide Dock) ===== */
+.home-hero {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  overflow: visible;
+  z-index: 5;
+  padding: calc(var(--header-h) + 52px) 0 28px;
+}
+
+.home-hero .lux-hero-slides {
+  overflow: hidden;
+}
+
+.home-hero .lux-hero-content {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-bottom: 32px;
+}
+
+.home-hero .lux-hero-title {
+  max-width: 780px;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+.home-hero .lux-hero-text {
+  max-width: 56ch;
+  margin-bottom: 28px;
+}
+
+.home-search-wrap {
+  max-width: 580px;
+}
+
+.home-search-field {
+  position: relative;
+}
+
+.home-search-hint {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--mist);
+}
+
+.home-stats {
+  margin-top: 28px;
+  gap: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  max-height: min(390px, 56vh);
+  overflow-y: auto;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: rgba(17, 26, 43, 0.98);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+}
+
+.home-dropdown[hidden] { display: none; }
+
+.home-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.16);
+  text-decoration: none;
+  color: var(--pearl);
+  transition: background 0.18s var(--ease);
+}
+
+.home-dropdown-item:hover,
+.home-dropdown-item[aria-selected="true"] {
+  background: rgba(201, 164, 92, 0.14);
+}
+
+.home-dropdown-thumb {
+  width: 36px;
+  height: 48px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+}
+
+.home-dropdown-thumb-fallback {
+  display: grid;
+  place-items: center;
+  background: var(--ink-3);
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--gold-light);
+}
+
+.home-dropdown-thumb-fallback svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.home-dropdown-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-dropdown-title {
+  font-family: "Playfair Display", serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-dropdown-title span {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--mist);
+}
+
+.home-dropdown-meta {
+  font-size: 0.78rem;
+  color: var(--mist);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-dropdown-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.home-dropdown-footer {
+  display: block;
+  padding: 10px 14px;
+  background: rgba(201, 164, 92, 0.08);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.18s var(--ease);
+}
+
+.home-dropdown-footer:hover { background: rgba(201, 164, 92, 0.18); }
+
+.home-dropdown-empty {
+  padding: 14px 16px;
+  font-size: 0.86rem;
+  color: var(--mist);
+}
+
+/* Dải chọn 4 slide ở đáy Hero */
+.home-hero-bar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 164, 92, 0.24);
+}
+
+.home-hero-bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.home-hero .lux-hero-caption {
+  position: static;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+  font-size: 1rem;
+}
+
+.home-hero .lux-hero-caption span {
+  display: inline;
+  letter-spacing: 0.14em;
+}
+
+.home-dock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  background: rgba(10, 15, 26, 0.56);
+  color: var(--pearl);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.home-dock-btn:hover {
+  border-color: rgba(243, 226, 179, 0.48);
+  background: rgba(10, 15, 26, 0.78);
+}
+
+.home-dock-btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: rgba(17, 26, 43, 0.9);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+.home-dock-rating {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-dock-name {
+  width: 100%;
+  font-family: "Playfair Display", serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== Chặng 1: Tủ game động trên cùng (ngay dưới Hero) ===== */
+.home-shelf-section {
+  padding: 52px 0;
+  background:
+    radial-gradient(ellipse at top, rgba(201, 164, 92, 0.12), transparent 65%),
+    var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-shelf-section[hidden] { display: none; }
+
+.home-shelf-wrap {
+  padding: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at top right, rgba(201, 164, 92, 0.12), transparent 55%),
+    var(--ink-2);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="light"] .home-shelf-wrap {
+  background:
+    radial-gradient(ellipse at top right, rgba(143, 109, 46, 0.1), transparent 55%),
+    var(--ink-3);
+  box-shadow: 0 14px 36px rgba(26, 32, 48, 0.08);
+}
+
+.home-shelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.home-shelf-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.home-shelf-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pearl);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .home-section { padding: 58px 0; }
+  .home-hero { min-height: 92vh; padding: calc(var(--header-h) + 32px) 0 22px; }
+  .home-hero .lux-hero-content { padding-bottom: 24px; }
+  .home-stats { margin-top: 22px; gap: 24px; }
+  .home-dock { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .home-shelf-section { padding: 36px 0; }
+  .home-shelf-wrap { padding: 18px 16px; }
+}
+
+/* ===== Chặng 2: Trạm chọn game 3 bước & Bộ sưu tập Bento 7/5 ===== */
+.home-matcher-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ink);
+  margin-bottom: 24px;
+}
+
+.home-matcher-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-matcher-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mist);
+}
+
+.home-seg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-seg {
+  flex: 1 1 auto;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--pearl);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.home-seg:hover { border-color: var(--gold); }
+
+.home-seg[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--metal);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.home-seg:focus-visible,
+.home-reroll-btn:focus-visible,
+.home-match-card:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.home-reroll-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--gold-light);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.home-reroll-btn:hover {
+  border-color: var(--gold);
+  background: rgba(201, 164, 92, 0.12);
+}
+
+.home-match-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-match-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ink-3);
+  text-decoration: none;
+  color: var(--pearl);
+  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.home-match-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+.home-match-thumb {
+  position: relative;
+  width: 66px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 92, 0.4);
+  background: var(--ink-2);
+}
+
+.home-match-thumb img,
+.home-match-thumb .cover-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-match-thumb .cover-name { display: none; }
+.home-match-thumb .cover-icon { font-size: 1.5rem; }
+
+.home-match-rating {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(10, 15, 26, 0.88);
+  color: #f3e2b3;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-match-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-match-title {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-match-meta {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--mist);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-match-cta {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.home-match-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  color: var(--mist);
+}
+
+.home-match-empty[hidden] { display: none; }
+
+/* Bộ sưu tập Bento 7/5 kèm 3 game tiêu biểu */
+.home-bento {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 20px;
+}
+
+.home-bento > .lux-collection {
+  min-height: 212px;
+}
+
+.home-bento > .lux-collection:first-child {
+  grid-row: span 2;
+  min-height: 444px;
+}
+
+.home-bento > .lux-collection:first-child h3 {
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+}
+
+.home-col-count {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-col-samples {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.82rem;
+  color: var(--gold-light);
+}
+
+@media (max-width: 1000px) {
+  .home-matcher-bar,
+  .home-match-grid,
+  .home-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-bento > .lux-collection:first-child {
+    grid-row: auto;
+    min-height: 280px;
+  }
+}
+
+/* ===== Chặng 3: Tiêu điểm đọc luật 1 phút 60/40 & Dải cuộn ngang ===== */
+.home-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-pager-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--pearl);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.home-pager-btn:hover {
+  border-color: var(--gold);
+  background: rgba(201, 164, 92, 0.14);
+  color: var(--gold-light);
+}
+
+.home-pager-btn:focus-visible,
+.home-rail-tab:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.home-pager-counter {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mist);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-spotlight-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.home-spotlight-media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-spotlight-media img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.home-spotlight-media:hover img { transform: scale(1.03); }
+
+.home-spotlight-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(10, 15, 26, 0.96) 24%, rgba(10, 15, 26, 0.42) 72%, rgba(10, 15, 26, 0.35));
+}
+
+.home-spot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.home-spot-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-spot-pill {
+  padding: 4px 10px;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-radius: 4px;
+  background: rgba(10, 15, 26, 0.78);
+  color: #f3e2b3;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-spot-meta {
+  font-size: 0.84rem;
+  color: rgba(236, 230, 218, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-spot-title {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ece6da;
+}
+
+.home-spot-desc {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: rgba(236, 230, 218, 0.88);
+}
+
+.home-spotlight-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ink-3);
+}
+
+.home-spot-body-title {
+  margin: 0 0 14px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.home-spot-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--pearl);
+}
+
+.home-spot-steps li::marker {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.home-spot-cta-wrap {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.home-spot-cta-wrap .lux-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* Dải cuộn ngang Tuyển chọn + Tab */
+.home-rail-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-rail-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  gap: 4px;
+}
+
+.home-rail-tab {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--mist);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.home-rail-tab:hover { color: var(--pearl); }
+
+.home-rail-tab[aria-pressed="true"] {
+  background: var(--metal);
+  color: var(--ink);
+}
+
+.lux-grid.home-rail {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 14px;
+  scrollbar-color: var(--gold-dark) transparent;
+  scrollbar-width: thin;
+}
+
+.lux-grid.home-rail::-webkit-scrollbar { height: 7px; }
+.lux-grid.home-rail::-webkit-scrollbar-track { background: transparent; }
+.lux-grid.home-rail::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.home-rail-item {
+  position: relative;
+  flex: 0 0 248px;
+  scroll-snap-align: start;
+}
+
+.home-rank {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 2;
+  pointer-events: none;
+  padding: 2px 9px;
+  border: 1px solid rgba(243, 226, 179, 0.55);
+  border-radius: 4px;
+  background: rgba(10, 15, 26, 0.84);
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f3e2b3;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-rule-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  pointer-events: none;
+  padding: 3px 8px;
+  border: 1px solid rgba(201, 164, 92, 0.6);
+  border-radius: 4px;
+  background: rgba(10, 15, 26, 0.84);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f3e2b3;
+}
+
+@media (max-width: 1000px) {
+  .home-spotlight-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .home-spotlight-media { min-height: 280px; padding: 18px; }
+  .home-spotlight-body { padding: 18px; }
+  .home-rail-item { flex: 0 0 210px; }
+}
+
+/* ===== Chặng 4: Mục lục 6 Thể loại + Huy hiệu kim loại + Dải nhắc Tủ game ===== */
+.home-cat-layout {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.home-cat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.home-cat-list > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.home-cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 12px;
+  text-decoration: none;
+  color: var(--pearl);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.home-cat-row:hover,
+.home-cat-row.is-active {
+  background: rgba(201, 164, 92, 0.08);
+}
+
+.home-cat-row:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -2px;
+}
+
+.home-cat-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lux-medal.home-cat-medal {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.home-cat-medal svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.home-cat-row:hover .home-cat-medal,
+.home-cat-row.is-active .home-cat-medal {
+  transform: rotate(-10deg) scale(1.06);
+}
+
+.home-cat-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.home-cat-row.is-active .home-cat-name {
+  color: var(--gold-light);
+}
+
+.home-cat-count {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--mist);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-cat-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-cat-preview img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.home-cat-preview:hover img { transform: scale(1.04); }
+
+.home-cat-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(10, 15, 26, 0.96) 24%, rgba(10, 15, 26, 0.42) 76%, rgba(10, 15, 26, 0.3));
+}
+
+.home-cat-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lux-medal.home-cat-preview-medal {
+  width: 56px;
+  height: 56px;
+  font-size: 1.65rem;
+}
+
+.home-cat-preview-medal svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.home-cat-preview-title {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ece6da;
+}
+
+.home-cat-preview-samples {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(236, 230, 218, 0.86);
+}
+
+.home-cat-preview-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f3e2b3;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(243, 226, 179, 0.45);
+  padding-bottom: 2px;
+}
+
+.home-cat-preview-link:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Dải nhắc Tủ game trống nằm gọn ở cuối mục Thể loại */
+.home-shelf-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 14px 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  font-size: 0.9rem;
+  color: var(--mist);
+}
+
+.home-shelf-strip[hidden] { display: none; }
+.home-shelf-strip strong { color: var(--gold-light); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .home-cat-layout { grid-template-columns: minmax(0, 1fr); }
+  .home-cat-preview { display: none; }
+
+  .home-cat-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    border-top: 0;
+  }
+
+  .home-cat-list > li { border-bottom: 0; }
+
+  .home-cat-row {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    height: 100%;
+    padding: 20px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ink-3);
+  }
+
+  .home-cat-row-left {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .home-cat-row:hover,
+  .home-cat-row.is-active {
+    background: rgba(201, 164, 92, 0.08);
+    border-color: var(--gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-inline-link,
+  .home-dropdown-item,
+  .home-dropdown-footer,
+  .home-dock-btn,
+  .home-seg,
+  .home-reroll-btn,
+  .home-match-card,
+  .home-pager-btn,
+  .home-spotlight-media img,
+  .home-rail-tab,
+  .home-cat-row,
+  .home-cat-medal,
+  .home-cat-preview img {
+    transition: none;
+  }
+
+  .lux-grid.home-rail { scroll-behavior: auto; }
+}

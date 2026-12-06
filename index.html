@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <header class="lux-header" id="lux-header">
@@ -57,60 +58,160 @@
   </header>
 
   <main>
-    <!-- Hero: ảnh nền đổi dần giữa các game nổi bật -->
-    <section class="lux-hero" aria-labelledby="hero-title">
+    <!-- Hero PA 1: ảnh nền đổi dần + tìm kiếm gợi ý trực tiếp + 3 số liệu + thanh chọn 4 slide -->
+    <section class="lux-hero home-hero" aria-labelledby="hero-title">
       <div class="lux-hero-slides" id="hero-slides" aria-hidden="true"></div>
       <div class="lux-container lux-hero-content">
-        <p class="lux-eyebrow">Thư viện board game tiếng Việt</p>
         <h1 id="hero-title" class="lux-hero-title">
-         Mở hộp.<br><span class="metal-text">Đọc luật.</span><br>Chơi ngay.
+          Mở hộp.<br><span class="metal-text">Đọc luật.</span><br>Chơi ngay.
         </h1>
-        <p class="lux-hero-text">Giới thiệu và luật chơi được viết lại cho dễ hiểu, từ game gia đình nhẹ nhàng đến những ván đấu trí hàng giờ.</p>
+        <p class="lux-hero-text">300 board game tiếng Việt được viết lại gọn gàng, kèm 30 bộ luật 1 phút và 292 video hướng dẫn cho mọi buổi chơi.</p>
 
-        <form class="lux-search" action="games.html" role="search">
-          <label class="visually-hidden" for="hero-search">Tìm board game</label>
-          <input id="hero-search" name="q" type="search" placeholder="Tìm tên game, ví dụ: Catan, Ma Sói…" autocomplete="off">
-          <button type="submit" class="lux-btn lux-btn-gold">Tìm game</button>
-        </form>
+        <div class="home-search-wrap" id="hero-search-wrap">
+          <div class="home-search-field">
+            <form class="lux-search" action="games.html" role="search">
+              <label class="visually-hidden" for="hero-search">Tìm board game</label>
+              <input id="hero-search" name="q" type="search" placeholder="Tìm tên game không dấu: mat danh, meo no, wingspan…" autocomplete="off">
+              <button type="submit" class="lux-btn lux-btn-gold">Tìm game</button>
+            </form>
+            <div class="home-dropdown" id="hero-dropdown" role="listbox" aria-label="Gợi ý tìm kiếm" hidden></div>
+          </div>
+          <p class="home-search-hint">Gợi ý trực tiếp khi gõ (không cần dấu) · Mở thẳng trang luật chơi.</p>
+        </div>
+
+        <ul class="lux-stats home-stats" id="hero-stats" aria-label="Số liệu"></ul>
       </div>
-      <a class="lux-hero-caption" id="hero-caption" href="#"></a>
+
+      <div class="lux-container home-hero-bar">
+        <div class="home-hero-bar-top">
+          <a class="lux-hero-caption" id="hero-caption" href="#"></a>
+        </div>
+        <div class="home-dock" id="hero-dock" aria-label="Chọn game trưng bày"></div>
+      </div>
     </section>
 
-    <!-- Tủ game của tôi: game người xem đã lưu ở trang chi tiết -->
-    <section class="lux-section lux-container" id="tu-game" aria-labelledby="shelf-title">
-      <header class="lux-section-head">
-        <p class="lux-eyebrow">Tủ game của tôi</p>
-        <h2 id="shelf-title" class="lux-section-title">Game bạn đã lưu</h2>
-        <span class="lux-rule" aria-hidden="true"></span>
-      </header>
-      <div class="lux-grid" id="shelf-grid"></div>
-      <p class="lux-shelf-empty" id="shelf-empty" hidden>
-        Tủ game đang trống. Mở một game bất kỳ và bấm <strong>Lưu vào tủ game</strong>
-        để giữ lại những game bạn đã chơi hoặc muốn chơi.
-      </p>
-      <p class="lux-center" id="shelf-more" hidden><a class="lux-btn lux-btn-outline" href="games.html?saved=1">Mở cả tủ game</a></p>
-    </section>
-
-    <!-- Bộ sưu tập -->
-    <section class="lux-section lux-container" aria-labelledby="col-title">
-      <header class="lux-section-head">
-        <p class="lux-eyebrow">Bộ sưu tập</p>
-        <h2 id="col-title" class="lux-section-title">Chọn theo buổi chơi của bạn</h2>
-        <span class="lux-rule" aria-hidden="true"></span>
-      </header>
-      <div class="lux-collections" id="lux-collections"></div>
-    </section>
-
-    <!-- Game nổi bật -->
-    <section class="lux-section lux-section-alt" aria-labelledby="featured-title">
+    <!-- Tủ game của tôi: nằm cao nhất ngay dưới Hero, tự ẩn khi chưa lưu game nào -->
+    <section class="home-section home-shelf-section" id="tu-game" aria-labelledby="shelf-title" hidden>
       <div class="lux-container">
-        <header class="lux-section-head">
-          <p class="lux-eyebrow">Tuyển chọn</p>
-          <h2 id="featured-title" class="lux-section-title">Rating cao nhất</h2>
-          <span class="lux-rule" aria-hidden="true"></span>
-        </header>
-        <div class="lux-grid" id="lux-featured"></div>
+        <div class="home-shelf-wrap">
+          <div class="home-shelf-head">
+            <h2 id="shelf-title" class="home-shelf-title">
+              Tủ game của bạn <span class="home-shelf-count" id="shelf-count">0 game</span>
+            </h2>
+            <a class="home-inline-link" href="games.html?saved=1">Mở cả tủ game →</a>
+          </div>
+          <div class="lux-grid" id="shelf-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trạm chọn game nhanh 3 bước (PA 1) -->
+    <section class="home-section home-section-alt" id="home-matcher" aria-labelledby="matcher-title">
+      <div class="lux-container">
+        <div class="home-head">
+          <div class="home-head-text">
+            <h2 id="matcher-title" class="home-title">Tối nay bàn bạn có mấy người?</h2>
+            <p class="home-sub">Chọn nhanh 3 tiêu chí theo đúng bộ lọc của trang Khám phá để nhận 3 gợi ý tức thì.</p>
+          </div>
+          <div class="home-head-actions">
+            <button type="button" class="home-reroll-btn" id="matcher-reroll">Đổi gợi ý</button>
+            <a class="home-inline-link" id="matcher-more" href="games.html">Xem tất cả 300 game khớp →</a>
+          </div>
+        </div>
+
+        <div class="home-matcher-bar" aria-label="Bộ chọn nhanh theo buổi chơi">
+          <div class="home-matcher-group">
+            <span class="home-matcher-label" id="lbl-m-players">Số người chơi</span>
+            <div class="home-seg-group" id="matcher-players" role="group" aria-labelledby="lbl-m-players"></div>
+          </div>
+          <div class="home-matcher-group">
+            <span class="home-matcher-label" id="lbl-m-time">Thời gian một ván</span>
+            <div class="home-seg-group" id="matcher-time" role="group" aria-labelledby="lbl-m-time"></div>
+          </div>
+          <div class="home-matcher-group">
+            <span class="home-matcher-label" id="lbl-m-level">Độ khó</span>
+            <div class="home-seg-group" id="matcher-level" role="group" aria-labelledby="lbl-m-level"></div>
+          </div>
+        </div>
+
+        <div class="home-match-grid" id="matcher-grid"></div>
+
+        <div class="home-match-empty" id="matcher-empty" hidden>
+          <span>Không có game nào khớp cả 3 điều kiện vừa chọn.</span>
+          <button type="button" class="home-reroll-btn" id="matcher-reset">Đặt lại lựa chọn</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bộ sưu tập Bento 7/5 -->
+    <section class="home-section lux-container" aria-labelledby="col-title">
+      <div class="home-head">
+        <div class="home-head-text">
+          <h2 id="col-title" class="home-title">Chọn theo buổi chơi của bạn</h2>
+        </div>
+      </div>
+      <div class="lux-collections home-bento" id="lux-collections"></div>
+    </section>
+
+    <!-- Tiêu điểm đọc luật 1 phút 60/40 (PA 2) -->
+    <section class="home-section home-section-alt" id="home-spotlight" aria-labelledby="spotlight-title">
+      <div class="lux-container">
+        <div class="home-head">
+          <div class="home-head-text">
+            <h2 id="spotlight-title" class="home-title">Tiêu điểm đọc luật 1 phút</h2>
+            <p class="home-sub">Đọc nhanh 3 ý cốt lõi ngay tại trang chủ trước khi mở toàn bộ hướng dẫn chi tiết.</p>
+          </div>
+          <div class="home-pager" aria-label="Chuyển game tiêu điểm">
+            <button type="button" class="home-pager-btn" id="spot-prev" aria-label="Game tiêu điểm trước">←</button>
+            <span class="home-pager-counter" id="spot-counter">1 / 6</span>
+            <button type="button" class="home-pager-btn" id="spot-next" aria-label="Game tiêu điểm tiếp theo">→</button>
+          </div>
+        </div>
+        <div class="home-spotlight-grid" id="spot-stage"></div>
+      </div>
+    </section>
+
+    <!-- Dải cuộn ngang Tuyển chọn & Bảng xếp hạng (PA 2 + PA 1) -->
+    <section class="home-section" id="home-featured" aria-labelledby="featured-title">
+      <div class="lux-container">
+        <div class="home-head">
+          <div class="home-head-text">
+            <h2 id="featured-title" class="home-title">Bảng xếp hạng &amp; Tuyển chọn</h2>
+            <p class="home-sub">Rê chuột vào thẻ bất kỳ để xem nhanh video và lưu vào tủ game của bạn.</p>
+          </div>
+          <div class="home-rail-controls">
+            <div class="home-rail-tabs" role="group" aria-label="Chọn danh sách hiển thị">
+              <button type="button" class="home-rail-tab" id="rail-tab-top" data-rail-tab="top" aria-pressed="true">Rating cao nhất</button>
+              <button type="button" class="home-rail-tab" id="rail-tab-rules" data-rail-tab="rules" aria-pressed="false">Có luật 1 phút</button>
+            </div>
+            <div class="home-pager" aria-label="Cuộn danh sách">
+              <button type="button" class="home-pager-btn" id="rail-prev" aria-label="Cuộn sang trái">←</button>
+              <button type="button" class="home-pager-btn" id="rail-next" aria-label="Cuộn sang phải">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="lux-grid home-rail" id="lux-featured"></div>
         <p class="lux-center"><a class="lux-btn lux-btn-outline" href="games.html">Xem tất cả game</a></p>
+      </div>
+    </section>
+
+    <!-- Mục lục 6 Thể loại + Huy hiệu kim loại + Dải nhắc Tủ game trống -->
+    <section class="home-section home-section-alt" id="home-categories" aria-labelledby="cat-title">
+      <div class="lux-container">
+        <div class="home-head">
+          <div class="home-head-text">
+            <h2 id="cat-title" class="home-title">Duyệt theo thể loại</h2>
+            <p class="home-sub">Rê chuột hoặc chọn một dòng để xem nhanh các tựa game tiêu biểu của từng thể loại.</p>
+          </div>
+        </div>
+        <div class="home-cat-layout">
+          <ul class="home-cat-list" id="lux-categories"></ul>
+          <aside class="home-cat-preview" id="home-cat-preview" aria-label="Xem trước thể loại"></aside>
+        </div>
+        <div class="home-shelf-strip" id="shelf-empty-strip" hidden>
+          <span><strong>Tủ game của bạn đang trống</strong>, mở một game bất kỳ và bấm <strong>Lưu vào tủ game</strong> để giữ lại danh sách muốn chơi.</span>
+          <a class="home-inline-link" href="games.html?saved=1">Mở tủ game →</a>
+        </div>
       </div>
     </section>
 

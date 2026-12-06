@@ -45,6 +45,23 @@ function mainCategory(game) {
   return CATEGORIES[game.categories[0]];
 }
 
+// 6 biểu tượng SVG nét mảnh theo từng thể loại (dùng chung cho Trang chủ, Khám phá, Chi tiết, Popover/Modal)
+const CATEGORY_ICONS = {
+  "chien-thuat": '<svg class="cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v4h12V4h-2.5v2h-2.5V4h-2v2H8.5V4H6Z"/><path d="M8 8l-1 9h10l-1-9"/><path d="M5 20h14M6 17h12"/></svg>',
+  "party": '<svg class="cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.15" fill="currentColor" stroke="none"/></svg>',
+  "gia-dinh": '<svg class="cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4.5l8.5 7"/><path d="M6 10.5V19.5h12V10.5"/><path d="M10 19.5v-4.5a2 2 0 0 1 4 0v4.5"/></svg>',
+  "hop-tac": '<svg class="cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="2.7"/><path d="M4 19.5a5 5 0 0 1 10 0"/><circle cx="16.2" cy="9.5" r="2.2"/><path d="M14.5 14.4a4.2 4.2 0 0 1 5.5 5.1"/></svg>',
+  "the-bai": '<svg class="cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="4.5" width="10" height="14.5" rx="1.8"/><path d="M9 7.2L6.2 8a1.5 1.5 0 0 0-1 1.8l2.2 8.2a1.5 1.5 0 0 0 1.8 1l1.8-.5"/><path d="M14 9.5l2 2.25-2 2.25-2-2.25 2-2.25Z"/></svg>',
+  "suy-luan": '<svg class="cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M8 8.2a3.4 3.4 0 0 1 2.8-1"/><path d="M15 15l4.8 4.8"/></svg>'
+};
+
+function renderCategoryIcon(id) {
+  const svg = CATEGORY_ICONS[id];
+  if (svg) return svg;
+  const cat = CATEGORIES[id];
+  return cat ? escapeHtml(cat.mark || "") : "";
+}
+
 // Game có rating cao nhất, dùng cho hero và mục "Tuyển chọn" ở trang chủ
 function topRated(count) {
   return GAMES
@@ -111,7 +128,7 @@ function renderCover(game) {
   const category = mainCategory(game);
   return `
     <div class="cover cover-placeholder" style="--accent: ${category.color}" role="img" aria-label="Ảnh tạm của ${safeName}">
-      <span class="cover-icon">${category.mark}</span>
+      <span class="cover-icon">${renderCategoryIcon(game.categories[0])}</span>
       <span class="cover-name">${safeName}</span>
     </div>`;
 }
@@ -196,7 +213,7 @@ function renderPreviewMediaFallback(game, photoClass) {
   const category = mainCategory(game);
   return `
     <div class="cover-placeholder ${photoClass}" style="--accent: ${category.color}" aria-hidden="true">
-      <span class="cover-icon">${category.mark}</span>
+      <span class="cover-icon">${renderCategoryIcon(game.categories[0])}</span>
     </div>`;
 }
 
@@ -239,7 +256,7 @@ function setupGamePreview() {
     const title = escapeHtml(game.nameVi || game.name);
     const originalTitle = game.nameVi ? `<p class="gp-sub">${escapeHtml(game.name)}</p>` : "";
     const cats = game.categories.slice(0, 3)
-      .map((id) => `<span class="gp-cat" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].name}</span>`)
+      .map((id) => `<span class="gp-cat" style="--accent: ${CATEGORIES[id].color}">${renderCategoryIcon(id)}${CATEGORIES[id].name}</span>`)
       .join("");
 
     return `
@@ -345,7 +362,7 @@ function setupGamePreview() {
     const title = escapeHtml(game.nameVi || game.name);
     const subtitle = [game.nameVi ? game.name : "", game.year].filter(Boolean).map(escapeHtml).join(" · ");
     const cats = game.categories
-      .map((id) => `<span class="gm-tag" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].name}</span>`)
+      .map((id) => `<span class="gm-tag" style="--accent: ${CATEGORIES[id].color}">${renderCategoryIcon(id)}${CATEGORIES[id].name}</span>`)
       .join("");
     const introText = game.intro
       ? `<p>${escapeHtml(game.intro)}</p>`
