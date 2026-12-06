@@ -26,7 +26,7 @@ about.html          giới thiệu + ghi nguồn
 css/style.css       màu, chữ, header, footer, thẻ game dùng chung + trang chủ
 css/pages.css       trang Khám phá, Giới thiệu
 css/game.css        trang chi tiết
-js/games.js         dữ liệu 154 game
+js/games.js         dữ liệu 300 game
 js/main.js          hàm dùng chung: định dạng số liệu, thẻ game, header, menu
 js/home.js          trang chủ
 js/explore.js       bộ lọc, tìm kiếm trang Khám phá

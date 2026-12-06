@@ -28,7 +28,7 @@ const LEVELS = ["Dễ", "Vừa", "Khó", "Rất khó"];
 
 const SORTS = {
   rating: { label: "Rating cao nhất", compare: (a, b) => (b.rating || 0) - (a.rating || 0) },
-  name:   { label: "Tên A–Z",         compare: (a, b) => a.name.localeCompare(b.name) },
+  name:   { label: "Tên A–Z",         compare: (a, b) => (a.nameVi || a.name).localeCompare(b.nameVi || b.name, "vi") },
   year:   { label: "Mới ra mắt",      compare: (a, b) => (b.year || 0) - (a.year || 0) },
   easy:   { label: "Dễ chơi trước",   compare: (a, b) => (a.weight || 9) - (b.weight || 9) }
 };
@@ -52,7 +52,7 @@ function matches(game) {
   if (state.players && !canPlay(game, Number(state.players))) return false;
   if (state.time) {
     const option = TIME_OPTIONS.find((item) => item.value === state.time);
-    if (!game.time || !option.test(game.time)) return false;
+    if (!game.time || !option || !option.test(game.time)) return false;
   }
   if (state.level && difficultyLevel(game.weight).label !== state.level) return false;
   if (state.cat && !game.categories.includes(state.cat)) return false;
@@ -114,6 +114,12 @@ function readUrl() {
   Object.keys(DEFAULTS).forEach((key) => {
     if (params.has(key)) state[key] = params.get(key);
   });
+  if (!PLAYER_OPTIONS.some((o) => o.value === state.players)) state.players = DEFAULTS.players;
+  if (!TIME_OPTIONS.some((o) => o.value === state.time)) state.time = DEFAULTS.time;
+  if (state.level && !LEVELS.includes(state.level)) state.level = DEFAULTS.level;
+  if (state.cat && !CATEGORIES[state.cat]) state.cat = DEFAULTS.cat;
+  if (state.col && !COLLECTIONS.some((c) => c.id === state.col)) state.col = DEFAULTS.col;
+  state.saved = state.saved === "1" ? "1" : "";
   if (!SORTS[state.sort]) state.sort = DEFAULTS.sort;
 }
 
@@ -144,7 +150,7 @@ function render() {
   const collection = COLLECTIONS.find((item) => item.id === state.col);
   activeCol.hidden = !collection;
   if (collection) {
-    activeCol.innerHTML = `Bộ sưu tập: <strong>${collection.title}</strong>
+    activeCol.innerHTML = `Bộ sưu tập: <strong>${escapeHtml(collection.title)}</strong>
       <button type="button" class="lux-chip-close" id="clear-col" aria-label="Bỏ lọc bộ sưu tập">✕</button>`;
   }
   renderPageMode();
@@ -199,12 +205,19 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.innerWidth <= 1000) document.getElementById("lux-filters").open = false;
 
   const form = document.getElementById("filter-form");
-  form.addEventListener("input", update);
-  form.addEventListener("change", update);
+  let searchTimer = null;
+  form.q.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(update, 150);
+  });
+  form.addEventListener("change", (event) => {
+    if (event.target !== form.q) update();
+  });
   form.addEventListener("submit", (event) => event.preventDefault());
   document.getElementById("f-sort").addEventListener("change", update);
 
   document.getElementById("f-reset").addEventListener("click", () => {
+    clearTimeout(searchTimer);
     Object.assign(state, DEFAULTS, { shown: PAGE_SIZE });
     syncForm();
     render();

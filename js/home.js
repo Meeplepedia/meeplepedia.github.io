@@ -12,8 +12,8 @@ function renderHero() {
   let current = 0;
   const showCaption = () => {
     const game = slides[current];
-    caption.href = `game.html?id=${game.id}`;
-    caption.innerHTML = `<span>Đang trưng bày</span> ${game.name}`;
+    caption.href = `game.html?id=${encodeURIComponent(game.id)}`;
+    caption.innerHTML = `<span>Đang trưng bày</span> ${escapeHtml(game.name)}`;
   };
   showCaption();
 
@@ -34,11 +34,11 @@ function renderLuxCollections() {
     const games = GAMES.filter((game) => game.collections.includes(collection.id));
     const cover = games.find((game) => game.banner);
     return `
-      <a class="lux-collection" href="games.html?col=${collection.id}">
-        ${cover ? `<img src="${cover.banner}" alt="" loading="lazy">` : ""}
+      <a class="lux-collection" href="games.html?col=${encodeURIComponent(collection.id)}">
+        ${cover ? `<img src="${escapeHtml(cover.banner)}" alt="" loading="lazy">` : ""}
         <div class="lux-collection-text">
-          <h3>${collection.title}</h3>
-          <p>${collection.desc}</p>
+          <h3>${escapeHtml(collection.title)}</h3>
+          <p>${escapeHtml(collection.desc)}</p>
         </div>
       </a>`;
   }).join("");
