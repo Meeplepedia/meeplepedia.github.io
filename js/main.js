@@ -104,14 +104,15 @@ function shelfGames() {
 
 // Ảnh bìa: dùng ảnh thật nếu có, không thì vẽ ảnh tạm bằng CSS
 function renderCover(game) {
+  const safeName = escapeHtml(game.name);
   if (game.image) {
-    return `<img class="cover" src="${game.image}" alt="Ảnh bìa ${game.name}" loading="lazy">`;
+    return `<img class="cover" src="${escapeHtml(game.image)}" alt="Ảnh bìa ${safeName}" loading="lazy">`;
   }
   const category = mainCategory(game);
   return `
-    <div class="cover cover-placeholder" style="--accent: ${category.color}" role="img" aria-label="Ảnh tạm của ${game.name}">
+    <div class="cover cover-placeholder" style="--accent: ${category.color}" role="img" aria-label="Ảnh tạm của ${safeName}">
       <span class="cover-icon">${category.icon}</span>
-      <span class="cover-name">${game.name}</span>
+      <span class="cover-name">${safeName}</span>
     </div>`;
 }
 
@@ -120,7 +121,8 @@ function escapeHtml(text) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 // Câu hiện lên khi rê chuột vào thẻ: lấy phần giới thiệu, game chưa có giới thiệu thì ghép từ thể loại và tác giả
@@ -137,8 +139,8 @@ function renderCard(game) {
   const level = difficultyLevel(game.weight);
   const displayName = escapeHtml(game.nameVi || game.name);
   return `
-    <article class="card lux-card" data-game-id="${game.id}">
-      <a class="lux-card-link" href="game.html?id=${game.id}">
+    <article class="card lux-card" data-game-id="${escapeHtml(game.id)}">
+      <a class="lux-card-link" href="game.html?id=${encodeURIComponent(game.id)}">
         <div class="card-inner">
           <div class="card-front">
             ${renderCover(game)}
@@ -199,7 +201,7 @@ function renderPreviewMediaFallback(game, photoClass) {
 }
 
 function setupGamePreview() {
-  if (typeof GAMES === "undefined") return;
+  if (typeof GAMES === "undefined" || !document.querySelector(".lux-grid")) return;
 
   const popover = document.createElement("div");
   popover.id = "game-popover";
@@ -265,7 +267,7 @@ function setupGamePreview() {
           <button type="button" class="gp-btn gp-btn-primary" data-action="expand">⤢ Xem nhanh</button>
           <button type="button" class="gp-btn gp-btn-save" data-action="save"
                   aria-pressed="${saved}" title="${saved ? "Bỏ khỏi tủ game" : "Lưu vào tủ game"}">${saved ? "♥" : "♡"}</button>
-          <a class="gp-btn gp-btn-link" href="game.html?id=${game.id}">Chi tiết →</a>
+          <a class="gp-btn gp-btn-link" href="game.html?id=${encodeURIComponent(game.id)}">Chi tiết →</a>
         </div>
       </div>`;
   }
@@ -421,7 +423,7 @@ function setupGamePreview() {
           <button type="button" class="lux-btn lux-btn-outline gm-save-btn" data-modal-save aria-pressed="${saved}">
             ${saved ? "♥ Đã lưu vào tủ game" : "♡ Lưu vào tủ game"}
           </button>
-          <a class="lux-btn lux-btn-gold" href="game.html?id=${game.id}">Mở trang chi tiết →</a>
+          <a class="lux-btn lux-btn-gold" href="game.html?id=${encodeURIComponent(game.id)}">Mở trang chi tiết →</a>
         </footer>
       </div>`;
   }
@@ -535,7 +537,27 @@ function setupGamePreview() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && activeModalId) closeModal();
+    if (event.key === "Escape") {
+      if (activeModalId) closeModal();
+      else if (!popover.hidden) hidePopover();
+      return;
+    }
+    if (event.key === "Tab" && activeModalId) {
+      const dialog = modal.querySelector(".gm-dialog");
+      if (!dialog) return;
+      const focusables = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   window.addEventListener("scroll", hidePopover, { passive: true });
@@ -584,9 +606,28 @@ function setupMenu() {
   const button = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
   if (!button || !nav) return;
-  button.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+
+  const setMenuState = (open) => {
+    nav.classList.toggle("open", open);
     button.setAttribute("aria-expanded", open);
+    button.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+  };
+
+  button.addEventListener("click", () => {
+    setMenuState(!nav.classList.contains("open"));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenuState(false);
+      button.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (nav.classList.contains("open") && !nav.contains(event.target) && !button.contains(event.target)) {
+      setMenuState(false);
+    }
   });
 }
 

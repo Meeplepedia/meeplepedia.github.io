@@ -105,14 +105,6 @@ img { display: block; max-width: 100%; }
 }
 
 /* ===== Dùng chung cho trang chi tiết ===== */
-.empty-note {
-  padding: 16px 20px;
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  color: var(--muted);
-}
-
 .not-found { text-align: center; padding: 64px 0; }
 
 /* Chữ ánh kim: gradient vàng chạy chậm qua chữ */

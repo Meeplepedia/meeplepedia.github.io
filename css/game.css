@@ -42,11 +42,11 @@
 
 .game-search { flex: 1; min-width: 0; }
 
-.game-search:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.game-search:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 
 .list-toggle { flex: none; font-weight: 700; white-space: nowrap; cursor: pointer; }
 
-.list-toggle:hover { border-color: var(--primary); }
+.list-toggle:hover { border-color: var(--gold); }
 
 .game-tiles {
   display: grid;
@@ -218,7 +218,7 @@
 
 .showcase-title {
   margin: 0;
-  font-family: "Dancing Script", cursive;
+  font-family: "Playfair Display", serif;
   font-size: clamp(3rem, 7vw, 6.5rem);
   font-weight: 700;
   line-height: 1.05;
@@ -230,7 +230,7 @@
 
 .showcase-sub {
   margin: 4px 0 16px;
-  font-family: "Oswald", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -250,7 +250,7 @@
   background: color-mix(in srgb, var(--surface) 75%, transparent);
   border: 1px solid var(--border);
   border-radius: 10px;
-  font-family: "Oswald", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-size: 1.05rem;
   font-weight: 500;
   backdrop-filter: blur(6px);
@@ -280,7 +280,7 @@
 
 .panel-title {
   margin: 0 0 12px;
-  font-family: "Oswald", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 1.6rem;
   font-style: italic;
   letter-spacing: 0.02em;
@@ -307,7 +307,7 @@
 
 .panel-body h3 {
   margin: 16px 0 6px;
-  font-family: "Oswald", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-size: 1.05rem;
   text-transform: uppercase;
 }
@@ -343,14 +343,14 @@
 .stat-table tr.wide { grid-column: 1 / -1; }
 
 .stat-table th {
-  font-family: "Oswald", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 500;
   text-align: left;
   text-transform: uppercase;
 }
 
 .stat-table td {
-  font-family: "Oswald", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 1.2rem;
   font-weight: 700;
   text-align: right;
@@ -369,7 +369,7 @@
 }
 
 .level-score {
-  font-family: "Oswald", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 1.8rem;
   font-weight: 700;
   color: var(--level);
@@ -474,7 +474,7 @@
 .node-icon { font-size: 2rem; line-height: 1; }
 
 .node-label {
-  font-family: "Oswald", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -762,7 +762,13 @@ body { background: var(--bg); color: var(--text); }
 
 .level-score { font-family: "Playfair Display", serif; }
 
-.empty-note { background: transparent; border-color: var(--border); }
+.empty-note {
+  padding: 16px 20px;
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
 
 /* ===== 6 nút tròn: huy chương viền kim loại ===== */
 .node-ring::before { border-color: rgba(201, 164, 92, 0.35); }
@@ -781,7 +787,7 @@ body { background: var(--bg); color: var(--text); }
 
 .node[aria-pressed="true"] {
   background: var(--metal);
-  color: #0a0f1a;
+  color: var(--ink);
 }
 
 .node-label {
@@ -800,7 +806,7 @@ body { background: var(--bg); color: var(--text); }
   padding: 2px 12px;
   border-radius: 999px;
   background: var(--metal);
-  color: #0a0f1a;
+  color: var(--ink);
 }
 
 /* ===== Footer ===== */
@@ -834,11 +840,17 @@ body { background: var(--bg); color: var(--text); }
 .shelf-btn[aria-pressed="true"] {
   border-color: transparent;
   background: var(--metal);
-  color: #0a0f1a;
+  color: var(--ink);
 }
 
 /* Tiêu đề bảng: dải sáng vàng lướt qua chữ (cùng kiểu với tiêu đề các trang, keyframes ở style.css) */
 .panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-title-text {
   background: linear-gradient(110deg, var(--text) 0%, var(--text) 42%, #c9a45c 47%, var(--gold-text) 50%, #c9a45c 53%, var(--text) 58%, var(--text) 100%);
   background-size: 300% 100%;
   background-position: 100% 0;
@@ -849,5 +861,6 @@ body { background: var(--bg); color: var(--text); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel-title { animation: none; }
+  .panel-title-text,
+  .showcase-title { animation: none; }
 }

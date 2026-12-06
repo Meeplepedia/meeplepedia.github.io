@@ -38,9 +38,9 @@ let currentPanel = null;   // null = đang xem bảng thông số
 function renderText(value, ordered) {
   if (Array.isArray(value)) {
     const tag = ordered ? "ol" : "ul";
-    return `<${tag}>${value.map((item) => `<li>${item}</li>`).join("")}</${tag}>`;
+    return `<${tag}>${value.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</${tag}>`;
   }
-  return `<p>${value}</p>`;
+  return `<p>${escapeHtml(value)}</p>`;
 }
 
 function emptyNote(text) {
@@ -54,14 +54,14 @@ function renderTile(game) {
   const selected = currentGame && currentGame.id === game.id;
   return `
     <li>
-      <a class="tile" href="?id=${game.id}" data-game-id="${game.id}"
+      <a class="tile" href="?id=${encodeURIComponent(game.id)}" data-game-id="${escapeHtml(game.id)}"
          style="--accent: ${mainCategory(game).color}" ${selected ? 'aria-current="page"' : ""}>
         <span class="badge badge-players" title="Số người chơi: ${formatRange(game.players)}">👥 ${formatRange(game.players)}</span>
         <div class="tile-cover">
           ${renderCover(game)}
           <span class="badge badge-level" style="--level: ${level.color}" title="Độ khó: ${level.label} (${orDash(game.weight, "/5")})">${level.label}</span>
         </div>
-        <span class="tile-name">${game.nameVi || game.name}</span>
+        <span class="tile-name">${escapeHtml(game.nameVi || game.name)}</span>
         <span class="tile-meta">⏱ ${formatTime(game.time)} · ${orDash(game.age, "+")}</span>
       </a>
     </li>`;
@@ -82,7 +82,7 @@ const PANEL_CONTENT = {
     const tags = game.categories
       .map((id) => `<span class="tag" style="--accent: ${CATEGORIES[id].color}">${CATEGORIES[id].icon} ${CATEGORIES[id].name}</span>`)
       .join("");
-    const intro = game.intro ? `<p>${game.intro}</p>` : emptyNote("ℹ️ Giới thiệu đang được cập nhật.");
+    const intro = game.intro ? `<p>${escapeHtml(game.intro)}</p>` : emptyNote("ℹ️ Giới thiệu đang được cập nhật.");
     return `${intro}<div class="tags">${tags}</div>`;
   },
 
@@ -111,11 +111,11 @@ const PANEL_CONTENT = {
         .join("");
       // Luật đầy đủ nhập từ rulebooks/*.md: các mục tự đặt tên, nội dung đã là HTML
       if (Array.isArray(game.rules.sections)) {
-        html += game.rules.sections.map((section) => `<h3>${section.title}</h3>${section.html}`).join("");
+        html += game.rules.sections.map((section) => `<h3>${escapeHtml(section.title)}</h3>${section.html}`).join("");
       }
     }
     if (game.rulebook) {
-      html += `<p class="rulebook-link"><a class="lux-btn lux-btn-gold" href="${game.rulebook}" target="_blank" rel="noopener">📖 Xem sách luật gốc</a></p>`;
+      html += `<p class="rulebook-link"><a class="lux-btn lux-btn-gold" href="${escapeHtml(game.rulebook)}" target="_blank" rel="noopener">📖 Xem sách luật gốc</a></p>`;
     }
     return html || emptyNote("📜 Luật chơi đang được cập nhật.");
   },
@@ -123,8 +123,8 @@ const PANEL_CONTENT = {
   "video": (game) => {
     if (!game.videos || game.videos.length === 0) return emptyNote("▶️ Video hướng dẫn đang được cập nhật.");
     return game.videos.map((videoId) => `
-      <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${videoId}"
-              title="Video hướng dẫn ${game.name}" loading="lazy"
+      <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}"
+              title="Video hướng dẫn ${escapeHtml(game.name)}" loading="lazy"
               allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`).join("");
   },
 
@@ -148,7 +148,7 @@ const PANEL_CONTENT = {
 function renderStats(game) {
   const level = difficultyLevel(game.weight);
   return `
-    <h2 class="panel-title" id="info-panel-title">Thông số board game</h2>
+    <h2 class="panel-title" id="info-panel-title"><span class="panel-title-text">Thông số board game</span></h2>
     <table class="stat-table">
       <tbody>
         <tr><th scope="row">Số người chơi</th><td>${formatRange(game.players)}</td></tr>
@@ -157,8 +157,8 @@ function renderStats(game) {
         <tr><th scope="row">Độ khó</th><td>${game.weight ? `${game.weight}/5 · ${level.label}` : "—"}</td></tr>
         <tr><th scope="row">Năm phát hành</th><td>${orDash(game.year)}</td></tr>
         <tr><th scope="row">Rating</th><td>${game.rating ? `${game.rating}/10` : "—"}</td></tr>
-        <tr class="wide"><th scope="row">Tác giả</th><td>${orDash(game.designer)}</td></tr>
-        <tr class="wide"><th scope="row">Nhà phát hành</th><td>${orDash(game.publisher)}</td></tr>
+        <tr class="wide"><th scope="row">Tác giả</th><td>${escapeHtml(orDash(game.designer))}</td></tr>
+        <tr class="wide"><th scope="row">Nhà phát hành</th><td>${escapeHtml(orDash(game.publisher))}</td></tr>
       </tbody>
     </table>`;
 }
@@ -167,7 +167,7 @@ function renderPanel(game, panelId) {
   const panel = PANELS.find((item) => item.id === panelId);
   return `
     <div class="panel-head">
-      <h2 class="panel-title" id="info-panel-title">${panel.icon} ${panel.label}</h2>
+      <h2 class="panel-title" id="info-panel-title"><span class="panel-title-icon" aria-hidden="true">${panel.icon}</span><span class="panel-title-text">${panel.label}</span></h2>
       <button type="button" class="panel-close" data-close-panel>✕ Đóng</button>
     </div>
     <div class="panel-body">${PANEL_CONTENT[panelId](game)}</div>`;
@@ -203,7 +203,7 @@ function renderShowcase(container, game) {
     .join(" ");
   const photo = game.banner || game.image;
   const background = photo
-    ? `<img class="showcase-photo" src="${photo}" alt="">`
+    ? `<img class="showcase-photo" src="${escapeHtml(photo)}" alt="">`
     : `<span class="showcase-icon">${category.icon}</span>`;
   const nodes = PANELS.map((panel, index) => `
     <button type="button" class="node node-${index + 1}" data-panel="${panel.id}"
@@ -217,8 +217,8 @@ function renderShowcase(container, game) {
     <div class="showcase-bg" aria-hidden="true">${background}</div>
     <div class="showcase-content">
       <header class="showcase-head">
-        <h1 class="showcase-title">${game.name}</h1>
-        <p class="showcase-sub">${[game.nameVi, game.year].filter(Boolean).join(" · ")}</p>
+        <h1 class="showcase-title">${escapeHtml(game.name)}</h1>
+        <p class="showcase-sub">${escapeHtml([game.nameVi, game.year].filter(Boolean).join(" · "))}</p>
         <ul class="quick-bar" aria-label="Thông tin nhanh">
           <li title="Số người chơi">👥 ${formatRange(game.players)} người</li>
           <li title="Thời gian">⏱ ${formatTime(game.time)}</li>
@@ -233,7 +233,7 @@ function renderShowcase(container, game) {
         ${renderStats(game)}
       </section>
 
-      <nav class="node-ring" aria-label="Nội dung của ${game.name}">
+      <nav class="node-ring" aria-label="Nội dung của ${escapeHtml(game.name)}">
         ${nodes}
         <div class="node-center">
           ${renderCover(game)}
@@ -263,7 +263,7 @@ function selectGame(id, push) {
     return;
   }
 
-  if (push) history.pushState({ id }, "", `?id=${id}`);
+  if (push) history.pushState({ id }, "", `?id=${encodeURIComponent(id)}`);
   document.title = `${currentGame.name} – Luật chơi & giới thiệu | MeeplePedia`;
   renderShowcase(showcase, currentGame);
 }
@@ -285,6 +285,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const collapsed = document.getElementById("detail-layout").classList.toggle("list-collapsed");
     listToggle.setAttribute("aria-expanded", !collapsed);
     listToggle.textContent = collapsed ? "▶" : "◀ Thu nhỏ";
+    listToggle.setAttribute("aria-label", collapsed ? "Mở danh sách game" : "Thu nhỏ danh sách game");
+    listToggle.title = collapsed ? "Mở danh sách game" : "Thu nhỏ danh sách game";
   });
 
   // Bấm vào game (ở danh sách hoặc mục Tương tự): đổi game tại chỗ, giữ Ctrl/giữa chuột thì mở tab mới như thường
@@ -302,9 +304,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const node = event.target.closest("[data-panel]");
     if (node) openPanel(node.dataset.panel);
     if (event.target.closest("[data-close-panel]")) openPanel(currentPanel);
-    if (event.target.closest("#shelf-btn")) {
-      toggleSaved(currentGame.id);
-      document.getElementById("shelf-btn").outerHTML = renderShelfButton(currentGame);
+    const shelfBtn = event.target.closest("#shelf-btn");
+    if (shelfBtn) {
+      const saved = toggleSaved(currentGame.id);
+      shelfBtn.setAttribute("aria-pressed", saved);
+      shelfBtn.textContent = saved ? "♥ Đã lưu vào tủ game" : "♡ Lưu vào tủ game";
     }
   });
 
