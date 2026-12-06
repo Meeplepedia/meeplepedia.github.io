@@ -156,8 +156,6 @@ function renderCard(game) {
           <div class="card-back" aria-hidden="true"></div>
         </div>
       </a>
-      <button type="button" class="lux-card-quick" data-quick-view="${game.id}"
-              aria-label="Xem nhanh ${displayName}" title="Xem nhanh">⤢</button>
     </article>`;
 }
 
@@ -516,15 +514,6 @@ function setupGamePreview() {
       actionEl.title = saved ? "Bỏ khỏi tủ game" : "Lưu vào tủ game";
       actionEl.textContent = saved ? "♥" : "♡";
     }
-  });
-
-  // Nút Xem nhanh trên thẻ (mở thẳng Tầng 2, hỗ trợ cả mobile & bàn phím)
-  document.addEventListener("click", (event) => {
-    const quickBtn = event.target.closest("[data-quick-view]");
-    if (!quickBtn) return;
-    event.preventDefault();
-    event.stopPropagation();
-    openModal(quickBtn.dataset.quickView);
   });
 
   // Sự kiện trong Modal Tầng 2

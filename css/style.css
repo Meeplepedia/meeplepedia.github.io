@@ -539,49 +539,6 @@ img { display: block; max-width: 100%; }
   text-decoration: none;
 }
 
-.lux-card-quick {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background: rgba(10, 15, 26, 0.78);
-  color: var(--gold-light);
-  font-size: 0.95rem;
-  line-height: 1;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease);
-}
-
-.lux-card-quick:hover {
-  background: var(--gold);
-  color: var(--ink);
-  transform: scale(1.08);
-}
-
-.lux-card-quick:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 2px;
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .lux-card-quick { opacity: 0; }
-  .lux-card:is(:hover, :focus-within) .lux-card-quick { opacity: 1; }
-}
-
-@media (hover: none) {
-  .lux-card-quick { opacity: 0.92; }
-}
-
 /* Viền ánh kim 1px: nền gradient lộ ra quanh mặt thẻ */
 .lux-card .card-inner {
   position: relative;
@@ -1401,6 +1358,5 @@ body.gm-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .gp-popover,
   .gm-backdrop,
-  .gm-dialog,
-  .lux-card-quick { transition: none; }
+  .gm-dialog { transition: none; }
 }
