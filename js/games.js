@@ -24,7 +24,11 @@
 // Trường tùy chọn (thêm khi viết xong luật):
 //   rulesSummary  mảng 5–7 gạch đầu dòng "Luật trong 1 phút"
 //   rules         { components, setup, goal, turn, end, mistakes, tips }, mỗi mục là chuỗi hoặc mảng
+//                 hoặc { components: "<html>", sections: [{ title, html }] } khi nhập từ rulebooks/*.md
+//   rulebook      link sách luật gốc (PDF hoặc trang BGG)
 //   videos        mảng ID video YouTube
+//
+// Nội dung nhóm viết (noi-dung/*.md, rulebooks/*.md) đã nhập vào file này ngày 06/12/2026.
 
 const CATEGORIES = {
   "chien-thuat": { name: "Chiến thuật", color: "#c0392b", icon: "♜" },
@@ -57,9 +61,10 @@ const GAMES = [
     collections: [],
     designer: "Adam Kwapiński",
     publisher: "Awaken Realms",
-    intro: "",
+    intro: "Phi hành đoàn tỉnh dậy khỏi giấc ngủ đông và phát hiện con tàu đã bị sinh vật ngoài hành tinh chiếm. Mỗi người còn giữ một nhiệm vụ bí mật, nên vừa phải hợp tác để sống sót vừa phải đề phòng chính đồng đội. Tiếng động trong hành lang và túi quái rút ra mỗi lượt làm ván nào cũng căng như xem phim kinh dị.",
     image: "assets/images/001/001.webp",
-    banner: "assets/images/001/001b.webp"
+    banner: "assets/images/001/001b.webp",
+    videos: ["wc3TK-izt8g"]
   },
   {
     id: "blood-on-the-clocktower",
@@ -76,9 +81,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Steven Medway",
     publisher: "The Pandemonium Institute",
-    intro: "",
+    intro: "Một người làm Người kể chuyện, những người còn lại chia thành phe dân làng và phe quỷ. Ban đêm mỗi người nhận thông tin riêng theo vai của mình, ban ngày cả nhóm tranh luận rồi bỏ phiếu xử tử. Khác Ma Sói, người đã chết vẫn được nói chuyện và còn một lá phiếu cuối, nên không ai phải ngồi chơi xơi nước.",
     image: "assets/images/002/002.webp",
-    banner: "assets/images/002/002b.webp"
+    banner: "assets/images/002/002b.webp",
+    videos: ["M-aZP47Nm9g"]
   },
   {
     id: "terraforming-mars",
@@ -95,9 +101,10 @@ const GAMES = [
     collections: [],
     designer: "Jacob Fryxelius",
     publisher: "FryxGames",
-    intro: "",
+    intro: "Mỗi người điều hành một tập đoàn tham gia biến sao Hỏa thành nơi con người sống được. Bạn đánh bài dự án để tăng nhiệt độ, oxy và tạo đại dương, đồng thời xây dần nền kinh tế của riêng mình. Game có hơn 200 lá dự án khác nhau nên hầu như không ván nào giống ván nào.",
     image: "assets/images/003/003.webp",
-    banner: "assets/images/003/003b.webp"
+    banner: "assets/images/003/003b.webp",
+    videos: ["Q2QC2TlH30Y"]
   },
   {
     id: "kemet-blood-and-sand",
@@ -114,9 +121,10 @@ const GAMES = [
     collections: [],
     designer: "Jacques Bariot, Guillaume Montiage",
     publisher: "Matagot",
-    intro: "",
+    intro: "Người chơi là các phe Ai Cập cổ đại tranh nhau điểm uy tín. Bạn mua sức mạnh ở các kim tự tháp, triệu hồi quái thú thần thoại rồi đem quân đi đánh. Game thưởng điểm cho người tấn công, nên trận nào cũng giao tranh liên tục.",
     image: "assets/images/004/004.webp",
-    banner: "assets/images/004/004b.webp"
+    banner: "assets/images/004/004b.webp",
+    videos: ["L9LHCAasWrE"]
   },
   {
     id: "cyclades",
@@ -133,9 +141,10 @@ const GAMES = [
     collections: [],
     designer: "Bruno Cathala, Ludovic Maublanc",
     publisher: "Matagot",
-    intro: "",
+    intro: "Ở Hy Lạp cổ đại, mỗi vòng người chơi đấu giá để được một vị thần phù hộ: Ares cho đánh trên bộ, Poseidon cho đi biển, Athena cho thêm triết gia. Ai xây được hai đô thị trước sẽ thắng. Đấu giá là phần gay cấn nhất, vì muốn giành vị thần mình cần thì thường phải trả giá đắt.",
     image: "assets/images/005/005.webp",
-    banner: "assets/images/005/005b.webp"
+    banner: "assets/images/005/005b.webp",
+    videos: ["9TsWxaDkgX4"]
   },
   {
     id: "7-wonders-duel",
@@ -152,9 +161,10 @@ const GAMES = [
     collections: [],
     designer: "Antoine Bauza, Bruno Cathala",
     publisher: "Repos Production",
-    intro: "",
+    intro: "Đây là phiên bản hai người của 7 Wonders, hai bên lần lượt lấy bài từ một hình kim tự tháp xếp sẵn trên bàn. Có ba cách thắng: nhiều điểm nhất cuối game, đẩy quân tới thủ đô đối thủ, hoặc gom đủ biểu tượng khoa học. Mỗi lá bạn lấy đi có thể lật ra một lá tốt cho đối phương, nên lượt nào cũng phải tính.",
     image: "assets/images/006/006.webp",
-    banner: "assets/images/006/006b.webp"
+    banner: "assets/images/006/006b.webp",
+    videos: ["sqzLaARcCYk"]
   },
   {
     id: "blood-rage",
@@ -171,9 +181,10 @@ const GAMES = [
     collections: [],
     designer: "Eric M. Lang",
     publisher: "CMON",
-    intro: "",
+    intro: "Thế giới Bắc Âu sắp đến ngày tận thế Ragnarök, và các bộ tộc Viking tranh nhau chết thật vẻ vang để được vào Valhalla. Mỗi thời kỳ người chơi chuyền tay nhau chọn bài, rồi đưa quân đi cướp phá các vùng đất. Thua trận vẫn có thể ghi điểm, nên ai cũng sẵn sàng lao vào đánh.",
     image: "assets/images/007/007.webp",
-    banner: "assets/images/007/007b.webp"
+    banner: "assets/images/007/007b.webp",
+    videos: ["-OYZnuW5gxo"]
   },
   {
     id: "five-tribes-the-djinns-of-naqala",
@@ -183,16 +194,17 @@ const GAMES = [
     year: 2014,
     players: [2, 4],
     time: [40, 80],
-    age: null,
+    age: 13,
     weight: 2.9,
     rating: null,
     categories: ["chien-thuat", "gia-dinh"],
     collections: [],
     designer: "Bruno Cathala",
-    publisher: null,
-    intro: "",
+    publisher: "Days of Wonder",
+    intro: "Bàn chơi là một lưới ô đất đầy người gỗ năm màu. Mỗi lượt bạn bốc hết người ở một ô rồi rải dần từng con như chơi ô ăn quan, và con cuối cùng quyết định bạn được làm gì. Một lượt có rất nhiều nước đi khác nhau, người thích tính toán sẽ mê.",
     image: "assets/images/008/008.webp",
-    banner: "assets/images/008/008b.webp"
+    banner: "assets/images/008/008b.webp",
+    videos: ["Ugqtx51DkI8"]
   },
   {
     id: "the-lord-of-the-rings-fate-of-the-fellowship",
@@ -209,9 +221,10 @@ const GAMES = [
     collections: [],
     designer: "Matt Leacock",
     publisher: "Z-Man Games",
-    intro: "",
+    intro: "Game hợp tác của Matt Leacock, tác giả Pandemic, lấy bối cảnh Chúa tể những chiếc nhẫn. Cả nhóm phải đưa Frodo và Sam mang chiếc Nhẫn đến núi Diệt Vong, trong khi quân bóng tối của Sauron tràn ra khắp Trung Địa. Ai cũng phải lo phần đất của mình mà vẫn phải hỗ trợ nhau, giống cảm giác chơi Pandemic.",
     image: "assets/images/009/009.webp",
-    banner: "assets/images/009/009b.webp"
+    banner: "assets/images/009/009b.webp",
+    videos: ["AEieAu1NFJY"]
   },
   {
     id: "not-alone",
@@ -228,9 +241,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Ghislain Masson",
     publisher: "Geek Attitude Games",
-    intro: "",
+    intro: "Một người làm Sinh vật săn mồi, những người còn lại là phi hành đoàn bị kẹt trên một hành tinh lạ, chờ tàu cứu hộ. Mỗi lượt người bị săn bí mật chọn một nơi để trốn, còn Sinh vật đoán xem họ đang ở đâu. Một đấu nhiều và đoán ý nhau liên tục nên chơi rất cuốn.",
     image: "assets/images/010/010.webp",
-    banner: "assets/images/010/010b.webp"
+    banner: "assets/images/010/010b.webp",
+    videos: ["hWNd8wVhxpQ"]
   },
   {
     id: "patchwork",
@@ -247,9 +261,20 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Uwe Rosenberg",
     publisher: "Lookout Games",
-    intro: "",
+    intro: "Hai người thi nhau may một tấm chăn từ những mảnh vải có hình giống khối Tetris. Mỗi mảnh vải tốn nút áo và tốn thời gian, ai đi hết đường thời gian trước thì phải dừng. Luật đơn giản, ván ngắn, nhưng xếp vải sao cho kín chỗ khó hơn bạn tưởng.",
     image: "assets/images/011/011.webp",
-    banner: "assets/images/011/011b.webp"
+    banner: "assets/images/011/011b.webp",
+    videos: ["QannS-Ve-kI"],
+    rulebook: "https://www.lookout-spiele.de/upload/en_patchwork.html_Rules_Patchwork_EN.pdf",
+    rulesSummary: [
+      "Hai bạn thi nhau may một tấm chăn có 9x9; ai có nhiều nút áo hơn khi hết trò thì thắng.",
+      "Bạn dùng nút áo để trả tiền mua vải. Cuối trò, nút còn lại cũng được tính là điểm.",
+      "Trên bàn có một con đường gồm nhiều ô, hai bạn mỗi người có một quân đi trên đó. Quân của ai đang ở phía sau thì đến lượt người đó chơi.",
+      "Đến lượt, bạn chọn một trong hai việc: mua một miếng vải, hoặc nghỉ để lấy thêm nút.",
+      "Muốn mua vải thì chọn 1 trong 3 miếng ở gần nhất, trả nút, rồi đặt miếng vải lên tấm chăn của mình. Miếng vải không được chồng lên nhau.",
+      "Mua vải xong thì đi quân tới trước trên con đường đó, số ô ghi trên miếng vải. Đi qua ô có hình nút áo thì nhận thêm nút.",
+      "Khi cả hai tới cuối đường thì hết trò. Mỗi ô trống trên chăn bị trừ 2 điểm. Ai còn nhiều điểm hơn là người thắng."
+    ]
   },
   {
     id: "harmonies",
@@ -266,9 +291,10 @@ const GAMES = [
     collections: [],
     designer: "Johan Benvenuto",
     publisher: "Libellud",
-    intro: "",
+    intro: "Mỗi người dựng một vùng đất trên bảng ô lục giác bằng các khối gỗ màu tượng trưng cho núi, cây, sông và nhà. Bạn chọn thẻ động vật rồi xếp cảnh quan cho khớp với nơi sống của chúng để ghi điểm. Nhìn bảng của mình dần thành một bức tranh nhỏ là cảm giác rất dễ chịu.",
     image: "assets/images/012/012.webp",
-    banner: "assets/images/012/012b.webp"
+    banner: "assets/images/012/012b.webp",
+    videos: ["giqgxWiT0vs"]
   },
   {
     id: "bruxelles-1893",
@@ -285,9 +311,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Etienne Espreman",
     publisher: "Pearl Games",
-    intro: "",
+    intro: "Người chơi là kiến trúc sư theo trường phái Art Nouveau ở Brussels năm 1893. Bạn đặt người vào các ô hành động để xây nhà, làm tác phẩm nghệ thuật, mua vật liệu và lấy lòng giới quý tộc. Mỗi cột hành động còn có một cuộc đấu giá nhỏ quyết định ai được thưởng, nên phải tính nhiều lớp cùng lúc.",
     image: "assets/images/013/013.webp",
-    banner: "assets/images/013/013b.webp"
+    banner: "assets/images/013/013b.webp",
+    videos: ["Z-OBrL4BMl4"]
   },
   {
     id: "the-artemis-project",
@@ -304,9 +331,10 @@ const GAMES = [
     collections: [],
     designer: "Daryl Chow, Daniel Rocchi",
     publisher: "Grand Gamers Guild",
-    intro: "",
+    intro: "Con người lập thuộc địa trên Europa, mặt trăng phủ băng của sao Mộc. Mỗi vòng người chơi lần lượt đặt xúc xắc vào các khu vực để lấy nước, năng lượng, tuyển người và xây công trình. Giá trị xúc xắc quyết định ai được phần thưởng, nên đặt chỗ nào và đặt lúc nào đều quan trọng.",
     image: "assets/images/014/014.webp",
-    banner: "assets/images/014/014b.webp"
+    banner: "assets/images/014/014b.webp",
+    videos: ["bqIcQxasbD4"]
   },
   {
     id: "catan",
@@ -325,7 +353,8 @@ const GAMES = [
     publisher: "KOSMOS",
     intro: "Người chơi là những nhóm khai hoang trên một hòn đảo mới. Bạn thu gỗ, gạch, lúa, cừu và quặng để xây đường, làng và thành phố. Điểm hấp dẫn nhất là trao đổi tài nguyên: ai cũng cần người khác, nhưng không ai muốn đối thủ thắng.",
     image: "assets/images/015/015.webp",
-    banner: "assets/images/015/015b.webp"
+    banner: "assets/images/015/015b.webp",
+    videos: ["L1pmN9hxmLQ"]
   },
   {
     id: "raptor",
@@ -342,9 +371,10 @@ const GAMES = [
     collections: [],
     designer: "Bruno Cathala, Bruno Faidutti",
     publisher: "Matagot",
-    intro: "",
+    intro: "Game hai người với hai phe khác hẳn nhau: một bên là khủng long mẹ cùng đàn con, bên kia là nhóm nhà khoa học muốn bắt sống chúng. Mỗi lượt cả hai bí mật chọn một lá bài, lá nhỏ hơn được dùng hiệu ứng đặc biệt còn lá lớn hơn được điểm hành động. Chơi xong một ván thường muốn đổi bên chơi lại ngay.",
     image: "assets/images/016/016.webp",
-    banner: "assets/images/016/016b.webp"
+    banner: "assets/images/016/016b.webp",
+    videos: ["JIN2VBGQGfM"]
   },
   {
     id: "the-resistance-avalon",
@@ -361,9 +391,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Don Eskridge",
     publisher: "Indie Boards & Cards",
-    intro: "",
+    intro: "Các hiệp sĩ của vua Arthur cùng đi làm nhiệm vụ, nhưng trong nhóm có tay sai của Mordred. Mỗi vòng cả bàn bầu ra một đội, rồi người trong đội bỏ phiếu kín cho nhiệm vụ thành công hay thất bại. Phe ác thắng nếu phá được ba nhiệm vụ, hoặc ám sát đúng Merlin ở cuối ván.",
     image: "assets/images/017/017.webp",
-    banner: "assets/images/017/017b.webp"
+    banner: "assets/images/017/017b.webp",
+    videos: ["z5tVbzeK3hs"]
   },
   {
     id: "secret-hitler",
@@ -380,9 +411,19 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Mike Boxleiter, Tommy Maranges, Max Temkin",
     publisher: "Goat, Wolf & Cabbage",
-    intro: "",
+    intro: "Bối cảnh là nước Đức thập niên 1930, người chơi chia thành phe Tự do và phe Phát xít, trong đó có một người bí mật là Hitler. Tổng thống và Thủ tướng cùng nhau chọn đạo luật được thông qua, nhưng một trong hai người có thể đang nói dối về lá bài mình nhận. Cả ván là buộc tội, chối cãi và tìm xem ai đang lừa cả bàn.",
     image: "assets/images/018/018.webp",
-    banner: "assets/images/018/018b.webp"
+    banner: "assets/images/018/018b.webp",
+    videos: ["Ojb0qupMqmA"],
+    rulebook: "https://www.secrethitler.com/assets/Secret_Hitler_Rules.pdf",
+    rulesSummary: [
+      "Mỗi người bí mật thuộc phe Tự do (đa số), phe Phát xít, hoặc là Hitler; phe Phát xít biết nhau còn phe Tự do thì không.",
+      "Mỗi vòng, Tổng thống đề cử một Thủ tướng; cả bàn bỏ phiếu Ja/Nein(Yes/No), nếu phiếu thua thì người kế tiếp làm Tổng thống.",
+      "Nếu đề cử được thông qua, Tổng thống rút 3 chính sách, bỏ 1 lá, đưa 2 lá cho Thủ tướng; Thủ tướng bỏ tiếp 1 lá và ban hành lá còn lại.",
+      "Hai người này được nói gì tùy ý về lá đã bỏ nên có thể nói dối; cả bàn tranh luận để đoán ai đáng tin.",
+      "Khi phe Phát xít có thêm chính sách, Tổng thống nhận quyền đặc biệt như xem bài, điều tra phe của ai đó hoặc loại người chơi.",
+      "Phe Tự do thắng khi ban hành 5 chính sách Tự do hoặc giết được Hitler; phe Phát xít thắng với 6 chính sách Phát xít hoặc khi Hitler được bầu làm Thủ tướng sau khi đã có 3 chính sách Phát xít."
+    ]
   },
   {
     id: "return-to-dark-tower",
@@ -399,9 +440,10 @@ const GAMES = [
     collections: [],
     designer: "Rob Daviau, Isaac Vega",
     publisher: "Restoration Games",
-    intro: "",
+    intro: "Giữa bàn là một tòa tháp điện tử biết xoay, phát âm thanh và nhả đầu lâu xuống các vùng đất xung quanh. Cả nhóm vào vai anh hùng đi diệt quái, tìm vật phẩm và tích lực để đánh bại thế lực trong tháp. Ứng dụng điện thoại điều khiển sự kiện nên mỗi ván diễn ra một kiểu.",
     image: "assets/images/019/019.webp",
-    banner: "assets/images/019/019b.webp"
+    banner: "assets/images/019/019b.webp",
+    videos: ["e1YKU_SK3Uk"]
   },
   {
     id: "citadels",
@@ -418,9 +460,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Bruno Faidutti",
     publisher: "Hans im Glück / Z-Man",
-    intro: "",
+    intro: "Mỗi vòng người chơi bí mật chọn một vai như Sát thủ, Kẻ trộm, Vua hay Kiến trúc sư, mỗi vai có một năng lực riêng. Bạn dùng vàng để xây công trình cho thành phố của mình. Đoán xem ai đang cầm vai nào để ám sát hoặc ăn trộm đúng người là phần vui nhất.",
     image: "assets/images/020/020.webp",
-    banner: "assets/images/020/020b.webp"
+    banner: "assets/images/020/020b.webp",
+    videos: ["n5tyM4MTcRY"]
   },
   {
     id: "space-base",
@@ -437,9 +480,10 @@ const GAMES = [
     collections: [],
     designer: "John D. Clair",
     publisher: "AEG",
-    intro: "",
+    intro: "Bạn chỉ huy một hạm đội tàu vũ trụ. Mỗi lượt có người tung hai xúc xắc, và tất cả mọi người đều được kích hoạt con tàu ở ô có số tương ứng, kể cả khi không phải lượt mình. Cảm giác giống Machi Koro nhưng có nhiều lựa chọn và nhiều combo hơn.",
     image: "assets/images/021/021.webp",
-    banner: "assets/images/021/021b.webp"
+    banner: "assets/images/021/021b.webp",
+    videos: ["csz4cwdR3TQ"]
   },
   {
     id: "farms-race",
@@ -449,16 +493,17 @@ const GAMES = [
     year: 2024,
     players: [2, 4],
     time: [60, 120],
-    age: null,
-    weight: null,
+    age: 14,
+    weight: 2.33,
     rating: null,
     categories: ["chien-thuat"],
     collections: [],
     designer: "Daniel Dranove, Tom Weiner",
     publisher: "Medium Brow Games",
-    intro: "",
+    intro: "Một game chiến thuật nhại lại các game nông trại hiền lành như Catan hay Agricola. Động vật trong trang trại trở nên thông minh nhờ chất thải phóng xạ, rồi tranh nhau đất đai, thu tài nguyên và đánh nhau giành lãnh thổ. Ai thích đánh trực diện hơn là ngồi xây nông trại sẽ thấy hợp.",
     image: "assets/images/022/022.webp",
-    banner: "assets/images/022/022b.webp"
+    banner: "assets/images/022/022b.webp",
+    videos: ["zhFBYKYg6b8"]
   },
   {
     id: "bomb-busters",
@@ -475,9 +520,10 @@ const GAMES = [
     collections: [],
     designer: "Hisashi Hayashi",
     publisher: "Cocktail Games / Pegasus Spiele",
-    intro: "",
+    intro: "Cả nhóm là đội gỡ bom, mỗi người cầm một dãy dây điện đánh số mà chỉ mình mình nhìn thấy. Mỗi lượt bạn chỉ vào một dây của đồng đội và nói con số bạn nghĩ nó mang, đoán đúng thì cả hai dây cùng được cắt. Có hàng chục nhiệm vụ khó dần, đoán sai quá nhiều lần là bom nổ.",
     image: "assets/images/023/023.webp",
-    banner: "assets/images/023/023b.webp"
+    banner: "assets/images/023/023b.webp",
+    videos: ["T7mV1BVd_64"]
   },
   {
     id: "in-a-grove",
@@ -487,16 +533,17 @@ const GAMES = [
     year: 2010,
     players: [2, 5],
     time: [20, 20],
-    age: null,
+    age: 9,
     weight: 1.5,
     rating: 6.3,
     categories: ["suy-luan"],
     collections: ["nguoi-moi"],
     designer: "Jun Sasaki",
     publisher: "Oink Games",
-    intro: "",
+    intro: "Game suy luận và lừa bịp dựa trên truyện ngắn Trong lùm cây của Akutagawa Ryūnosuke. Mọi người đều là nhân chứng của một vụ án mạng, mỗi người thấy được một phần sự thật và phải đoán ai là hung thủ. Buộc tội sai quá nhiều lần thì thua, nên phải cân nhắc lúc nào nên lên tiếng.",
     image: "assets/images/024/024.webp",
-    banner: "assets/images/024/024b.webp"
+    banner: "assets/images/024/024b.webp",
+    videos: ["aF68ytwGI8Y"]
   },
   {
     id: "pax-pamir",
@@ -513,9 +560,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Cole Wehrle",
     publisher: "Wehrlegig Games",
-    intro: "",
+    intro: "Afghanistan thế kỷ 19 là nơi đế quốc Anh, Nga và các thế lực địa phương tranh giành ảnh hưởng. Mỗi người là một thủ lĩnh Afghanistan, phải ngả theo phe đang mạnh và đổi phe đúng lúc. Cán cân thay đổi liên tục, đồng minh lượt này có thể là đối thủ ở lượt sau.",
     image: "assets/images/025/025.webp",
-    banner: "assets/images/025/025b.webp"
+    banner: "assets/images/025/025b.webp",
+    videos: ["PyCTv7uuaNs"]
   },
   {
     id: "dominion",
@@ -532,9 +580,10 @@ const GAMES = [
     collections: [],
     designer: "Donald X. Vaccarino",
     publisher: "Rio Grande Games",
-    intro: "",
+    intro: "Dominion là game đầu tiên đặt nền cho thể loại xây dựng bộ bài. Ai cũng bắt đầu với một bộ bài yếu giống nhau, rồi mua thêm lá hành động và tiền để bộ bài mạnh dần. Cuối game ai có nhiều điểm đất đai nhất thì thắng, nhưng mua đất sớm quá sẽ làm bộ bài nặng nề.",
     image: "assets/images/026/026.webp",
-    banner: "assets/images/026/026b.webp"
+    banner: "assets/images/026/026b.webp",
+    videos: ["CD1piLLNqNc"]
   },
   {
     id: "star-wars-rebellion",
@@ -551,9 +600,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Corey Konieczka",
     publisher: "Fantasy Flight Games",
-    intro: "",
+    intro: "Một người là Đế chế với quân đội áp đảo, người kia là Liên minh Nổi dậy đang giấu căn cứ bí mật. Đế chế phải lùng ra căn cứ đó, còn phe Nổi dậy phải cầm cự và gây đủ tiếng vang trước khi bị phát hiện. Luke, Leia hay Darth Vader đều xuất hiện, đi làm nhiệm vụ khắp bản đồ thiên hà.",
     image: "assets/images/027/027.webp",
-    banner: "assets/images/027/027b.webp"
+    banner: "assets/images/027/027b.webp",
+    videos: ["yzjXjtuym1Y"]
   },
   {
     id: "co2-second-chance",
@@ -570,9 +620,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Giochix.it",
-    intro: "",
+    intro: "Người chơi điều hành các công ty năng lượng, cùng giải bài toán giảm khí thải toàn cầu. Bạn đề xuất và xây nhà máy năng lượng sạch ở các khu vực trên thế giới, nhưng vẫn phải cạnh tranh điểm với nhau. Nếu khí CO₂ vượt ngưỡng thì cả bàn cùng thua.",
     image: "assets/images/028/028.webp",
-    banner: "assets/images/028/028b.webp"
+    banner: "assets/images/028/028b.webp",
+    videos: ["hoELbLm4gks"]
   },
   {
     id: "clash-of-cultures",
@@ -589,9 +640,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Christian Marcussen",
     publisher: "Z-Man Games",
-    intro: "",
+    intro: "Bạn dẫn dắt một dân tộc từ vài thành phố nhỏ thành cả một nền văn minh. Mỗi người mở rộng lãnh thổ, nghiên cứu công nghệ, xây kỳ quan và đánh nhau với hàng xóm. Ván kéo dài vài tiếng, nhưng nhìn đế chế của mình lớn lên qua từng thời kỳ rất đã.",
     image: "assets/images/029/029.webp",
-    banner: "assets/images/029/029b.webp"
+    banner: "assets/images/029/029b.webp",
+    videos: ["OfvorPYVxtQ"]
   },
   {
     id: "cryptid",
@@ -608,9 +660,10 @@ const GAMES = [
     collections: [],
     designer: "Hal Duncan, Ruth Veevers",
     publisher: "Osprey Games",
-    intro: "",
+    intro: "Mỗi người giữ một manh mối về nơi sinh vật bí ẩn đang ẩn náu trên bản đồ. Bạn hỏi người khác xem sinh vật có thể ở một ô nào đó không, và họ trả lời có hoặc không bằng cách đặt khối gỗ. Không ai được nói dối, nên thắng hay thua nằm ở việc đoán ra manh mối của người khác.",
     image: "assets/images/030/030.webp",
-    banner: "assets/images/030/030b.webp"
+    banner: "assets/images/030/030b.webp",
+    videos: ["ehrU9HesAg0"]
   },
   {
     id: "splendor",
@@ -629,7 +682,8 @@ const GAMES = [
     publisher: "Space Cowboys",
     intro: "Bạn là thương nhân đá quý thời Phục Hưng, gom đá để mua mỏ, xưởng và cửa hàng. Mỗi lá bài mua được lại giảm giá cho lần mua sau, tạo thành một cỗ máy ngày càng mạnh. Luật chỉ vài phút nhưng chơi mãi không chán.",
     image: "assets/images/031/031.webp",
-    banner: "assets/images/031/031b.webp"
+    banner: "assets/images/031/031b.webp",
+    videos: ["Rbc9jtHgE70"]
   },
   {
     id: "a-game-of-thrones-the-board-game",
@@ -646,9 +700,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Christian T. Petersen",
     publisher: "Fantasy Flight Games",
-    intro: "",
+    intro: "Mỗi người là một gia tộc ở Westeros tranh nhau ngai Sắt. Lệnh cho quân được úp kín rồi lật cùng lúc, nên thương lượng ngoài bàn quan trọng chẳng kém chiến đấu. Phản bội đồng minh đúng lúc gần như là luật bất thành văn của game này.",
     image: "assets/images/032/032.webp",
-    banner: "assets/images/032/032b.webp"
+    banner: "assets/images/032/032b.webp",
+    videos: ["PMAemNJh6Uo"]
   },
   {
     id: "dwellings-of-eldervale",
@@ -665,9 +720,10 @@ const GAMES = [
     collections: [],
     designer: "Luke Laurie",
     publisher: "Breaking Games",
-    intro: "",
+    intro: "Thế giới giả tưởng có rồng, pháp sư và năm nguyên tố. Mỗi người dẫn một bộ tộc, đặt quân lên bản đồ để lấy tài nguyên, và nếu ô đó đã có quân người khác thì hai bên phải đánh nhau. Game có nhiều mô hình rồng và sinh vật, bày ra bàn trông rất hoành tráng.",
     image: "assets/images/033/033.webp",
-    banner: "assets/images/033/033b.webp"
+    banner: "assets/images/033/033b.webp",
+    videos: ["RV26YEU2flM"]
   },
   {
     id: "mysthea",
@@ -684,7 +740,7 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Martino Chiacchiera, Marta Ciaccasassi",
     publisher: "Tabula Games",
-    intro: "",
+    intro: "Mysthea là một lục địa trôi nổi giữa trời, nơi các phe tranh nhau quyền kiểm soát. Mỗi người chỉ huy quân lính, anh hùng và quái vật, dùng bài lệnh để chiếm vùng đất và hoàn thành nhiệm vụ. Mỗi vòng đá ma thuật rơi xuống bản đồ trở thành tài nguyên mới để mọi người giành nhau.",
     image: "assets/images/034/034.webp",
     banner: "assets/images/034/034b.webp"
   },
@@ -703,9 +759,52 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Seiji Kanai",
     publisher: "AEG",
-    intro: "",
+    intro: "Cả bộ bài chỉ có 16 lá. Mỗi lượt bạn rút một lá rồi đánh một lá, tìm cách đưa thư tình đến tay công chúa và loại dần các đối thủ. Một ván chỉ vài phút, và gần như toàn bộ cái hay nằm ở việc đoán bài người khác đang cầm.",
     image: "assets/images/035/035.webp",
-    banner: "assets/images/035/035b.webp"
+    banner: "assets/images/035/035b.webp",
+    videos: ["boYXSIRPIBk"],
+    rulebook: "https://cdn.svc.asmodee.net/production-zman/uploads/2026/04/LL_Rulebook_with_Bag.pdf",
+    rulesSummary: [
+      "Bạn muốn đưa thư tình tới công chúa, nên phải giữ lá bài có số cao nhất khi vòng kết thúc.",
+      "Mỗi người cầm 1 lá; tới lượt thì rút thêm 1 lá, rồi chọn đánh ra 1 lá và làm theo hiệu ứng của lá đó.",
+      "Hiệu ứng khác nhau theo từng nhân vật, ví dụ Lính gác đoán bài trên tay người khác, Hoàng tử bắt người khác bỏ bài.",
+      "Ai bị loại (đoán trúng, so bài thua, hoặc phải bỏ Công chúa) thì ra khỏi vòng đó.",
+      "Vòng kết thúc khi chỉ còn một người hoặc hết bài rút; người còn lại hoặc có lá cao nhất thắng và nhận 1 tim.",
+      "Ai đạt đủ số tim (7 tim với 2 người, 5 tim với 3, 4 tim với 4) trước thì thắng cả ván."
+    ],
+    rules: {
+      sections: [
+        {
+          title: "Chuẩn bị",
+          html: "<ol><li>Phát cho mỗi người 1 lá tham khảo.</li><li>Xáo 21 lá nhân vật thành chồng bài úp. Để các thẻ tim bên cạnh.</li><li>Bỏ riêng 1 lá trên cùng, úp mặt, không ai được xem. Nếu chơi 2 người, lật thêm 3 lá và để ngửa sang một bên.</li><li>Chia mỗi người 1 lá.</li><li>Người viết thư tay gần đây nhất đi trước.</li></ol>"
+        },
+        {
+          title: "Mục tiêu",
+          html: "<ul><li>Thắng một vòng bằng cách là người duy nhất còn lại, hoặc cầm lá cao nhất khi hết bài rút.</li><li>Gom đủ thẻ tim để thắng cả ván.</li></ul>"
+        },
+        {
+          title: "Lượt chơi",
+          html: "<ol><li>Đi theo chiều kim đồng hồ. Đến lượt, rút 1 lá.</li><li>Chọn 1 trong 2 lá trên tay để đánh ra và làm theo hiệu ứng. Giữ lá còn lại.</li><li>Lá đã đánh hoặc đã bỏ nằm ngửa trước mặt chủ nhân để ai cũng xem được.</li></ol><p>Hiệu ứng từng lá:</p><ul><li>0, Gián điệp: đánh hoặc bỏ không có hiệu ứng. Cuối vòng, nếu trong những người còn lại chỉ mình bạn đã đánh hoặc bỏ Gián điệp, bạn nhận 1 tim. Việc này không tính là thắng vòng, và ra 2 Gián điệp cũng chỉ được 1 tim.</li><li>1, Lính gác: chọn một người khác và đoán tên một nhân vật (không được đoán Lính gác). Nếu người đó đang cầm đúng lá ấy, họ bị loại.</li><li>2, Linh mục: bí mật xem bài của một người khác.</li><li>3, Nam tước: bí mật so bài với một người khác, ai thấp hơn bị loại. Bằng nhau thì không ai bị loại.</li><li>4, Hầu gái: đến đầu lượt sau của bạn, người khác không được chọn bạn làm mục tiêu.</li><li>5, Hoàng tử: chọn một người bất kỳ, kể cả mình. Người đó bỏ bài trên tay (không kích hoạt hiệu ứng) rồi rút lá mới. Nếu hết chồng bài thì lấy lá đã bỏ riêng úp mặt lúc đầu. Người bị bắt bỏ Công chúa thì bị loại và không rút.</li><li>6, Tể tướng: rút 2 lá, giữ 1 trong 3 lá, đặt 2 lá còn lại úp xuống đáy chồng bài theo thứ tự tùy ý. Nếu chồng bài chỉ còn 1 lá thì rút 1, trả 1. Nếu đã hết bài thì lá này không có hiệu ứng.</li><li>7, Vua: đổi bài trên tay với một người khác.</li><li>8, Nữ bá tước: không có hiệu ứng. Nếu lá còn lại trên tay là Vua hoặc Hoàng tử, bạn bắt buộc phải đánh Nữ bá tước. Bạn vẫn được đánh lá này khi không bị ép, và không phải cho ai xem lá còn lại.</li><li>9, Công chúa: đánh hoặc bỏ lá này vì bất kỳ lý do gì thì bị loại ngay.</li></ul>"
+        },
+        {
+          title: "Bị loại",
+          html: "<ul><li>Người bị loại lật bài trên tay ra trước mặt (không kích hoạt hiệu ứng) và lật lá tham khảo sang mặt dấu niêm phong vỡ.</li><li>Từ đó đến hết vòng, họ bị bỏ lượt và không thể bị chọn.</li></ul>"
+        },
+        {
+          title: "Kết thúc vòng và ván",
+          html: "<ul><li>Vòng kết thúc ngay khi chỉ còn 1 người. Người đó nhận 1 tim.</li><li>Nếu hết chồng bài sau một lượt, những người còn lại lật bài. Lá cao nhất thắng và nhận 1 tim. Hòa thì mỗi người hòa đều được 1 tim.</li><li>Vòng mới: xáo và chia lại. Người thắng vòng trước đi đầu, nếu nhiều người thắng thì chọn ngẫu nhiên trong số họ.</li><li>Số tim cần để thắng ván: 2 người 6 tim, 3 người 5 tim, 4 người 4 tim, 5 hoặc 6 người 3 tim. Có thể nhiều người cùng thắng.</li></ul>"
+        },
+        {
+          title: "Lỗi luật hay gặp",
+          html: "<ul><li>Quên đánh Nữ bá tước khi đang cầm Vua hoặc Hoàng tử.</li><li>Trả lời sai khi bị Lính gác đoán.</li><li>Nếu mọi người khác đang được Hầu gái bảo vệ: Lính gác, Linh mục, Nam tước, Vua đánh ra không có hiệu ứng. Riêng Hoàng tử thì bạn phải chọn chính mình.</li><li>Điều kiện bắt buộc của Nữ bá tước không áp dụng với các lá rút thêm bằng Tể tướng.</li></ul>"
+        },
+        {
+          title: "Bản cổ điển (2 đến 4 người)",
+          html: "<ul><li>Trước khi chơi, bỏ ra 1 Lính gác, 2 Tể tướng và 2 Gián điệp. Các luật khác giữ nguyên.</li></ul>"
+        }
+      ],
+      components: "<ul><li>21 lá nhân vật, 6 lá tham khảo, 13 thẻ tim (favor) và 1 túi vải.</li><li>Số lượng theo giá trị: Gián điệp 0 (2 lá), Lính gác 1 (6), Linh mục 2 (2), Nam tước 3 (2), Hầu gái 4 (2), Hoàng tử 5 (2), Tể tướng 6 (2), Vua 7 (1), Nữ bá tước 8 (1), Công chúa 9 (1).</li><li>Chơi từ 2 đến 6 người.</li></ul>"
+    }
   },
   {
     id: "liar-s-dice",
@@ -722,9 +821,19 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Richard Borg",
     publisher: "Nhiều NXB",
-    intro: "",
+    intro: "Mỗi người lắc xúc xắc trong một chiếc cốc úp và chỉ mình mình được xem. Lần lượt mọi người đặt cược trên cả bàn có ít nhất bao nhiêu viên ra một mặt nào đó, ai không tin thì lật cốc bắt bài. Đoán sai thì mất một viên xúc xắc, mất hết là bị loại.",
     image: "assets/images/036/036.webp",
-    banner: "assets/images/036/036b.webp"
+    banner: "assets/images/036/036b.webp",
+    videos: ["fAbnMuiR734"],
+    rulebook: "https://boardgamegeek.com/filepage/23565/liars-dice-rules-by-jr-v1-1doc",
+    rulesSummary: [
+      "Mỗi người có 5 viên xúc xắc và một cốc úp; ai còn xúc xắc đến cuối cùng là người thắng.",
+      "Đầu mỗi vòng, mọi người lắc xúc xắc trong cốc rồi bí mật xem kết quả của riêng mình.",
+      "Người đi trước đoán có ít nhất bao nhiêu viên mặt nào trên toàn bàn, ví dụ \"ba con số 4\".",
+      "Người kế tiếp phải đoán cao hơn (nhiều viên hơn hoặc mặt lớn hơn), hoặc hô \"nói dối\" để kiểm tra lời đoán trước đó.",
+      "Khi có người hô \"nói dối\", cả bàn mở cốc và đếm số viên thật sự có. Nếu lời đoán trước đó đúng hoặc thấp hơn thực tế, người hô \"nói dối\" bị mất 1 xúc xắc. Nếu lời đoán đó cao hơn thực tế, người vừa đoán bị mất 1 xúc xắc.",
+      "Người mất hết xúc xắc thì bị loại; một số nhà chơi coi mặt 1 là mặt thay thế cho mọi số."
+    ]
   },
   {
     id: "shadow-hunters",
@@ -741,9 +850,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Yasutaka Ikeda",
     publisher: "Z-Man Games",
-    intro: "",
+    intro: "Người chơi chia thành phe Thợ săn, phe Bóng tối và vài nhân vật trung lập có mục tiêu riêng, nhưng không ai biết ai thuộc phe nào. Bạn di chuyển trên bàn, đưa lá bài dò hỏi cho người khác và tấn công người mình nghi là phe địch. Tự lộ diện thì được dùng năng lực đặc biệt, nhưng cũng dễ thành mục tiêu.",
     image: "assets/images/037/037.webp",
-    banner: "assets/images/037/037b.webp"
+    banner: "assets/images/037/037b.webp",
+    videos: ["J9sy83Rw50Y"]
   },
   {
     id: "hungry-monkey",
@@ -754,15 +864,16 @@ const GAMES = [
     players: [2, 6],
     time: [15, 30],
     age: 8,
-    weight: null,
+    weight: 1.29,
     rating: 6.7,
     categories: ["the-bai", "party"],
     collections: ["dong-nguoi"],
     designer: "Erik Andersson Sundén",
     publisher: "HeidelBÄR Games",
-    intro: "",
+    intro: "Mỗi người phải đánh hết bài trên tay rồi đến hàng bài úp trước mặt, ai hết trước thì thắng. Lá đánh ra phải bằng hoặc lớn hơn lá trên cùng, không đánh được thì phải ôm cả chồng bài về tay. Con khỉ đói đánh lúc nào cũng được và bắt chước được con vật khác, nên hay tạo ra những cú lật ngược bất ngờ.",
     image: "assets/images/038/038.webp",
-    banner: "assets/images/038/038b.webp"
+    banner: "assets/images/038/038b.webp",
+    videos: ["OpzA8snbbWo"]
   },
   {
     id: "stone-age",
@@ -779,9 +890,10 @@ const GAMES = [
     collections: [],
     designer: "Bernd Brunnhofer",
     publisher: "Hans im Glück / Z-Man",
-    intro: "",
+    intro: "Mỗi người chỉ huy một bộ lạc thời đồ đá. Bạn cử người đi săn, đốn gỗ, đào đá hay về lều sinh thêm người, rồi tung xúc xắc xem thu về được bao nhiêu. Vòng nào cũng phải lo đủ thức ăn cho cả bộ lạc, thiếu là bị trừ điểm.",
     image: "assets/images/039/039.webp",
-    banner: "assets/images/039/039b.webp"
+    banner: "assets/images/039/039b.webp",
+    videos: ["vMEJz9hIDzk"]
   },
   {
     id: "machi-koro",
@@ -798,9 +910,19 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Masao Suganuma",
     publisher: "Grounding Inc. / IDW",
-    intro: "",
+    intro: "Bạn là thị trưởng xây dựng một thị trấn nhỏ. Mỗi lượt tung xúc xắc, công trình nào trùng số sẽ cho tiền, có công trình còn ăn tiền ở lượt người khác. Dùng tiền mua thêm công trình, ai xây xong bốn công trình lớn trước thì thắng.",
     image: "assets/images/040/040.webp",
-    banner: "assets/images/040/040b.webp"
+    banner: "assets/images/040/040b.webp",
+    videos: ["7_6Aoa8YvAg"],
+    rulebook: "https://boardgamegeek.com/boardgame/143884/machi-koro/files",
+    rulesSummary: [
+      "Mỗi người xây một thành phố nhỏ; ai xây đủ 4 công trình biểu tượng đầu tiên thì thắng.",
+      "Đầu lượt, đổ xúc xắc; mỗi lá bài trên bàn có con số kích hoạt riêng, trùng số thì sinh ra tiền.",
+      "Bài xanh dương kiếm tiền ở mọi lượt, bài xanh lá chỉ ở lượt của chủ bài, còn bài đỏ lấy tiền của người vừa đổ xúc xắc.",
+      "Sau khi nhận tiền, bạn được mua 1 lá bài từ kho chung hoặc 1 công trình biểu tượng, hoặc không mua gì.",
+      "Ban đầu mỗi người có 1 ruộng lúa, 1 tiệm bánh mì và vài đồng tiền để khởi động.",
+      "Công trình biểu tượng (như Nhà ga cho phép đổ 2 xúc xắc) rất đắt nhưng đem lại sức mạnh đặc biệt."
+    ]
   },
   {
     id: "saboteur",
@@ -817,9 +939,19 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Frederic Moyersoen",
     publisher: "AMIGO / Z-Man",
-    intro: "",
+    intro: "Người chơi là thợ mỏ đào đường hầm tìm vàng, nhưng trong nhóm có kẻ phá hoại giấu mặt. Mỗi lượt bạn đặt một lá đường hầm, hoặc làm hỏng dụng cụ của người mình nghi ngờ. Kẻ phá hoại phải giả vờ đào hộ trong khi lén dẫn đường hầm vào ngõ cụt.",
     image: "assets/images/041/041.webp",
-    banner: "assets/images/041/041b.webp"
+    banner: "assets/images/041/041b.webp",
+    videos: ["HB3zxnOKOqM"],
+    rulebook: "https://boardgamegeek.com/boardgame/9220/saboteur/files",
+    rulesSummary: [
+      "Có hai phe bí mật: Thợ mỏ muốn đào đường tới kho vàng, còn Kẻ phá hoại muốn chặn họ.",
+      "Mỗi người nhận vai úp, chỉ mình biết; trên bàn có một điểm bắt đầu và 3 lá đích, chỉ một lá có vàng.",
+      "Mỗi lượt đánh một lá: nối thêm đoạn đường, hoặc đánh lá hành động rồi rút lại cho đủ bài.",
+      "Lá hành động có thể làm hỏng công cụ của ai đó (cuốc, đèn, xe), sửa công cụ, phá đường, hoặc xem lá đích.",
+      "Thợ mỏ thắng nếu đường nối liền tới lá vàng, rồi chia các lá vàng; Kẻ phá hoại thắng nếu bài cạn mà đường chưa tới.",
+      "Chơi 3 vòng, ai có nhiều vàng nhất sau 3 vòng là người thắng cả ván."
+    ]
   },
   {
     id: "feed-the-kraken",
@@ -836,9 +968,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Maikel Cheney, Hans Joachim Höh, Tobias Immich",
     publisher: "Funtails",
-    intro: "",
+    intro: "Thủy thủ trên tàu chia làm ba phe: thủy thủ trung thành muốn về cảng an toàn, cướp biển muốn lái tàu về vịnh của mình, và một kẻ theo tà giáo muốn đem cả tàu dâng cho quái vật Kraken. Thuyền trưởng, thuyền phó và hoa tiêu cùng quyết định hướng đi, nhưng lá bài lái tàu có thể bị gian lận. Ai bị nghi quá nhiều có thể bị ném xuống biển cho Kraken.",
     image: "assets/images/042/042.webp",
-    banner: "assets/images/042/042b.webp"
+    banner: "assets/images/042/042b.webp",
+    videos: ["-GWhoScoDI4"]
   },
   {
     id: "goodcritters",
@@ -849,15 +982,16 @@ const GAMES = [
     players: [4, 8],
     time: [30, 45],
     age: 12,
-    weight: null,
+    weight: 1.48,
     rating: 7,
     categories: ["party", "suy-luan"],
     collections: ["dong-nguoi"],
     designer: "Fabian Zimmermann",
     publisher: "Arcane Wonders",
-    intro: "",
+    intro: "Một băng thú đi cướp, và mỗi vòng con trùm phải chia chiến lợi phẩm cho cả bọn. Mọi người bỏ phiếu chấp nhận cách chia hoặc lật đổ trùm để người khác lên chia lại. Hứa hẹn, mua chuộc và nuốt lời đều được phép, game không bắt ai phải giữ lời.",
     image: "assets/images/043/043.webp",
-    banner: "assets/images/043/043b.webp"
+    banner: "assets/images/043/043b.webp",
+    videos: ["W6Io_31F7ss"]
   },
   {
     id: "exploding-kittens",
@@ -876,7 +1010,50 @@ const GAMES = [
     publisher: "Exploding Kittens",
     intro: "Mỗi lượt bạn rút một lá, và nếu rút trúng mèo nổ mà không có lá gỡ bom thì bạn bị loại. Các lá hành động giúp bạn xem trước, xáo bài hay đẩy lượt sang người khác. Nhanh, ồn ào và rất hợp để khởi động buổi chơi.",
     image: "assets/images/044/044.webp",
-    banner: "assets/images/044/044b.webp"
+    banner: "assets/images/044/044b.webp",
+    videos: ["QVOzqn217Ts"],
+    rulebook: "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/ekoe-instructions-english.pdf",
+    rulesSummary: [
+      "Mục tiêu là sống sót: ai rút phải mèo nổ mà không có cách gỡ thì bị loại, người cuối cùng còn lại thắng.",
+      "Mỗi người bắt đầu với một lá Gỡ bom và vài lá bài ngẫu nhiên, còn mèo nổ được trộn vào chồng bài rút.",
+      "Trong lượt, bạn đánh ra bao nhiêu lá tùy ý, rồi kết thúc bằng cách rút 1 lá từ chồng bài.",
+      "Lá Bỏ qua kết thúc lượt mà không rút, Tấn công bắt người kế phải chơi 2 lượt, Xem tương lai cho bạn nhìn trước bài trên cùng.",
+      "Bất kỳ ai cũng có thể đánh lá \"Không\" để hủy một lá vừa được đánh.",
+      "Rút trúng mèo nổ thì đánh lá Gỡ bom để sống, rồi tự nhét mèo trở lại chồng bài ở chỗ mình chọn."
+    ],
+    rules: {
+      sections: [
+        {
+          title: "Chuẩn bị",
+          html: "<ol><li>Lấy hết 4 lá Mèo nổ ra để riêng.</li><li>Lấy 6 lá Gỡ bom, chia mỗi người 1 lá.</li><li>Trộn 2 lá Gỡ bom thừa vào bộ bài và cất phần còn lại. Chơi 5 người thì chỉ thừa 1 lá, trộn lá đó vào.</li><li>Xáo bài, chia mỗi người 7 lá úp. Mỗi người có 8 lá trên tay kể cả Gỡ bom.</li><li>Trộn lại Mèo nổ vào bộ bài với số lượng bằng số người chơi trừ 1. Lá thừa cất đi.</li><li>Xáo kỹ, đặt chồng bài rút úp giữa bàn, chừa chỗ cho chồng bài bỏ. Chọn người đi trước.</li></ol>"
+        },
+        {
+          title: "Mục tiêu",
+          html: "<ul><li>Là người cuối cùng chưa bị nổ.</li></ul>"
+        },
+        {
+          title: "Lượt chơi",
+          html: "<ol><li>Đánh ra bao nhiêu lá tùy ý, hoặc không đánh lá nào. Mỗi lá đánh ra đặt ngửa lên chồng bài bỏ và làm theo chữ trên lá.</li><li>Kết thúc lượt bằng cách rút 1 lá trên cùng của chồng bài rút.</li><li>Lượt đi theo chiều kim đồng hồ.</li></ol><p>Các lá bài:</p><ul><li>Mèo nổ: phải lật ra ngay. Không có Gỡ bom thì bị loại.</li><li>Gỡ bom: đánh khi rút trúng Mèo nổ để sống. Sau đó bí mật nhét Mèo nổ trở lại chồng bài ở vị trí tùy chọn, không xem hay đổi thứ tự các lá khác. Lượt của bạn kết thúc.</li><li>Tấn công: kết thúc lượt mà không rút, người kế tiếp phải đi 2 lượt.</li><li>Bỏ qua: kết thúc lượt mà không rút.</li><li>Xin xỏ: chọn một người, người đó phải đưa bạn 1 lá do họ tự chọn.</li><li>Không: hủy một hành động của bất kỳ ai, trừ Mèo nổ và Gỡ bom. Đánh được kể cả khi chưa đến lượt, miễn là trước khi hành động bắt đầu thực hiện. Có thể đánh Không lên một lá Không khác để hủy việc hủy. Lá bị hủy vẫn nằm ở chồng bài bỏ.</li><li>Xáo bài: xáo ngẫu nhiên chồng bài rút.</li><li>Xem tương lai: xem riêng 3 lá trên cùng rồi đặt lại đúng thứ tự.</li><li>Mèo thường: đánh lẻ không có tác dụng, dùng để ghép bộ.</li></ul>"
+        },
+        {
+          title: "Bộ đặc biệt",
+          html: "<ul><li>Đôi: đánh 2 lá cùng tên (không chỉ mèo thường) để rút ngẫu nhiên 1 lá của một người khác.</li><li>Bộ ba: đánh 3 lá cùng tên, gọi tên một lá bạn muốn. Người bị chọn có thì phải đưa, không có thì bạn không được gì.</li><li>Khi đánh theo bộ, bỏ qua chữ trên lá. Lá Không vẫn hủy được bộ.</li></ul>"
+        },
+        {
+          title: "Kết thúc ván",
+          html: "<ul><li>Người bị nổ đặt lá Mèo nổ ngửa trước mặt, úp số bài còn lại và rời ván.</li><li>Ván kết thúc khi còn 1 người, người đó thắng. Chồng bài rút không bao giờ hết trước lúc đó.</li></ul>"
+        },
+        {
+          title: "Lỗi luật hay gặp",
+          html: "<ul><li>Tấn công cộng dồn: người bị tấn công đánh tiếp Tấn công thì người kế phải đi các lượt còn lại cộng thêm 2. Đánh ngay ở lượt đầu thì người kế đi 4 lượt, đi xong 1 lượt rồi mới đánh thì người kế đi 3 lượt.</li><li>Khi bị Tấn công, 1 lá Bỏ qua chỉ kết thúc 1 trong 2 lượt.</li><li>Không có giới hạn số lá trên tay. Hết bài thì cứ chơi tiếp và rút ở cuối lượt.</li></ul>"
+        },
+        {
+          title: "Biến thể chơi nhanh (nên dùng khi chơi 2 hoặc 3 người)",
+          html: "<ul><li>Trước khi trộn Mèo nổ vào, bỏ ngẫu nhiên khoảng một phần ba bộ bài mà không xem.</li></ul>"
+        }
+      ],
+      components: "<ul><li>56 lá, chơi từ 2 đến 5 người.</li><li>Mèo nổ 4, Gỡ bom 6, Tấn công 4, Xin xỏ (Favor) 4, Không (Nope) 5, Xáo bài 4, Bỏ qua 4, Xem tương lai 5.</li><li>20 lá mèo thường, mỗi loại 4 lá.</li></ul>"
+    }
   },
   {
     id: "side-effects",
@@ -885,17 +1062,18 @@ const GAMES = [
     nameVi: "",
     year: 2017,
     players: [2, 8],
-    time: null,
-    age: null,
-    weight: null,
+    time: [10, 30],
+    age: 13,
+    weight: 1.12,
     rating: 7.1,
     categories: ["party", "the-bai"],
     collections: ["dong-nguoi"],
     designer: "Jade Shames, Kat Thek",
     publisher: "Pillbox Games",
-    intro: "",
+    intro: "Mỗi người có một hồ sơ tâm lý với các chứng rối loạn và phải chữa khỏi bằng thuốc và trị liệu. Thuốc nào cũng có tác dụng phụ, và người khác có thể lợi dụng chính tác dụng phụ đó để đẩy thêm bệnh sang cho bạn. Ván nhanh, nhiều pha chơi khăm nhau, hợp với nhóm bạn thích cười.",
     image: "assets/images/045/045.webp",
-    banner: "assets/images/045/045b.webp"
+    banner: "assets/images/045/045b.webp",
+    videos: ["VljNZvMFgdw"]
   },
   {
     id: "codenames",
@@ -914,7 +1092,54 @@ const GAMES = [
     publisher: "Czech Games Edition",
     intro: "Hai đội, mỗi đội có một đội trưởng biết vị trí các điệp viên của mình trên lưới 25 từ. Đội trưởng chỉ được nói một từ và một con số để gợi ý. Đoán trúng là vui, đoán nhầm sát thủ là thua ngay.",
     image: "assets/images/046/046.webp",
-    banner: "assets/images/046/046b.webp"
+    banner: "assets/images/046/046b.webp",
+    videos: ["Zjqm8-0FxcY"],
+    rulebook: "https://filemanager.czechgames.com/storage/files/codenames/rules/CN%20rulebook%20EN%2030.pdf",
+    rulesSummary: [
+      "Hai đội đỏ và xanh thi nhau tìm ra hết các điệp viên của đội mình trong bảng 25 từ.",
+      "Mỗi đội có một Trưởng nhóm biết từ nào là của đội nào; các thành viên còn lại không biết.",
+      "Đến lượt đội, Trưởng nhóm nói một từ gợi ý kèm một con số, cho biết có bao nhiêu từ trên bảng liên quan tới gợi ý đó.",
+      "Đồng đội lần lượt chỉ vào các từ để đoán; chọn đúng thì được đoán tiếp, chọn nhầm từ của đội kia hay từ trung lập thì mất lượt.",
+      "Nếu chạm vào thẻ Sát thủ, đội đó thua ngay lập tức.",
+      "Đội nào tìm hết điệp viên của mình trước thì thắng."
+    ],
+    rules: {
+      sections: [
+        {
+          title: "Chuẩn bị",
+          html: "<ol><li>Chia 2 đội gần bằng nhau, mỗi đội ít nhất 2 người.</li><li>Mỗi đội chọn 1 Trưởng nhóm, những người còn lại là người đoán. Hai Trưởng nhóm ngồi cùng một phía, đối diện đồng đội.</li><li>Xếp ngẫu nhiên 25 thẻ từ thành lưới 5 x 5.</li><li>Hai Trưởng nhóm rút ngẫu nhiên 1 thẻ đáp án và chỉ hai người này được xem.</li><li>Dấu tam giác ở viền thẻ đáp án cho biết đội đi trước. Đội này nhận thẻ hai mang, nên phải tìm 9 từ, đội kia tìm 8 từ.</li></ol>"
+        },
+        {
+          title: "Mục tiêu",
+          html: "<ul><li>Tìm hết điệp viên của đội mình trước đội kia và tránh Sát thủ.</li></ul>"
+        },
+        {
+          title: "Lượt chơi",
+          html: "<ol><li>Trưởng nhóm đưa ra đúng 1 từ và 1 con số. Con số là số từ trên bàn liên quan đến gợi ý.</li><li>Người đoán thảo luận rồi chạm vào một từ. Trưởng nhóm đặt thẻ màu theo đáp án lên từ đó.</li><li>Đúng màu đội mình thì được đoán tiếp. Trúng dân thường hoặc từ của đội kia thì hết lượt. Trúng Sát thủ thì thua ngay.</li><li>Mỗi lượt phải đoán ít nhất 1 lần và có thể dừng bất cứ lúc nào sau đó.</li><li>Số lần đoán tối đa bằng con số gợi ý cộng 1. Lần cộng thêm thường dùng để đoán từ còn sót từ lượt trước.</li><li>Hết lượt thì đến đội kia.</li></ol>"
+        },
+        {
+          title: "Gợi ý hợp lệ",
+          html: "<ul><li>Phải nói về nghĩa của từ, không nói về chữ cái hay vị trí trên bàn.</li><li>Không dùng bất kỳ dạng nào của từ đang lộ trên bàn, kể cả một phần của từ ghép.</li><li>Không dùng giai điệu hay giọng điệu để gợi ý. Không dùng ngoại ngữ, trừ từ mà nhóm vẫn dùng khi nói thứ tiếng đang chơi.</li><li>Chữ cái và con số được dùng nếu chúng liên quan đến nghĩa.</li><li>Được đánh vần gợi ý, và phải đánh vần nếu có người hỏi.</li><li>Tên riêng một từ luôn hợp lệ. Tên nhiều từ, tên tác phẩm, chữ viết tắt thì nhóm thống nhất trước.</li><li>Nếu không chắc, hỏi nhỏ Trưởng nhóm bên kia.</li></ul>"
+        },
+        {
+          title: "Kết thúc ván",
+          html: "<ul><li>Đội nào hết từ cần tìm thì thắng, kể cả khi đội kia lật giúp từ cuối cùng.</li><li>Đội nào chạm Sát thủ thì đội còn lại thắng.</li></ul>"
+        },
+        {
+          title: "Phạt gợi ý sai luật",
+          html: "<ul><li>Lượt của đội đó kết thúc ngay, không được đoán. Trưởng nhóm đối phương được phủ 1 từ của đội mình trước khi đưa gợi ý tiếp theo.</li><li>Đối phương có thể bỏ qua nếu thấy không ảnh hưởng. Gợi ý sai mà mãi sau mới phát hiện thì coi như hợp lệ.</li></ul>"
+        },
+        {
+          title: "Lỗi luật hay gặp",
+          html: "<ul><li>Trưởng nhóm không được nói thêm, không phản ứng khi đồng đội bàn bạc, không nhắc đến gợi ý cũ (chỉ được lặp lại khi bị hỏi).</li><li>Người đoán không nhìn sắc mặt Trưởng nhóm để đoán.</li></ul>"
+        },
+        {
+          title: "Luật nâng cao",
+          html: "<ul><li>Gợi ý \"vô hạn\": thay con số bằng \"vô hạn\", đội được đoán không giới hạn khi còn đoán đúng.</li><li>Gợi ý số 0: nghĩa là các từ liên quan đến gợi ý này không phải của đội mình. Số lần đoán cũng không giới hạn.</li></ul>"
+        }
+      ],
+      components: "<ul><li>200 thẻ từ (mỗi ván dùng 25) và 40 thẻ đáp án.</li><li>8 thẻ điệp viên đỏ, 8 điệp viên xanh, 1 điệp viên hai mang (một mặt đỏ, một mặt xanh), 7 thẻ dân thường, 1 thẻ sát thủ.</li></ul>"
+    }
   },
   {
     id: "tam-quoc-sat",
@@ -931,9 +1156,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Huang Kai (KayaK)",
     publisher: "Yoka Games",
-    intro: "",
+    intro: "Game bài lấy bối cảnh Tam Quốc, mỗi người bí mật giữ một thân phận: Chúa công, Trung thần, Phản tặc hoặc Nội gián. Chỉ Chúa công lộ mặt, còn lại phải nhìn cách đánh bài để đoán ai cùng phe. Mỗi người còn chọn một võ tướng như Lưu Bị, Tào Tháo hay Gia Cát Lượng, có kỹ năng riêng.",
     image: "assets/images/047/047.webp",
-    banner: "assets/images/047/047b.webp"
+    banner: "assets/images/047/047b.webp",
+    videos: ["0lhZJE8bu7k"]
   },
   {
     id: "ma-soi",
@@ -952,7 +1178,62 @@ const GAMES = [
     publisher: "Lui-même / Asmodee",
     intro: "Ngôi làng có những con sói đội lốt dân thường. Ban đêm sói chọn nạn nhân, ban ngày cả làng tranh luận để treo cổ kẻ bị nghi ngờ. Đây là game của nói dối, quan sát và thuyết phục.",
     image: "assets/images/048/048.webp",
-    banner: "assets/images/048/048b.webp"
+    banner: "assets/images/048/048b.webp",
+    videos: ["8shISYBzIcU"],
+    rulebook: "https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2023/07/WerewolvesThePact_EN_Rules.pdf",
+    rulesSummary: [
+      "Dân làng muốn tìm ra Ma Sói, còn Ma Sói muốn ăn thịt dân làng cho đến khi chỉ còn 1 người dân.",
+      "Một người làm Quản trò, những người khác nhận vai úp (Sói, Dân thường, Tiên tri, Phù thủy...).",
+      "Ban đêm, mọi người nhắm mắt; Quản trò gọi từng vai dậy để thực hiện hành động, Sói chọn một nạn nhân, Tiên tri soi một người.",
+      "Ban ngày, mọi người mở mắt, nghe công bố ai đã chết, rồi cùng thảo luận.",
+      "Cả làng bỏ phiếu để treo cổ một người nghi là Sói; người đó phải lật bài cho cả bàn xem.",
+      "Dân làng thắng khi hết Sói; Sói thắng khi dân làng chỉ còn 1 người."
+    ],
+    rules: {
+      sections: [
+        {
+          title: "Chuẩn bị",
+          html: "<ol><li>Chọn Quản trò.</li><li>Chọn bộ nhân vật theo số người chơi. Có thể thêm dần các nhân vật khi nhóm đã quen.</li><li>Quản trò chia mỗi người 1 lá úp. Mỗi người tự xem và giữ kín.</li><li>Nếu có Kẻ trộm, bộ bài phải nhiều hơn số người 2 lá. Chia xong thì đặt úp 2 lá dư ở giữa bàn.</li></ol><p>Số lá gợi ý (cần ít nhất 8 người chơi, không tính Quản trò):</p><p>| Số người | Ma Sói | Tiên tri | Dân thường |</p><p>|---|---|---|---|</p><p>| 8 | 2 | 1 | 5 |</p><p>| 9 | 2 | 1 | 6 |</p><p>| 10 | 2 | 1 | 7 |</p><p>| 11 | 2 | 1 | 8 |</p><p>| 12 | 3 | 1 | 8 |</p><p>| 13 | 3 | 1 | 9 |</p><p>| 14 | 3 | 1 | 10 |</p><p>| 15 | 3 | 1 | 11 |</p><p>| 16 | 3 | 1 | 12 |</p><p>| 17 | 3 | 1 | 13 |</p><p>| 18 | 3 | 1 | 14 |</p><p>Muốn thêm nhân vật khác thì dùng lá của họ thay cho lá Dân thường.</p>"
+        },
+        {
+          title: "Mục tiêu",
+          html: "<ul><li>Phe Dân làng: loại hết Ma Sói.</li><li>Phe Ma Sói: tiêu diệt dân làng.</li><li>Cặp đôi khác phe: cả hai sống sót đến cuối.</li></ul>"
+        },
+        {
+          title: "Đêm đầu tiên",
+          html: "<p>Quản trò cho cả làng nhắm mắt, rồi gọi lần lượt các vai có trong ván. Ai làm xong thì nhắm mắt lại.</p><ol><li>Kẻ trộm: xem 2 lá giữa bàn và đổi nếu muốn.</li><li>Thần tình yêu: chọn 2 người làm cặp đôi. Quản trò đi quanh bàn, chạm nhẹ vào lưng 2 người đó.</li><li>Cặp đôi: mở mắt nhận nhau.</li><li>Tiên tri: chọn 1 người, Quản trò cho xem lá của người đó.</li><li>Ma Sói: mở mắt nhận nhau và im lặng chọn 1 nạn nhân. Cô bé có thể nhìn trộm lúc này.</li><li>Phù thủy: Quản trò cho biết nạn nhân của Sói, Phù thủy quyết định có dùng thuốc không.</li></ol>"
+        },
+        {
+          title: "Ban ngày",
+          html: "<ol><li>Cả làng mở mắt. Quản trò công bố ai đã chết trong đêm.</li><li>Người chết lật lá nhân vật và rời ván. Nếu đó là Thợ săn hoặc một người trong cặp đôi thì áp dụng ngay luật của vai đó.</li><li>Những người còn sống tranh luận. Sói phải nói dối để giả làm dân. Tiên tri và Cô bé tìm cách giúp làng mà không để lộ mình. Cặp đôi bảo vệ nhau.</li><li>Cả làng bỏ phiếu. Người nhiều phiếu nhất bị loại và lật bài.</li><li>Nếu hòa, phiếu của Trưởng làng quyết định. Nếu không có Trưởng làng thì cả làng bỏ phiếu lại để phá thế hòa, những người vừa bị bầu cũng được bỏ phiếu.</li></ol>"
+        },
+        {
+          title: "Các đêm sau",
+          html: "<ul><li>Người còn sống nhắm mắt. Quản trò gọi Tiên tri, Ma Sói, rồi Phù thủy.</li><li>Người đã bị loại được xem nhưng không được nói.</li><li>Lặp lại ngày và đêm cho đến khi có phe thắng.</li></ul>"
+        },
+        {
+          title: "Nhân vật",
+          html: "<ul><li>Ma Sói: mỗi đêm cùng chọn 1 nạn nhân. Ban ngày giả làm dân thường. Sói được phép chọn một Sói khác làm nạn nhân, và người bị chọn vẫn chết. Bầy Sói có thể không mở mắt và không chọn ai để tránh bị nhìn trộm. Nếu không Sói nào mở mắt thì Sói chết đói và Dân làng thắng.</li><li>Dân thường: không có năng lực, dựa vào trực giác và suy luận.</li><li>Tiên tri: mỗi đêm xem lá của 1 người.</li><li>Thợ săn: khi chết, dù bị Sói ăn hay bị làng bỏ phiếu loại, được giết ngay 1 người khác.</li><li>Thần tình yêu: đêm đầu ghép cặp đôi, có thể chọn chính mình là 1 trong 2.</li><li>Phù thủy: có 1 bình cứu cho nạn nhân của Sói và 1 bình độc để giết 1 người. Mỗi bình dùng 1 lần cả ván, được dùng cả hai trong một đêm, được tự cứu mình. Khi dùng thuốc, Phù thủy chỉ mục tiêu cho Quản trò và ra hiệu: ngón cái hướng lên là cứu, hướng xuống là đầu độc. Vì vậy sáng hôm sau có thể có 0, 1 hoặc 2 người chết.</li><li>Kẻ trộm: đêm đầu được đổi lá của mình với 1 trong 2 lá giữa bàn và chơi vai mới đến hết ván. Nếu cả 2 lá là Ma Sói thì bắt buộc đổi.</li><li>Cô bé: được hé mắt nhìn trộm khi Sói đang chọn. Nếu bị Sói bắt gặp thì chết ngay, thay cho nạn nhân đã chọn.</li></ul>"
+        },
+        {
+          title: "Cặp đôi",
+          html: "<ul><li>Một người chết thì người kia chết theo ngay.</li><li>Nếu một người là Sói còn người kia thuộc phe Dân làng, hai người lập thành phe riêng, chống lại tất cả. Họ thắng nếu sống sót đến cuối.</li></ul>"
+        },
+        {
+          title: "Trưởng làng",
+          html: "<ul><li>Do cả làng bầu theo đa số. Người trúng cử không được từ chối.</li><li>Đây là thẻ phụ, người giữ thẻ vẫn giữ vai nhân vật của mình.</li><li>Phiếu của Trưởng làng tính bằng 2.</li><li>Khi chết, Trưởng làng chỉ định người kế nhiệm.</li></ul>"
+        },
+        {
+          title: "Kết thúc ván",
+          html: "<ul><li>Dân làng thắng ngay khi Ma Sói cuối cùng bị loại.</li><li>Ma Sói thắng ngay khi dân làng chỉ còn 1 người.</li><li>Cặp đôi khác phe thắng nếu cả hai sống sót đến cuối.</li></ul>"
+        },
+        {
+          title: "Lỗi luật hay gặp",
+          html: "<ul><li>Người đã bị loại vẫn nói chuyện hoặc ra dấu. Họ không được giao tiếp với người còn chơi dưới bất kỳ hình thức nào.</li><li>Phù thủy dùng lại bình thuốc đã dùng.</li><li>Quên cho người yêu chết theo, hoặc quên cho Thợ săn bắn.</li></ul>"
+        }
+      ],
+      components: "<ul><li>Các lá nhân vật: Ma Sói, Dân thường, Tiên tri, Thợ săn, Thần tình yêu, Phù thủy, Kẻ trộm, Cô bé.</li><li>1 thẻ Trưởng làng (Cảnh sát trưởng).</li><li>1 người làm Quản trò, chỉ điều khiển ván, không thuộc phe nào.</li></ul>"
+    }
   },
   {
     id: "deception-murder-in-hong-kong",
@@ -969,9 +1250,19 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Tobey Ho",
     publisher: "Grey Fox Games",
-    intro: "",
+    intro: "Một người là hung thủ, một người là pháp y, còn lại là thám tử, nhưng hung thủ cũng giả làm thám tử. Pháp y biết đáp án nhưng không được nói, chỉ có thể đặt các thẻ gợi ý về nguyên nhân cái chết, hiện trường và manh mối. Các thám tử phải đoán đúng hung khí và vật chứng trước khi hết lượt buộc tội.",
     image: "assets/images/049/049.webp",
-    banner: "assets/images/049/049b.webp"
+    banner: "assets/images/049/049b.webp",
+    videos: ["NoReZW8CXO4"],
+    rulebook: "https://boardgamegeek.com/boardgame/156129/deception-murder-in-hong-kong/files",
+    rulesSummary: [
+      "Một người là Kẻ sát nhân, những người còn lại là Điều tra viên cần tìm ra hung thủ, hung khí và manh mối.",
+      "Kẻ sát nhân bí mật chọn 1 bài Hung khí và 1 bài Manh mối từ bài của mình, nhưng Pháp y biết đáp án và sẽ giúp tìm ra.",
+      "Pháp y không được nói, chỉ đặt các miếng gợi ý lên các thẻ cảnh trạng để dẫn đường.",
+      "Điều tra viên thảo luận, đọc bài của nhau và đoán xem ai là hung thủ.",
+      "Mỗi người chỉ có một lần buộc tội, nêu rõ tên Kẻ sát nhân, Hung khí và Manh mối; đúng cả ba thì thắng.",
+      "Nếu không ai buộc tội đúng sau 3 vòng, Kẻ sát nhân thắng."
+    ]
   },
   {
     id: "betrayal-at-house-on-the-hill",
@@ -988,9 +1279,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Bruce Glassco và cộng sự",
     publisher: "Avalon Hill",
-    intro: "",
+    intro: "Cả nhóm cùng khám phá một ngôi nhà ma, lật dần từng căn phòng để ghép thành bản đồ. Đến một lúc nào đó, một sự kiện ma ám xảy ra và thường có một người phản bội quay sang chống lại cả nhóm. Game có rất nhiều kịch bản ma ám khác nhau, nên mỗi lần chơi là một câu chuyện mới.",
     image: "assets/images/050/050.webp",
-    banner: "assets/images/050/050b.webp"
+    banner: "assets/images/050/050b.webp",
+    videos: ["EFfOb9C6ZuM"]
   },
   {
     id: "root",
@@ -1007,9 +1299,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Cole Wehrle",
     publisher: "Leder Games",
-    intro: "",
+    intro: "Khu rừng Woodland đang chìm trong tranh chấp giữa bốn phe hoàn toàn khác biệt từ mèo công nghiệp, chim quý tộc, liên minh nổi dậy đến kẻ lang thang đơn độc. Mỗi phe sở hữu bộ luật, cách kiếm điểm và nhịp độ phát triển riêng biệt trên cùng một bản đồ. Điểm thú vị nhất là cảm giác như chơi bốn tựa game khác nhau ghép lại, buộc bạn phải đọc vị cách vận hành của từng đối thủ để khắc chế.",
     image: "assets/images/051/051.webp",
-    banner: "assets/images/051/051b.webp"
+    banner: "assets/images/051/051b.webp",
+    videos: ["15evwrDLnDI"]
   },
   {
     id: "sheriff-of-nottingham",
@@ -1026,9 +1319,20 @@ const GAMES = [
     collections: [],
     designer: "Sérgio Halaban, André Zatz, Bryan Pope",
     publisher: "Arcane Wonders",
-    intro: "",
+    intro: "Bạn vào vai thương nhân mang hàng hóa vào thành Nottingham dưới sự giám sát gắt gao của ngài Cảnh sát trưởng do một người chơi luân phiên đảm nhận. Mỗi lượt, bạn bỏ bài vào túi kín, khai báo số lượng cùng một loại hàng hợp pháp và tìm cách thương lượng hoặc đút lót để khỏi bị mở túi kiểm tra. Niềm vui bùng nổ ở những màn đấu tâm lý cân não: nói thật để gài bẫy Cảnh sát trưởng đền tiền, hay liều lĩnh tuồn hàng lậu kiếm bạc triệu.",
     image: "assets/images/052/052.webp",
-    banner: "assets/images/052/052b.webp"
+    banner: "assets/images/052/052b.webp",
+    videos: ["D67QBYOfQDo"],
+    rulebook: "https://cmon-files.s3.amazonaws.com/pdf/assets_item/resource/204/Rulebook.pdf",
+    rulesSummary: [
+      "Mỗi người là một thương nhân tìm cách tuồn hàng hóa vào thành Nottingham; ai giàu nhất khi kết thúc là người thắng.",
+      "Mỗi vòng, một người đóng vai Cảnh sát trưởng (Sheriff), những người còn lại là thương nhân đem hàng vào chợ.",
+      "Thương nhân bí mật xếp 1 đến 5 lá bài vào túi khóa kín, rồi khai báo với Cảnh sát trưởng (phải khai đúng số lượng và chỉ được khai duy nhất một món hàng hợp pháp).",
+      "Cảnh sát trưởng quyết định cho qua hoặc mở túi kiểm tra; thương nhân được quyền thương lượng, hối lộ tiền hoặc lời hứa để không bị khám túi.",
+      "Nếu Cảnh sát trưởng khám mà thương nhân khai thật, Cảnh sát trưởng phải đền tiền phạt; nếu bắt quả tang nói dối, hàng vi phạm bị tịch thu và thương nhân phải nộp phạt.",
+      "Hàng hợp pháp mang trót lọt được bày công khai tính điểm và tranh thưởng Vua buôn hàng; hàng cấm giấu kín đem lại số tiền rất lớn cuối game.",
+      "Game kết thúc khi mọi người đều làm Cảnh sát trưởng đủ số lượt (thường là 2 lần); ai có tổng tiền mặt, điểm hàng hóa và điểm thưởng cao nhất sẽ chiến thắng."
+    ]
   },
   {
     id: "coup",
@@ -1045,9 +1349,20 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Rikki Tahta",
     publisher: "La Mame / Indie Boards & Cards",
-    intro: "",
+    intro: "Lấy bối cảnh thành phố tương lai đầy tham nhũng, bạn là thủ lĩnh gia tộc tìm mọi cách lật đổ đối thủ để trở thành người nắm quyền cuối cùng. Mỗi người chỉ giữ hai lá bài nhân vật úp bí mật nhưng lại có quyền tuyên bố sử dụng năng lực của bất kỳ nhân vật nào để kiếm tiền, cướp bóc hay ám sát. Sự kịch tính nằm ở nghệ thuật nói dối táo bạo và những pha \"bắt bài\" nghẹt thở khiến đối thủ mất mạng chỉ vì một giây do dự.",
     image: "assets/images/053/053.webp",
-    banner: "assets/images/053/053b.webp"
+    banner: "assets/images/053/053b.webp",
+    videos: ["vjXD2xjmQ1U"],
+    rulebook: "https://boardgamegeek.com/boardgame/131357/coup/files",
+    rulesSummary: [
+      "Bạn là người đứng đầu một gia tộc quyền lực trong một thành phố suy đồi; ai là người sống sót cuối cùng sẽ giành chiến thắng.",
+      "Mỗi người khởi đầu với 2 đồng tiền và 2 lá bài nhân vật úp bí mật (tượng trưng cho 2 mạng sống / tầm ảnh hưởng).",
+      "Đến lượt, bạn thực hiện 1 hành động: lấy tiền (Thu nhập, Viện trợ), ám sát, đảo chính (Coup), hoặc tuyên bố nhận năng lực của một nhân vật.",
+      "Bạn có thể nói dối mình có bất kỳ nhân vật nào để hưởng lợi; nếu bị người khác thách thức mà không chìa đúng lá bài đó, bạn mất 1 mạng; ngược lại, kẻ thách thức sai sẽ mất 1 mạng.",
+      "Một số nhân vật có khả năng chặn đòn của đối thủ (như Nữ bá tước chặn Ám sát); hành động chặn đòn này cũng có thể bị thách thức và lật tẩy tương tự.",
+      "Khi tích lũy đủ 7 tiền bạn có thể đảo chính, và khi đạt 10 tiền bạn bắt buộc phải đảo chính để loại bỏ ngay 1 mạng của đối thủ mà không thể bị chặn hay lật tẩy.",
+      "Ai bị lật hết cả 2 lá nhân vật sẽ bị loại khỏi bàn chơi ngay lập tức; người duy nhất còn giữ được nhân vật úp là người chiến thắng."
+    ]
   },
   {
     id: "when-i-dream",
@@ -1064,9 +1379,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Chris Darsaklis",
     publisher: "Repos Production",
-    intro: "",
+    intro: "Một người chơi đeo bịt mắt đóng vai Kẻ Mộng Du đang chìm trong giấc ngủ, còn cả bàn hóa thân thành các Tiên Mơ, Ác Mộng và Kẻ Lừa Dối. Dựa vào các từ khóa lật ra liên tiếp trong hai phút, mọi người chỉ được nói một từ gợi ý để Kẻ Mộng Du đoán đúng từ, đồng thời các phe xấu tìm cách dẫn dụ đoán sai. Khoảnh khắc mở mắt cố xâu chuỗi các manh mối lẫn lộn thành một câu chuyện hoàn chỉnh tạo nên những tràng cười bất ngờ.",
     image: "assets/images/054/054.webp",
-    banner: "assets/images/054/054b.webp"
+    banner: "assets/images/054/054b.webp",
+    videos: ["6vjU5mptTec"]
   },
   {
     id: "dixit",
@@ -1083,9 +1399,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Jean-Louis Roubira",
     publisher: "Libellud",
-    intro: "",
+    intro: "Dixit mở ra thế giới tranh vẽ siêu thực đầy màu sắc, nơi trí tưởng tượng và sự thấu hiểu nhau là chìa khóa ghi điểm. Mỗi lượt, một người chọn lá bài trên tay rồi đặt ra một câu gợi ý mơ hồ bằng lời nói, câu hát hay cử chỉ, để những người khác chọn lá tương tự nhằm đánh lừa cả bàn đoán nhầm. Cái hay nhất là gợi ý không được quá dễ cũng không quá khó, vì bạn chỉ có điểm khi vừa có người đoán đúng lại vừa có người đoán sai.",
     image: "assets/images/055/055.webp",
-    banner: "assets/images/055/055b.webp"
+    banner: "assets/images/055/055b.webp",
+    videos: ["2GUrqmwLMlk"]
   },
   {
     id: "the-crew-the-quest-for-planet-nine",
@@ -1102,9 +1419,19 @@ const GAMES = [
     collections: [],
     designer: "Thomas Sing",
     publisher: "KOSMOS",
-    intro: "",
+    intro: "Cả nhóm cùng hóa thân thành phi hành đoàn hợp tác vượt qua 50 nhiệm vụ không gian để tìm kiếm Hành tinh Thứ Chín bí ẩn. Mọi người chơi theo luật đánh bài ăn chốt (trick-taking) nhằm giúp từng thành viên thu đúng những lá bài được giao, nhưng tuyệt đối không được nói hay cho nhau xem bài trên tay. Cảm giác hồi hộp tột độ đến từ việc chỉ dùng vài tín hiệu vô tuyến ít ỏi để hiểu ý đồng đội và ăn khớp từng nước đi.",
     image: "assets/images/056/056.webp",
-    banner: "assets/images/056/056b.webp"
+    banner: "assets/images/056/056b.webp",
+    videos: ["yD7PE7QpnKI"],
+    rulebook: "https://boardgamegeek.com/boardgame/284083/the-crew-the-quest-for-planet-nine/files",
+    rulesSummary: [
+      "Tất cả người chơi cùng hợp tác trong vai các phi hành gia vượt qua 50 nhiệm vụ không gian để tìm kiếm Hành tinh Thứ Chín bí ẩn.",
+      "Trò chơi sử dụng cơ chế đánh bài ăn chốt (trick-taking): người đi đầu đánh 1 lá màu, những người sau bắt buộc phải theo màu đó nếu có; người đánh lá bài cùng màu lớn nhất (hoặc lá Tên lửa - chất chủ) sẽ ăn vòng bài đó.",
+      "Mỗi nhiệm vụ đưa ra các mục tiêu cụ thể, yêu cầu một phi hành gia nhất định phải ăn được chính xác các lá bài quy định trong suốt ván bài.",
+      "Người chơi không được nói ra hay cho đồng đội xem bài trên tay; mỗi ván mỗi người chỉ được dùng 1 token liên lạc vô tuyến để báo hiệu duy nhất một lần về lá bài cao nhất, thấp nhất hoặc duy nhất của một màu.",
+      "Người nắm giữ lá bài Tên lửa số 4 sẽ làm Đội trưởng, được đi lá bài đầu tiên và ưu tiên chọn thẻ nhiệm vụ trước.",
+      "Cả đội cùng chiến thắng màn chơi nếu hoàn thành toàn bộ mục tiêu nhiệm vụ; nếu có bất kỳ thành viên nào vô tình ăn nhầm lá bài của đồng đội thì cả đội thất bại ngay lập tức."
+    ]
   },
   {
     id: "century-spice-road",
@@ -1121,9 +1448,19 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Emerson Matsuuchi",
     publisher: "Plan B Games",
-    intro: "",
+    intro: "Bạn đóng vai thương nhân dẫn đầu đoàn lữ hành buôn bán gia vị quý hiếm dọc theo Con đường Tơ lụa. Mỗi lượt, bạn đánh bài để thu hoạch hoặc nâng cấp bốn loại gia vị từ nghệ rẻ tiền đến quế đắt đỏ, mua thêm bài mới vào tay hoặc đổi hàng lấy thẻ điểm đơn hàng. Sức hút của game nằm ở việc xây dựng chuỗi bài kết hợp mượt mà để tối ưu từng lượt đi, biến đổi hàng nhanh hơn đối thủ chỉ trong vài bước.",
     image: "assets/images/057/057.webp",
-    banner: "assets/images/057/057b.webp"
+    banner: "assets/images/057/057b.webp",
+    videos: ["T2R8_0ZbDsY"],
+    rulebook: "https://boardgamegeek.com/boardgame/209685/century-spice-road/files",
+    rulesSummary: [
+      "Người chơi nhập vai các thương nhân dẫn đầu đoàn lữ hành trên Con đường Tơ lụa, cạnh tranh tích lũy điểm chiến thắng từ các thẻ đơn hàng gia vị.",
+      "Có 4 loại gia vị theo thứ tự giá trị tăng dần: Vàng (nghệ), Đỏ (ớt), Xanh lá (bạch đậu khấu) và Nâu (quế); xe kéo của mỗi người chỉ chứa tối đa 10 viên gia vị.",
+      "Đến lượt, bạn chọn thực hiện duy nhất 1 trong 4 hành động: đánh 1 lá bài trên tay (lấy hoặc nâng cấp gia vị), mua 1 lá bài mới từ thị trường, nghỉ ngơi để thu toàn bộ bài đã đánh về tay, hoặc hoàn thành 1 đơn hàng.",
+      "Để mua bài mới từ hàng chờ, bạn phải đặt 1 viên gia vị lên mỗi lá bài đứng trước lá bạn muốn lấy.",
+      "Để hoàn thành đơn hàng, bạn trả lại kho chung đúng số lượng và màu sắc gia vị theo yêu cầu của thẻ điểm trên bàn, rồi lấy thẻ đó kèm tiền xu thưởng (nếu có).",
+      "Game kết thúc sau vòng đấu mà có người gom đủ 5 thẻ đơn hàng (hoặc 6 thẻ trong ván 2-3 người); ai có tổng điểm từ thẻ đơn hàng, tiền xu và gia vị thừa cao nhất sẽ chiến thắng."
+    ]
   },
   {
     id: "sequence",
@@ -1140,9 +1477,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Doug Reuter",
     publisher: "Jax Ltd.",
-    intro: "",
+    intro: "Sequence kết hợp khéo léo giữa đánh bài tây và chiến thuật xếp cờ ca-rô năm quân liên tiếp trên bàn cờ chung. Đến lượt, bạn đánh một lá bài trên tay để đặt chip lên ô tương ứng trên bàn cờ, tận dụng các lá Bồi hai mắt để đặt tự do hoặc Bồi một mắt để phá chip đối thủ. Nhịp chơi nhanh, dễ học nhưng đầy tính chặn đường và lật kèo bất ngờ khiến cả gia đình hay nhóm bạn đều chơi cuốn hút.",
     image: "assets/images/058/058.webp",
-    banner: "assets/images/058/058b.webp"
+    banner: "assets/images/058/058b.webp",
+    videos: ["Eyo2jX6-AGw"]
   },
   {
     id: "battle-line-medieval",
@@ -1159,9 +1497,10 @@ const GAMES = [
     collections: [],
     designer: "Reiner Knizia",
     publisher: "GMT Games",
-    intro: "",
+    intro: "Hai chỉ huy đối đầu trực diện trên chiến trường Trung cổ để tranh giành quyền kiểm soát năm trong chín lá cờ mặt trận. Bạn lần lượt đánh bài quân lính vào các cột cờ theo bộ ba kiểu bài phỏm (đồng chất, sảnh, sám cô) và sử dụng lá chiến thuật đặc biệt để xoay chuyển cục diện. Dù luật cực gọn, từng quyết định đặt bài hay bỏ quân đều căng thẳng như một ván cờ tâm lý thu nhỏ.",
     image: "assets/images/059/059.webp",
-    banner: "assets/images/059/059b.webp"
+    banner: "assets/images/059/059b.webp",
+    videos: ["vBI5_8l7DxA"]
   },
   {
     id: "yro",
@@ -1172,15 +1511,16 @@ const GAMES = [
     players: [1, 5],
     time: [20, 30],
     age: 10,
-    weight: null,
+    weight: 2,
     rating: 7.4,
     categories: ["the-bai"],
     collections: [],
     designer: "Masato Uesugi",
     publisher: "Studio Supernova / Play to Z",
-    intro: "",
+    intro: "Trong thế giới phép thuật YRO, bạn tuyển mộ các anh hùng và pháp sư để xây dựng đội hình chiến đấu trên lưới bài 3×3 cá nhân. Mỗi vòng, mọi người đồng loạt chọn bài từ hai hàng thị trường chung, trả vàng chiêu mộ và sắp xếp vị trí sao cho kích hoạt tối đa combo kỹ năng theo hàng dọc và hàng ngang. Cảm giác ghép vừa khít từng nhân vật để bùng nổ sức mạnh ma thuật và điểm công nghệ cuối trận rất đã tay.",
     image: "assets/images/060/060.webp",
-    banner: "assets/images/060/060b.webp"
+    banner: "assets/images/060/060b.webp",
+    videos: ["WAWD_khdiTc"]
   },
   {
     id: "city-of-spies-estoril-1942",
@@ -1191,15 +1531,16 @@ const GAMES = [
     players: [2, 4],
     time: [45, 90],
     age: 12,
-    weight: null,
+    weight: 2.6,
     rating: 7,
     categories: ["chien-thuat"],
     collections: [],
     designer: "Gil d'Orey, Antonio Sousa Lara",
     publisher: "MESAboardgames",
-    intro: "",
+    intro: "Lấy bối cảnh thành phố trung lập Estoril thời Thế chiến II, bạn điều hành một mạng lưới tình báo cạnh tranh thu thập điệp viên tài ba. Mỗi vòng, các đặc vụ của bạn âm thầm chiếm chỗ tại những địa điểm mật để kích hoạt năng lực, cướp quyền lợi hoặc gài bẫy gián điệp đối phương. Điểm hấp dẫn là sự kết hợp giữa đặt quân chiếm điểm và việc mỗi điệp viên chỉ được bộc lộ kỹ năng khi nằm đúng vị trí xung đột.",
     image: "assets/images/061/061.webp",
-    banner: "assets/images/061/061b.webp"
+    banner: "assets/images/061/061b.webp",
+    videos: ["qep6LNwcr30"]
   },
   {
     id: "crossroads-of-heroes",
@@ -1209,16 +1550,17 @@ const GAMES = [
     year: 2018,
     players: [2, 5],
     time: [45, 90],
-    age: null,
-    weight: null,
+    age: 14,
+    weight: 2.3,
     rating: 7.1,
     categories: ["chien-thuat"],
     collections: [],
     designer: "Pat Piper",
-    publisher: null,
-    intro: "",
+    publisher: "Self-Published",
+    intro: "Bạn hóa thân thành những võ hiệp giang hồ chu du khắp vùng đất võ lâm để trừ gian diệt bạo, hành hiệp trượng nghĩa và tranh ngôi Minh chủ. Trong lượt, người chơi tung xúc xắc di chuyển, thu thập bí kíp võ công, rèn vũ khí và liên minh hoặc tỉ thí trực tiếp với các cao thủ khác. Cái thú vị nằm ở những màn lật mặt bất ngờ: bạn vừa hợp tác đánh boss chung nhưng ngay giây sau có thể trở mặt cướp chiến lợi phẩm.",
     image: "assets/images/062/062.webp",
-    banner: "assets/images/062/062b.webp"
+    banner: "assets/images/062/062b.webp",
+    videos: ["FoF3haoJles"]
   },
   {
     id: "skull",
@@ -1235,9 +1577,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Hervé Marly",
     publisher: "Lui-même",
-    intro: "",
+    intro: "Được ví như phiên bản tối giản của Poker, Skull là trò chơi đấu trí thuần túy chỉ với những tấm lót ly hình hoa và đầu lâu. Mọi người lần lượt úp thêm thẻ bài trước mặt cho đến khi có người tự tin thách cược số thẻ hoa tối đa mình có thể lật mà không chạm phải đầu lâu. Không khí trên bàn luôn căng như dây đàn khi bạn vừa phải đọc vị cái nháy mắt của đối phương vừa giấu kỹ chiếc bẫy đầu lâu dưới chồng bài của mình.",
     image: "assets/images/063/063.webp",
-    banner: "assets/images/063/063b.webp"
+    banner: "assets/images/063/063b.webp",
+    videos: ["L75dICqBWZE"]
   },
   {
     id: "it-s-a-wonderful-world",
@@ -1254,9 +1597,10 @@ const GAMES = [
     collections: [],
     designer: "Frédéric Guérard",
     publisher: "La Boîte de Jeu",
-    intro: "",
+    intro: "Bạn lãnh đạo một đế chế tương lai đang mở rộng, liên tục tuyển chọn công trình để xây dựng dây chuyền sản xuất tài nguyên tự động. Mỗi vòng gồm bốn lượt chuyền bài chọn thẻ, sau đó quyết định tái chế lấy nguyên liệu ngay hay đầu tư xây công trình dài hạn theo thứ tự năm loại tài nguyên. Niềm vui gây nghiện nhất là cảm giác \"nổ chuỗi\" sản xuất: công trình vừa xây xong lập tức nhả tài nguyên giúp hoàn thành tiếp công trình kế tiếp ngay trong cùng một vòng.",
     image: "assets/images/064/064.webp",
-    banner: "assets/images/064/064b.webp"
+    banner: "assets/images/064/064b.webp",
+    videos: ["5V8HAxVshrE"]
   },
   {
     id: "small-world",
@@ -1273,9 +1617,10 @@ const GAMES = [
     collections: [],
     designer: "Philippe Keyaerts",
     publisher: "Days of Wonder",
-    intro: "",
+    intro: "Thế giới Small World quá chật chội cho hàng loạt chủng tộc kỳ ảo đang tranh giành từng mảnh đất màu mỡ. Mỗi lượt, bạn chọn kết hợp một chủng tộc với một năng lực ngẫu nhiên để mở rộng bờ cõi, rồi chủ động cho tộc đó \"suy tàn\" đúng lúc để chuyển sang điều khiển một tộc mới mạnh hơn. Sự kết hợp hài hước giữa các tộc với sức mạnh lạ đời cùng nhịp đánh chiếm liên tục khiến bản đồ luôn biến động không ngừng.",
     image: "assets/images/065/065.webp",
-    banner: "assets/images/065/065b.webp"
+    banner: "assets/images/065/065b.webp",
+    videos: ["BMxt7OVj_lI"]
   },
   {
     id: "night-of-the-ninja",
@@ -1285,16 +1630,17 @@ const GAMES = [
     year: 2021,
     players: [4, 11],
     time: [15, 30],
-    age: null,
+    age: 12,
     weight: 1.9,
     rating: 7.2,
     categories: ["suy-luan", "party"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Justin Gary",
     publisher: "Brotherwise Games",
-    intro: "",
+    intro: "Bạn trở thành nhẫn giả bí mật thuộc gia tộc Hoa Sen hoặc Sếu Đỏ trong cuộc chiến sinh tử bảo vệ chủ nhân ở Nhật Bản thời phong kiến. Đầu mỗi vòng, cả bàn chia bài kỹ năng theo kiểu chuyền bài để do thám danh tính kẻ khác, ám sát mục tiêu hoặc bảo vệ đồng minh trước khi lật bài tổng kết. Nhịp chơi nhanh, nhiều pha ám sát nhầm đồng đội dở khóc dở cười giúp không khí bàn tiệc lúc nào cũng sôi nổi.",
     image: "assets/images/066/066.webp",
-    banner: "assets/images/066/066b.webp"
+    banner: "assets/images/066/066b.webp",
+    videos: ["75y_9L_7FHU"]
   },
   {
     id: "uno",
@@ -1311,9 +1657,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Merle Robbins",
     publisher: "Mattel",
-    intro: "",
+    intro: "UNO là trò chơi bài kinh điển mà mục tiêu duy nhất là tống khứ hết toàn bộ bài trên tay trước tất cả mọi người. Bạn đánh bài trùng màu hoặc trùng số với lá giữa bàn và tận dụng các lá chức năng như Cấm lượt, Đảo chiều, Rút 2 hay Đổi màu +4 để phá đối thủ sắp về đích. Khoảnh khắc \"quay xe\" dồn đòn rút bài liên tiếp và bắt lỗi người quên hô \"UNO!\" luôn mang lại tiếng cười sảng khoái.",
     image: "assets/images/067/067.webp",
-    banner: "assets/images/067/067b.webp"
+    banner: "assets/images/067/067b.webp",
+    videos: ["tiTMctqeCtA"]
   },
   {
     id: "monopoly",
@@ -1330,28 +1677,30 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Charles Darrow, Lizzie Magie",
     publisher: "Hasbro",
-    intro: "",
+    intro: "Cờ Tỷ Phú đưa bạn vào cuộc đua bất động sản nơi mọi người tung xúc xắc đi quanh bàn cờ để mua đất, xây nhà, khách sạn và thu tiền thuê. Người chơi phải cân đối tiền mặt, đấu giá khôn ngoan và thương lượng đổi ô đất nhằm hoàn thiện bộ màu độc quyền hòng làm phá sản đối thủ. Sự kịch tính kéo dài đến tận cuối ván khi chỉ một bước sẩy chân vào khu đất gắn khách sạn cũng đủ khiến đại gia trắng tay.",
     image: "assets/images/068/068.webp",
-    banner: "assets/images/068/068b.webp"
+    banner: "assets/images/068/068b.webp",
+    videos: ["HSSY4SoVVTY"]
   },
   {
     id: "ma-soi-hanh-quyet",
     stt: 69,
     name: "Ma Sói Hành Quyết",
     nameVi: "",
-    year: null,
+    year: 2020,
     players: [5, 9],
     time: [30, 45],
     age: 8,
-    weight: null,
+    weight: 1.8,
     rating: null,
     categories: ["suy-luan", "the-bai"],
     collections: ["dong-nguoi"],
     designer: null,
     publisher: "Ludos Games (Việt Nam)",
-    intro: "",
+    intro: "Là tựa game ẩn vai do Việt Nam sáng tạo, Ma Sói Hành Quyết loại bỏ hoàn toàn vai trò quản trò để tất cả mọi người đều được trực tiếp tham gia cuộc săn sói. Mỗi vòng, người chơi dùng thẻ hành động ban ngày để điều tra, bảo vệ hoặc tấn công, rồi bước vào bỏ phiếu treo cổ mà không ai bị loại sớm khỏi cuộc chơi. Điểm sáng của game là cơ chế kết hợp lá bài chiến thuật song song với suy luận tâm lý, giúp người chết vẫn còn ảnh hưởng đến kết cục.",
     image: "assets/images/069/069.webp",
-    banner: "assets/images/069/069b.webp"
+    banner: "assets/images/069/069b.webp",
+    videos: ["Kjfjas8Yf6M"]
   },
   {
     id: "one-night-ultimate-werewolf",
@@ -1368,9 +1717,19 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Ted Alspach, Akihisa Okui",
     publisher: "Bézier Games",
-    intro: "",
+    intro: "Chỉ diễn ra gói gọn trong đúng một đêm và một ngày, phiên bản Ma Sói tốc độ cao này dùng ứng dụng điện thoại làm quản trò dẫn chuyện. Ban đêm, các nhân vật lần lượt tỉnh dậy thực hiện kỹ năng như soi bài hay bí mật tráo đổi vai trò của người khác khiến chính chủ cũng không biết mình còn là người hay đã hóa sói. Màn tranh luận chớp nhoáng năm phút trước khi đồng loạt chỉ tay treo cổ vừa căng thẳng vừa bùng nổ tiếng cười vì những pha lật kèo phút chót.",
     image: "assets/images/070/070.webp",
-    banner: "assets/images/070/070b.webp"
+    banner: "assets/images/070/070b.webp",
+    videos: ["XGpJ781vRoQ"],
+    rulebook: "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_rules-updated_for_BGG.pdf",
+    rulesSummary: [
+      "Trò chơi ẩn vai diễn ra trong duy nhất một đêm và một ngày; phe Dân làng tìm cách treo cổ ít nhất một Sói, còn phe Sói cố gắng ẩn mình để sống sót.",
+      "Mỗi người được chia bí mật 1 lá bài nhân vật úp trước mặt, và có thêm 3 lá bài thừa đặt úp ở giữa bàn.",
+      "Ban đêm, tất cả nhắm mắt ngủ (sử dụng ứng dụng điện thoại hỗ trợ); từng vai trò lần lượt thức dậy thực hiện năng lực bí mật như xem bài người khác, hoán đổi bài hoặc tráo bài giữa hai người.",
+      "Ban ngày, mọi người thức giấc và không được xem lại lá bài trước mặt mình (vốn có thể đã bị tráo đổi trong đêm); cả bàn cùng thảo luận, tra hỏi và đánh lừa nhau trong thời gian giới hạn.",
+      "Hết giờ thảo luận, tất cả đồng thời đếm 1-2-3 và chỉ tay vào người mình muốn xử tử; người nhận được nhiều phiếu nhất (tối thiểu 2 phiếu) sẽ bị treo cổ.",
+      "Phe Dân làng thắng nếu có ít nhất một Sói bị treo cổ; phe Sói thắng nếu không có Sói nào chết; nếu không có ai là Sói và cả bàn hòa phiếu không ai chết thì Dân làng cũng chiến thắng."
+    ]
   },
   {
     id: "lisboa",
@@ -1387,9 +1746,19 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Bạn vào vai giới quý tộc Bồ Đào Nha chung tay tái thiết thủ đô Lisbon sau thảm họa động đất, sóng thần và hỏa hoạn kinh hoàng năm 1755. Mỗi lượt, bạn đánh một lá bài vào bảng cá nhân hoặc lên triều đình để diện kiến Nhà vua, Hầu tước và Đức Thượng phụ nhằm xin giấy phép xây phố, buôn thuyền và ban hành sắc lệnh. Dù luật nặng và nhiều tầng liên kết, cảm giác kích hoạt chuỗi hành động dây chuyền và cho phép đối thủ \"theo chân\" khiến mọi lượt chơi đều đầy toan tính.",
     image: "assets/images/071/071.webp",
-    banner: "assets/images/071/071b.webp"
+    banner: "assets/images/071/071b.webp",
+    videos: ["nioit1UWDII"],
+    rulebook: "https://boardgamegeek.com/boardgame/161533/lisboa/files",
+    rulesSummary: [
+      "Bạn là các quý tộc Bồ Đào Nha chung tay tái thiết thủ đô Lisboa sau thảm họa kép năm 1755 (động đất, sóng thần và hỏa hoạn) để tích lũy tóc giả (điểm chiến thắng).",
+      "Mỗi lượt, bạn chọn đánh 1 lá bài từ tay vào bảng cá nhân (để nhận tiền hoặc năng lực triều đình) hoặc đánh vào bàn cờ chính (để diện kiến Hoàng gia hoặc quy hoạch thành phố).",
+      "Các hành động Hoàng gia cho phép bạn yết kiến Nhà vua, Hầu tước hoặc Đức Thượng phụ nhằm xin giấy phép xây dựng, mở xưởng sản xuất, điều tàu buôn hoặc chiêu mộ giáo sĩ.",
+      "Sử dụng tài nguyên và giấy phép đã thu thập để xây dựng các tòa nhà thương mại trên bản đồ thành phố theo mạng lưới đường phố Baixa Pombalina.",
+      "Khi một người chơi yết kiến Hoàng gia, những người chơi khác có thể chi trả điểm Ảnh hưởng để \"theo chân\" hành động đó ngay trong lượt của đối phương.",
+      "Game kết thúc khi một người xây xong 4 bộ công trình thương mại hoặc rút cạn 2 chồng bài; người tích lũy nhiều tóc giả nhất từ bất động sản, tàu thuyền và các sắc lệnh tôn giáo sẽ chiến thắng."
+    ]
   },
   {
     id: "on-mars",
@@ -1406,9 +1775,19 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Đại diện cho các tập đoàn không gian, bạn cùng đối thủ kiến tạo thuộc địa đầu tiên của nhân loại trên hành tinh Đỏ. Điểm độc đáo nhất là bàn chơi chia làm hai vùng Quỹ đạo và Bề mặt Sao Hỏa, buộc bạn phải canh chuẩn lịch trình tàu con thoi để lên xuống kịp lúc khai thác tài nguyên và dựng công trình sự sống. Toàn bộ hệ thống công nghệ, tàu thám hiểm và hợp đồng liên kết chặt chẽ như một bộ máy cơ khí, đem lại sự thỏa mãn cực lớn cho tín đồ Euro hạng nặng.",
     image: "assets/images/072/072.webp",
-    banner: "assets/images/072/072b.webp"
+    banner: "assets/images/072/072b.webp",
+    videos: ["aCzUgFDPDxc"],
+    rulebook: "https://boardgamegeek.com/boardgame/184267/on-mars/files",
+    rulesSummary: [
+      "Người chơi đại diện cho các tập đoàn không gian khai phá Sao Hỏa, cạnh tranh Điểm Cơ Hội (OP) bằng cách xây dựng và phát triển thuộc địa đầu tiên của nhân loại.",
+      "Bàn chơi chia thành hai nửa riêng biệt: Không gian Quỹ đạo (Orbit) và Bề mặt Sao Hỏa (Surface); bạn chỉ được làm các hành động thuộc nửa khu vực mà phi thuyền của bạn đang hiện diện.",
+      "Di chuyển qua lại giữa Quỹ đạo và Mặt đất theo lịch trình bay của tàu con thoi, sau đó đặt công nhân và điều khiển robot để đào quặng, khai thác tài nguyên và mở rộng công trình.",
+      "Cùng nhau xây dựng và nâng cấp 5 loại công trình sự sống thiết yếu (nước, năng lượng, nhà kính, oxy và khu dân cư) để gia tăng chỉ số sinh tồn LSS của thuộc địa.",
+      "Tuyển mộ các Nhà khoa học để mở khóa hành động độc quyền và thực hiện các hợp đồng nhiệm vụ nhằm tối ưu hóa điểm số.",
+      "Trò chơi kết thúc khi toàn bộ thuộc địa Sao Hỏa đạt trạng thái tự cấp tự túc hoàn toàn (chỉ số LSS đạt ngưỡng tối đa); ai tích lũy được nhiều Điểm Cơ Hội nhất sẽ giành chiến thắng."
+    ]
   },
   {
     id: "dune-imperium",
@@ -1425,9 +1804,10 @@ const GAMES = [
     collections: [],
     designer: "Paul Dennen",
     publisher: "Dire Wolf",
-    intro: "",
+    intro: "Dune: Imperium hòa quyện xuất sắc cơ chế xây bộ bài (deck-building) với đặt công nhân để tranh giành quyền kiểm soát hành tinh sa mạc Arrakis. Mỗi lá bài trên tay vừa quyết định ô hành động bạn có thể cử đặc vụ tới, vừa dùng để mua bài mới hoặc tăng sức mạnh quân đội trong giao tranh cuối vòng. Từng trận chiến gay cấn cùng những pha lật bài mưu kế (Intrigue) bất ngờ luôn giữ nhịp căng thẳng đến tận điểm chiến thắng thứ 10.",
     image: "assets/images/073/073.webp",
-    banner: "assets/images/073/073b.webp"
+    banner: "assets/images/073/073b.webp",
+    videos: ["USox2C-QnQY"]
   },
   {
     id: "darkest-dungeon-the-board-game",
@@ -1438,15 +1818,16 @@ const GAMES = [
     players: [1, 4],
     time: [90, 120],
     age: 14,
-    weight: null,
+    weight: 3.7,
     rating: null,
     categories: ["hop-tac"],
     collections: [],
     designer: "Nick Niotis, Argyris Poungouras",
     publisher: "Mythic Games",
-    intro: "",
+    intro: "Chuyển thể từ tựa game nhập vai hầm ngục đình đám, cả nhóm bốn anh hùng phải phối hợp tiến sâu vào hang quái vật đầy cạm bẫy. Bên cạnh việc chọn kỹ năng, giữ vị trí đội hình và chiến đấu theo lượt, các nhân vật còn phải vật lộn với thanh Stress dễ khiến anh hùng phát điên giữa trận. Bầu không khí u tối, mô hình quái vật đồ sộ và áp lực sinh tồn nghẹt thở tái hiện trọn vẹn cảm giác căng thẳng của bản gốc.",
     image: "assets/images/074/074.webp",
-    banner: "assets/images/074/074b.webp"
+    banner: "assets/images/074/074b.webp",
+    videos: ["10Pu_YWrBlM"]
   },
   {
     id: "slay-the-spire-the-board-game",
@@ -1463,9 +1844,10 @@ const GAMES = [
     collections: [],
     designer: "Gary Dworetsky, Anthony Giovannetti, Casey Yano",
     publisher: "Contention Games",
-    intro: "",
+    intro: "Được chuyển thể sát với kiệt tác thẻ bài roguelike trên PC, bốn người chơi hợp tác leo tháp tiêu diệt quái vật và trùm cuối qua từng tầng thử thách. Mỗi lượt, bạn đánh các lá bài công, thủ hoặc kỹ năng độc quyền theo năng lượng có sẵn, đồng thời phối hợp hiệu ứng nâng cấp bài và di vật cùng đồng đội. Cảm giác cùng nhau tính toán combo sát thương để chặn đứng đòn đánh trí mạng của boss ở phút cuối vô cùng phấn khích.",
     image: "assets/images/075/075.webp",
-    banner: "assets/images/075/075b.webp"
+    banner: "assets/images/075/075b.webp",
+    videos: ["w7ET-DYK65Q"]
   },
   {
     id: "conan",
@@ -1482,9 +1864,10 @@ const GAMES = [
     collections: [],
     designer: "Fred Henry và cộng sự",
     publisher: "Monolith",
-    intro: "",
+    intro: "Một người chơi điều khiển toàn bộ đội quân quái vật và bẫy rập của thế lực hắc ám, đối đầu trực diện với nhóm anh hùng do Conan dẫn đầu trong từng kịch bản riêng biệt. Các anh hùng sử dụng hệ thống đá năng lượng (gem) luân chuyển thông minh: dồn nhiều năng lượng sẽ tung chiêu cực mạnh nhưng khiến bạn chậm hồi sức ở lượt sau. Nhịp chiến đấu dồn dập đậm chất phiêu lưu hành động giúp mỗi ván chơi giống như một chương truyện kiếm hiệp phương Tây sống động.",
     image: "assets/images/076/076.webp",
-    banner: "assets/images/076/076b.webp"
+    banner: "assets/images/076/076b.webp",
+    videos: ["JFCBl8kxpFs"]
   },
   {
     id: "catan-starfarers",
@@ -1501,9 +1884,20 @@ const GAMES = [
     collections: [],
     designer: "Klaus Teuber",
     publisher: "KOSMOS",
-    intro: "",
+    intro: "Đưa công thức khai hoang huyền thoại của Catan ra ngoài không gian, bạn lái phi thuyền thám hiểm các hành tinh xa xôi và thiết lập giao thương với bốn chủng tộc ngoài hành tinh. Thay vì đổ xúc xắc di chuyển thông thường, mỗi người lắc mô hình Tàu Mẹ chứa các viên bi màu để xác định tốc độ bay và biến cố gặp hải tặc vũ trụ. Cảm giác nâng cấp pháo laser, động cơ đẩy gắn trực tiếp lên thân tàu tạo nên trải nghiệm vừa hoành tráng vừa đầy bất ngờ.",
     image: "assets/images/077/077.webp",
-    banner: "assets/images/077/077b.webp"
+    banner: "assets/images/077/077b.webp",
+    videos: ["DM9df3H7XOk"],
+    rulebook: "https://www.catan.com/sites/default/files/2021-06/catan_starfarers_rulebook_eng_190823s_0_0.pdf",
+    rulesSummary: [
+      "Khám phá thiên hà Catan rộng lớn, định cư trên các hành tinh xa xôi và thiết lập liên minh với các chủng tộc ngoài hành tinh để đạt 15 điểm chiến thắng.",
+      "Mỗi người sở hữu một mô hình tàu mẹ (Mothership); lắc tàu mẹ để các viên bi lăn xuống xác định tốc độ bay của hạm đội và kích hoạt các biến cố ngẫu nhiên.",
+      "Đầu lượt, đổ xúc xắc để sản xuất tài nguyên (gỗ, quặng, ngũ cốc, thực phẩm, carbon) cho các thuộc địa và trạm không gian có số tương ứng; người ít điểm hơn được nhận tài nguyên hỗ trợ từ ngân hàng.",
+      "Sử dụng tài nguyên để nâng cấp tàu mẹ (lắp thêm pháo laser, động cơ đẩy, khoang chở hàng), chế tạo tàu thám hiểm, mở rộng thuộc địa và trạm không gian mới.",
+      "Khi lắc ra bi đen, bạn rút thẻ sự kiện ngẫu nhiên: chiến đấu chống lại hải tặc không gian, giúp đỡ phi thuyền gặp nạn hoặc giao thương hòa bình.",
+      "Xây dựng trạm thương mại tại các tiền đồn ngoài hành tinh để kết đồng minh với 4 chủng tộc độc đáo và nhận các đặc quyền vĩnh viễn mạnh mẽ.",
+      "Trò chơi kết thúc ngay lập tức khi một người chơi đạt đủ 15 điểm chiến thắng từ thuộc địa, trạm không gian và danh hiệu liên minh."
+    ]
   },
   {
     id: "brass-birmingham",
@@ -1520,9 +1914,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Gavan Brown, Matt Tolman, Martin Wallace",
     publisher: "Roxley",
-    intro: "",
+    intro: "Là tượng đài số một của dòng game kinh tế, Brass: Birmingham đưa bạn về nước Anh thời Cách mạng Công nghiệp để xây dựng đế chế than, thép, bia và mạng lưới kênh đào, đường sắt. Qua hai kỷ nguyên nối tiếp, người chơi phải tính toán thời điểm xây nhà máy, tiêu thụ hàng hóa và vay nợ đúng lúc vì mọi công trình đều có thể bị đối thủ dùng ké để lật mặt ghi điểm. Sự tương tác sâu sắc giữa cung cầu thị trường và tài nguyên dùng chung khiến từng đồng tiền bạn chi đều đáng giá ngàn vàng.",
     image: "assets/images/078/078.webp",
-    banner: "assets/images/078/078b.webp"
+    banner: "assets/images/078/078b.webp",
+    videos: ["ysIoMNmUabs"]
   },
   {
     id: "brass-lancashire",
@@ -1539,9 +1934,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Martin Wallace",
     publisher: "Roxley",
-    intro: "",
+    intro: "Là phiên bản tiền nhiệm kinh điển của dòng game Brass, trò chơi tập trung cô đọng vào cuộc cạnh tranh phát triển ngành dệt bông và cảng biển vùng Lancashire. Bạn phải cân nhắc từng lá bài địa điểm hoặc ngành nghề để mở rộng tuyến đường sắt, bán vải ra thị trường nước ngoài đầy rủi ro và tối ưu hóa các công trình tồn tại qua hai thời kỳ. So với Birmingham, nhịp chơi ở Lancashire sắc lạnh, chật chội và mang đậm tính đối đầu trực diện trên từng tuyến cảng.",
     image: "assets/images/079/079.webp",
-    banner: "assets/images/079/079b.webp"
+    banner: "assets/images/079/079b.webp",
+    videos: ["ZKE8OS5gxmo"]
   },
   {
     id: "twilight-imperium",
@@ -1558,9 +1954,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Dane Beltrami, Corey Konieczka, Christian T. Petersen",
     publisher: "Fantasy Flight Games",
-    intro: "",
+    intro: "Là sử thi vũ trụ vĩ đại kéo dài nhiều giờ, tối đa sáu đế chế ngoài hành tinh tranh giành ngai vàng Mecatol Rex bằng quân sự, ngoại giao và chính trị. Mỗi vòng, các người chơi chọn thẻ Chiến lược quyết định thứ tự lượt và quyền lợi đặc biệt, đồng thời điều khiển hạm đội khổng lồ, bỏ phiếu thông qua luật thiên hà và mặc cả giao kèo với hàng xóm. Sự đồ sộ của bản đồ mô-đun cùng những màn đàm phán, lật lọng giữa các đế chế tạo nên kỷ niệm khó quên cho cả nhóm bạn.",
     image: "assets/images/080/080.webp",
-    banner: "assets/images/080/080b.webp"
+    banner: "assets/images/080/080b.webp",
+    videos: ["7EgxjMWM0To"]
   },
   {
     id: "in-the-year-of-the-dragon",
@@ -1577,9 +1974,10 @@ const GAMES = [
     collections: [],
     designer: "Stefan Feld",
     publisher: "alea / Rio Grande",
-    intro: "",
+    intro: "Lấy bối cảnh Trung Hoa cổ đại năm 1000, bạn điều hành một lãnh địa chống chọi với mười hai tháng thiên tai liên tiếp từ dịch bệnh, hạn hán đến giặc Mông Cổ xâm lăng. Mỗi vòng, người chơi chọn hành động và tuyển mộ nhân tài như thầy thuốc, nông dân hay võ sĩ để giữ cho dân chúng sống sót qua từng biến cố đã biết trước. Thay vì chạy đua làm giàu, cảm giác gồng mình sống sót qua nghịch cảnh khắc nghiệt mới là nét quyến rũ gai góc nhất của trò chơi.",
     image: "assets/images/081/081.webp",
-    banner: "assets/images/081/081b.webp"
+    banner: "assets/images/081/081b.webp",
+    videos: ["DpyREGGAbVg"]
   },
   {
     id: "andromeda-s-edge",
@@ -1596,9 +1994,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Luke Laurie, Maximus Laurie",
     publisher: "Cardboard Alchemy",
-    intro: "",
+    intro: "Bạn chỉ huy một nền văn minh non trẻ tiến vào vùng tinh vân rìa thiên hà để khai khoáng, xây dựng căn cứ và chiến đấu giành lãnh thổ. Trò chơi kết hợp đặt phi thuyền kiểu worker placement đầy tính tương tác: tàu bạn đáp xuống hành tinh nào có thể châm ngòi cho trận không chiến tung xúc xắc ngay lập tức với tàu đối phương. Hệ thống nâng cấp bảng điều khiển, module công trình và kỹ năng phe bất đối xứng tạo ra vô số hướng phát triển hấp dẫn.",
     image: "assets/images/082/082.webp",
-    banner: "assets/images/082/082b.webp"
+    banner: "assets/images/082/082b.webp",
+    videos: ["PIBuxKx3kYI"]
   },
   {
     id: "hadara",
@@ -1615,9 +2014,10 @@ const GAMES = [
     collections: [],
     designer: "Benjamin Schwer",
     publisher: "Hans im Glück / Z-Man",
-    intro: "",
+    intro: "Hadara gói gọn hành trình phát triển một nền văn minh qua ba kỷ nguyên chỉ trong chưa đầy một giờ chơi. Đầu mỗi kỷ nguyên, mọi người chọn bài từ vòng xoay trung tâm để gia tăng bốn chỉ số Thu nhập, Quân sự, Văn hóa và Nông nghiệp, sau đó tạc tượng, xây thuộc địa để mở khóa điểm thưởng. Luật chơi tinh gọn đến bất ngờ giúp bạn dễ dàng tận hưởng cảm giác bùng nổ sức mạnh văn minh mà không bị ngợp bởi quá nhiều quy tắc.",
     image: "assets/images/083/083.webp",
-    banner: "assets/images/083/083b.webp"
+    banner: "assets/images/083/083b.webp",
+    videos: ["rbCaUpZcS7w"]
   },
   {
     id: "ark-nova",
@@ -1634,9 +2034,19 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Mathias Wigge",
     publisher: "Feuerland / Capstone",
-    intro: "",
+    intro: "Bạn đảm nhận vai trò kiến trúc sư và nhà quản lý thiết kế một sở thú hiện đại kết hợp nghiên cứu bảo tồn động vật quý hiếm. Điểm sáng thiên tài nằm ở năm thẻ hành động xếp theo hàng từ 1 đến 5: thẻ càng nằm ở cuối hàng thì sức mạnh càng lớn, nhưng dùng xong lập tức trượt về vị trí 1. Cuộc rượt đuổi ngoạn mục giữa hai thanh điểm Thu hút và Bảo tồn chạy ngược chiều nhau khiến mọi quyết định xây chuồng, thả thú hay hợp tác đại học đều kịch tính đến lượt cuối.",
     image: "assets/images/084/084.webp",
-    banner: "assets/images/084/084b.webp"
+    banner: "assets/images/084/084b.webp",
+    videos: ["xhROrz2ngU0"],
+    rulebook: "https://boardgamegeek.com/boardgame/342942/ark-nova/files",
+    rulesSummary: [
+      "Người chơi lên kế hoạch và thiết kế một sở thú hiện đại theo chuẩn khoa học, tài trợ các dự án bảo tồn thiên nhiên để đạt điểm số cao nhất.",
+      "Mỗi người quản lý 5 thẻ hành động (Thẻ bài, Xây dựng, Động vật, Hiệp hội, Tài trợ) xếp ở 5 ô vị trí từ 1 đến 5; vị trí của thẻ quyết định độ mạnh của hành động, và sau khi dùng thẻ sẽ tụt về vị trí 1.",
+      "Xây dựng chuồng thú bằng cách ghép các mảnh ghép đa giác lên bản đồ sở thú cá nhân sao cho thỏa mãn điều kiện kề cận sông hồ hoặc vách đá.",
+      "Đưa động vật vào chuồng bằng cách trả tiền và đáp ứng điều kiện kích thước chuồng cũng như các biểu tượng yêu cầu; động vật mang lại điểm Thu hút và Danh tiếng.",
+      "Cử nhân viên tham gia các dự án bảo tồn tại Hiệp hội để đẩy tăng điểm Bảo tồn và mở khóa nâng cấp thẻ hành động lên cấp 2 (mặt xanh).",
+      "Game kết thúc khi điểm Thu hút (chạy theo chiều kim đồng hồ) và điểm Bảo tồn (chạy ngược chiều) của một người gặp nhau; người có khoảng cách giao thoa điểm số cao nhất sau vòng cuối sẽ chiến thắng."
+    ]
   },
   {
     id: "wingspan",
@@ -1653,9 +2063,19 @@ const GAMES = [
     collections: [],
     designer: "Elizabeth Hargrave",
     publisher: "Stonemaier Games",
-    intro: "",
+    intro: "Wingspan biến bạn thành nhà điểu học đang gây dựng khu bảo tồn quy tụ những loài chim tuyệt đẹp qua ba sinh cảnh Rừng, Đồng cỏ và Đầm lầy. Mỗi lượt, bạn thả chim mới hoặc kích hoạt một sinh cảnh để lấy thức ăn, đẻ trứng và rút bài, đồng thời kích hoạt dây chuyền kỹ năng của toàn bộ các loài chim đã sống trong hàng đó. Tranh minh họa tỉ mỉ như sách tự nhiên cùng cơ chế chạy chuỗi mượt mà khiến mỗi ván đấu vừa thư giãn vừa đầy tính tối ưu.",
     image: "assets/images/085/085.webp",
-    banner: "assets/images/085/085b.webp"
+    banner: "assets/images/085/085b.webp",
+    videos: ["bxrjoqxXWYI"],
+    rulebook: "https://stonemaiergames.com/games/wingspan/rules/",
+    rulesSummary: [
+      "Người chơi là các nhà nghiên cứu chim tìm cách phát hiện và thu hút những loài chim đẹp nhất vào 3 sinh cảnh: Rừng, Đồng cỏ và Đầm lầy trong khu bảo tồn của mình.",
+      "Trò chơi diễn ra trong 4 vòng; đến lượt, bạn đặt 1 khối hành động để chọn 1 trong 4 việc: Đưa 1 lá chim vào khu bảo tồn, Lấy thức ăn từ khay xúc xắc (Rừng), Đẻ trứng trên các lá chim (Đồng cỏ), hoặc Rút lá bài chim mới (Đầm lầy).",
+      "Khi kích hoạt một sinh cảnh, bạn sẽ lần lượt kích hoạt sức mạnh (màu nâu) của toàn bộ các lá chim đã đưa vào sinh cảnh đó từ phải sang trái, tạo nên chuỗi liên hoàn (engine building).",
+      "Để đưa chim vào khu bảo tồn, bạn phải trả đủ lượng thức ăn (sâu, hạt, quả, cá, chuột) tương ứng và trả thêm trứng nếu đặt ở các ô xa hơn.",
+      "Cuối mỗi vòng, mọi người so sánh tiến độ để nhận điểm thưởng theo mục tiêu chung của vòng đấu đó.",
+      "Sau 4 vòng, trò chơi kết thúc; tính tổng điểm từ giá trị lá chim, thẻ nhiệm vụ bí mật, mục tiêu vòng, số trứng đã đẻ, mồi lưu trữ và các lá bài giấu dưới cánh chim; ai nhiều điểm nhất sẽ chiến thắng."
+    ]
   },
   {
     id: "kanban-ev",
@@ -1672,9 +2092,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Bạn là nhân viên quản lý dây chuyền sản xuất ô tô điện trong nhà máy hiện đại dưới sự giám sát gắt gao của sếp Sandra khó tính. Mỗi lượt, bạn di chuyển nhân vật vào các phân xưởng thiết kế, cung ứng linh kiện, lắp ráp và kiểm định để tối ưu sản lượng trước kỳ họp đánh giá định kỳ. Ai không theo kịp tiến độ hoàn thành mục tiêu sẽ bị Sandra trừ điểm thẳng tay, biến từng lựa chọn vị trí đứng thành bài toán thời gian cực kỳ căng não.",
     image: "assets/images/086/086.webp",
-    banner: "assets/images/086/086b.webp"
+    banner: "assets/images/086/086b.webp",
+    videos: ["-FGWXZjt7wg"]
   },
   {
     id: "the-gallerist",
@@ -1691,9 +2112,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Đưa bạn vào giới thượng lưu nghệ thuật, bạn trở thành chủ phòng tranh tìm kiếm họa sĩ trẻ tài năng, lăng xê tên tuổi họ và bán lại tác phẩm với giá trên trời. Người chơi di chuyển quanh bốn khu vực triển lãm để mua tranh, thuê trợ lý, đấu giá và mời các nhà sưu tầm tầm cỡ ghé thăm phòng trưng bày của mình. Cơ chế \"đá chỗ\" cho phép đối thủ nhận hành động phụ miễn phí tạo nên sự giằng co tinh tế trên từng nước đi.",
     image: "assets/images/087/087.webp",
-    banner: "assets/images/087/087b.webp"
+    banner: "assets/images/087/087b.webp",
+    videos: ["swxHhySuIr0"]
   },
   {
     id: "vinhos-deluxe-edition",
@@ -1710,9 +2132,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Trong vai những nhà sản xuất rượu vang Bồ Đào Nha qua sáu mùa thu hoạch, bạn phải đối mặt với thời tiết thất thường để tạo ra những chai vang thượng hạng. Người chơi mua vườn nho ở nhiều vùng khí hậu, thuê chuyên gia ủ rượu, xuất khẩu kiếm lợi nhuận và đem rượu đi tranh tài tại các hội chợ danh giá. Phiên bản Deluxe tinh chỉnh bàn chơi sắc nét và giữ trọn nhịp độ tính toán sâu sắc đặc trưng của tác giả Vital Lacerda.",
     image: "assets/images/088/088.webp",
-    banner: "assets/images/088/088b.webp"
+    banner: "assets/images/088/088b.webp",
+    videos: ["VoX0FLDtPBM"]
   },
   {
     id: "escape-plan",
@@ -1729,9 +2152,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Sau một phi vụ trộm ngân hàng chấn động, cả nhóm tội phạm phải tìm cách rút số tiền cướp được và thoát khỏi thành phố trước khi cảnh sát phong tỏa toàn bộ tuyến đường. Mỗi lượt, bạn di chuyển qua lại giữa các khu phố để mở khóa két sắt, thuê tay chân đánh lạc hướng và tìm lối tẩu thoát an toàn trong ba ngày ngắn ngủi. Điều thú vị là bạn càng giữ nhiều tiền mặt hoặc gây án nhiều thì mức độ truy nã càng tăng, buộc bạn phải cân nhắc liều lượng giữa lòng tham và sự an toàn.",
     image: "assets/images/089/089.webp",
-    banner: "assets/images/089/089b.webp"
+    banner: "assets/images/089/089b.webp",
+    videos: ["MVfBLCYNqsg"]
   },
   {
     id: "weather-machine",
@@ -1748,9 +2172,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Làm việc dưới trướng giáo sư Lativ lập dị, các nhà khoa học phải chế tạo và hiệu chỉnh Cỗ máy Thời tiết đang gây ra hàng loạt thảm họa khí hậu toàn cầu. Bạn điều khiển trợ lý và robot di chuyển giữa bốn phòng thí nghiệm để thu thập hóa chất, chế tạo bánh răng và đăng ký phát minh khắc phục thời tiết cực đoan. Tính liên kết dây chuyền phức tạp giữa năng lượng robot và kho dự trữ biến mỗi lượt chơi thành một câu đố hóc búa đầy thỏa mãn.",
     image: "assets/images/090/090.webp",
-    banner: "assets/images/090/090b.webp"
+    banner: "assets/images/090/090b.webp",
+    videos: ["1E39s-R6ris"]
   },
   {
     id: "speakeasy",
@@ -1759,17 +2184,18 @@ const GAMES = [
     nameVi: "",
     year: 2024,
     players: [1, 4],
-    time: null,
+    time: [50, 180],
     age: 14,
-    weight: null,
+    weight: 4.4,
     rating: null,
     categories: ["chien-thuat"],
     collections: [],
     designer: "Vital Lacerda",
     publisher: "Eagle-Gryphon Games",
-    intro: "",
+    intro: "Lấy bối cảnh thành phố New York thời kỳ Cấm rượu thập niên 1920, bạn đóng vai ông trùm thế giới ngầm xây dựng mạng lưới quán bar bí mật và đường dây phân phối rượu lậu. Người chơi cử đàn em chiếm lĩnh các khu phố, sản xuất rượu tại xưởng chưng cất, hối lộ cảnh sát và điều hành sòng bài ngầm giữa lúc băng đảng đối thủ lẫn mafia ngoài thành phố rình rập. Từng quyết định bành trướng đều phải trả giá bằng rủi ro đụng độ, tái hiện sống động thế giới tội phạm cổ điển.",
     image: "assets/images/091/091.webp",
-    banner: "assets/images/091/091b.webp"
+    banner: "assets/images/091/091b.webp",
+    videos: ["1NFdymh6MKA"]
   },
   {
     id: "agricola",
@@ -1786,9 +2212,10 @@ const GAMES = [
     collections: [],
     designer: "Uwe Rosenberg",
     publisher: "Lookout Games",
-    intro: "",
+    intro: "Agricola đưa bạn trở về thế kỷ 17 trong vai đôi vợ chồng nông dân nghèo tìm cách xây dựng trang trại thịnh vượng từ hai bàn tay trắng. Mỗi vòng, bạn cử thành viên gia đình đi chặt gỗ, đào đất, cày ruộng và chăn nuôi gia súc, đồng thời phải xoay xở đủ lương thực nuôi sống cả nhà sau mỗi mùa thu hoạch. Áp lực vừa phải kiếm cái ăn vừa không được bỏ trống góc nông trại nào cùng hàng trăm lá bài nghề nghiệp giúp mỗi ván chơi đều tươi mới.",
     image: "assets/images/092/092.webp",
-    banner: "assets/images/092/092b.webp"
+    banner: "assets/images/092/092b.webp",
+    videos: ["KNTAMxT5eJc"]
   },
   {
     id: "caverna-the-cave-farmers",
@@ -1805,9 +2232,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Uwe Rosenberg",
     publisher: "Lookout Games",
-    intro: "",
+    intro: "Kế thừa tinh hoa từ người anh Agricola nhưng thoáng đãng và phóng khoáng hơn, Caverna đưa bạn dẫn dắt một gia đình người lùn sống trong hang đá. Bạn vừa khai hoang khu rừng bên ngoài để trồng trọt, chăn nuôi lừa, cừu, bò, vừa đào sâu vào lòng núi để khai thác hồng ngọc, rèn vũ khí đi thám hiểm và trang trí phòng hang. Với hàng chục loại phòng hang mở sẵn ngay từ đầu, người chơi tự do sáng tạo chiến thuật riêng mà không bị gò bó bởi áp lực thiếu ăn.",
     image: "assets/images/093/093.webp",
-    banner: "assets/images/093/093b.webp"
+    banner: "assets/images/093/093b.webp",
+    videos: ["3VIO_eiQGs4"]
   },
   {
     id: "a-feast-for-odin",
@@ -1824,9 +2252,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Uwe Rosenberg",
     publisher: "Feuerland / Z-Man",
-    intro: "",
+    intro: "Bạn dẫn dắt một bộ tộc Viking vừa đi săn bắn, đánh cá, chế tác đồ thủ công vừa dong buồm viễn chinh cướp bóc và khai phá những vùng đất mới. Trò chơi nổi bật với bảng xếp hình khổng lồ: bạn sử dụng hàng chục ô hành động để thu thập các mảnh hàng hóa đa dạng rồi ghép khít lên bảng cá nhân để tăng thu nhập và che kín các ô trừ điểm. Sự phong phú đến choáng ngợp của lựa chọn khiến bạn thỏa sức thử nghiệm đủ mọi con đường phát triển qua bảy vòng chơi.",
     image: "assets/images/094/094.webp",
-    banner: "assets/images/094/094b.webp"
+    banner: "assets/images/094/094b.webp",
+    videos: ["luLP3sgg5qY"]
   },
   {
     id: "le-havre",
@@ -1843,9 +2272,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Uwe Rosenberg",
     publisher: "Lookout Games",
-    intro: "",
+    intro: "Lấy bối cảnh thành phố cảng sầm uất Le Havre, bạn bắt đầu từ con số không để thu mua tài nguyên trên bến tàu và xây dựng hệ thống nhà xưởng công nghiệp đồ sộ. Đến lượt, bạn chỉ làm một việc đơn giản là gom trọn chồng tài nguyên đang tích tụ trên bến hoặc đưa công nhân vào vận hành một tòa nhà để chế biến hàng hóa và nâng cấp tàu thủy. Sự căng thẳng đến từ việc nuôi công nhân bằng thực phẩm ngày càng đắt đỏ và chạy đua mua lại những công trình hái ra tiền của đối thủ.",
     image: "assets/images/095/095.webp",
-    banner: "assets/images/095/095b.webp"
+    banner: "assets/images/095/095b.webp",
+    videos: ["LJHCkbGQ4pk"]
   },
   {
     id: "ora-et-labora",
@@ -1862,9 +2292,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Uwe Rosenberg",
     publisher: "Lookout / Z-Man",
-    intro: "",
+    intro: "Bạn quản lý một tu viện thời Trung cổ với mục tiêu biến các nguyên liệu thô sơ như lúa mạch, gỗ, đất sét thành những sản phẩm giá trị cao như bánh mì, bia, sách và đồ trang sức. Điểm sáng tạo thú vị là vòng xoay tài nguyên tự động tăng số lượng theo thời gian và cấu trúc bản đồ gồm các công trình đặt cạnh nhau để hưởng điểm thưởng địa hình. Trò chơi không còn áp lực nuôi ăn mà tập trung hoàn toàn vào việc tối ưu hóa chuỗi chuyển đổi tài nguyên cực kỳ sâu sắc.",
     image: "assets/images/096/096.webp",
-    banner: "assets/images/096/096b.webp"
+    banner: "assets/images/096/096b.webp",
+    videos: ["do-lYm8dY0I"]
   },
   {
     id: "fields-of-arle",
@@ -1881,9 +2312,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Uwe Rosenberg",
     publisher: "Feuerland / Z-Man",
-    intro: "",
+    intro: "Thiết kế riêng cho một đến hai người chơi, Fields of Arle tái hiện cuộc sống thanh bình nhưng bận rộn tại một ngôi làng nông nghiệp vùng Đông Frisia. Hai người chơi luân phiên điều khiển bốn công nhân qua các mùa Hè và Đông để đắp đê lấn biển, đào than bùn, chăn thả gia súc và giao hàng đến các thị trấn lân cận. Cảm giác tự do quy hoạch điền trang và thử nghiệm nhiều hướng kinh tế khác nhau đem lại trải nghiệm nông trại sâu lắng và giàu chiều sâu.",
     image: "assets/images/097/097.webp",
-    banner: "assets/images/097/097b.webp"
+    banner: "assets/images/097/097b.webp",
+    videos: ["nSdI0f4AXmM"]
   },
   {
     id: "hallertau",
@@ -1900,9 +2332,10 @@ const GAMES = [
     collections: [],
     designer: "Uwe Rosenberg",
     publisher: "Lookout Games",
-    intro: "",
+    intro: "Đưa bạn về vùng trồng hoa bia nổi tiếng nhất thế giới tại Bavaria thế kỷ 19, nơi người chơi giúp ngôi làng nhỏ của mình ngày càng phát đạt. Bạn sử dụng bảng khối hành động ba hàng để canh tác luân canh đất màu mỡ, chăn cừu và giao nguyên liệu nâng cấp năm khu xưởng nhằm kéo các công trình làng tiến lên mở rộng sức chứa. Hệ thống thẻ bài phong phú cùng cơ chế cạn dần nguồn tài nguyên trên bàn đòi hỏi sự linh hoạt rất cao ở mỗi vòng đấu.",
     image: "assets/images/098/098.webp",
-    banner: "assets/images/098/098b.webp"
+    banner: "assets/images/098/098b.webp",
+    videos: ["04S77YePG5k"]
   },
   {
     id: "nusfjord",
@@ -1919,9 +2352,10 @@ const GAMES = [
     collections: [],
     designer: "Uwe Rosenberg",
     publisher: "Lookout Games",
-    intro: "",
+    intro: "Bạn điều hành một công ty đánh cá tại quần đảo Lofoten hoang sơ, đóng thêm thuyền, chặt gỗ rừng và mời các trưởng lão làng tham gia ban cố vấn. Tài nguyên cá thu được sau mỗi vòng phải chia một phần làm cổ tức cho các cổ đông giữ cổ phần công ty của bạn, biến thị trường cổ phiếu thành yếu tố cạnh tranh ngầm đầy thú vị. Nhịp chơi tinh gọn dưới một giờ nhưng vẫn đậm chất chiến thuật Euro cân não là lựa chọn tuyệt vời cho nhóm thích game Uwe Rosenberg vừa tầm.",
     image: "assets/images/099/099.webp",
-    banner: "assets/images/099/099b.webp"
+    banner: "assets/images/099/099b.webp",
+    videos: ["934HGcx7WOQ"]
   },
   {
     id: "black-forest",
@@ -1929,18 +2363,19 @@ const GAMES = [
     name: "Black Forest",
     nameVi: "",
     year: 2024,
-    players: null,
-    time: null,
-    age: null,
-    weight: null,
+    players: [1, 4],
+    time: [60, 120],
+    age: 14,
+    weight: 3.2,
     rating: null,
     categories: ["chien-thuat"],
     collections: [],
     designer: "Uwe Rosenberg",
     publisher: "Lookout Games",
-    intro: "",
+    intro: "Lấy cảm hứng từ vùng Rừng Đen nước Đức nổi tiếng với nghề thổi thủy tinh và làm đồng hồ, trò chơi kết hợp cơ chế vòng xoay tài nguyên thông minh từ kiệt tác Glass Road. Người chơi di chuyển thương nhân quanh các làng để gom gỗ, thủy tinh, thức ăn, xây dựng công trình sản xuất và tự động kích hoạt chuyển hóa tài nguyên ngay khi kim vòng xoay quay đủ vòng. Khả năng đọc nhịp quay tài nguyên để bùng nổ điểm số từ các tòa nhà đặc biệt tạo nên sức hấp dẫn chiến thuật đầy mới mẻ.",
     image: "assets/images/100/100.webp",
-    banner: "assets/images/100/100b.webp"
+    banner: "assets/images/100/100b.webp",
+    videos: ["N7ip9DSfvl4"]
   },
   {
     id: "gloomhaven",
@@ -1957,9 +2392,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Isaac Childres",
     publisher: "Cephalofair Games",
-    intro: "",
+    intro: "Người chơi vào vai những nhà phiêu lưu khám phá một thế giới giả tưởng đầy quái vật và bí ẩn. Mỗi người sử dụng bộ bài kỹ năng để di chuyển, chiến đấu và hoàn thành nhiệm vụ trong các màn chơi. Điểm hấp dẫn là các trận chiến chiến thuật đòi hỏi phối hợp tốt và lựa chọn hành động thật cẩn thận.",
     image: "assets/images/101/101.webp",
-    banner: "assets/images/101/101b.webp"
+    banner: "assets/images/101/101b.webp",
+    videos: ["1DXP8HrhIXE"]
   },
   {
     id: "gloomhaven-jaws-of-the-lion",
@@ -1976,9 +2412,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Isaac Childres",
     publisher: "Cephalofair Games",
-    intro: "",
+    intro: "Game đưa người chơi vào thế giới Gloomhaven với những nhiệm vụ phiêu lưu và chiến đấu chống lại các thế lực nguy hiểm. Người chơi phối hợp sử dụng kỹ năng của nhân vật để đánh bại kẻ địch và vượt qua từng màn chơi. Điểm thú vị là cách chơi chiến thuật sâu sắc nhưng được hướng dẫn qua các màn học luật, giúp người mới dễ tiếp cận hơn.",
     image: "assets/images/102/102.webp",
-    banner: "assets/images/102/102b.webp"
+    banner: "assets/images/102/102b.webp",
+    videos: ["s9fjSKYxPFA"]
   },
   {
     id: "frosthaven",
@@ -1995,9 +2432,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Isaac Childres",
     publisher: "Cephalofair Games",
-    intro: "",
+    intro: "Người chơi cùng xây dựng và bảo vệ một khu định cư ở vùng đất băng giá đầy hiểm nguy. Mỗi người điều khiển một nhân vật, sử dụng kỹ năng để chiến đấu, khám phá và thu thập tài nguyên. Điểm hấp dẫn là sự kết hợp giữa chiến đấu chiến thuật, phát triển khu định cư và một câu chuyện thay đổi theo lựa chọn của cả nhóm.",
     image: "assets/images/103/103.webp",
-    banner: "assets/images/103/103b.webp"
+    banner: "assets/images/103/103b.webp",
+    videos: ["pw4xhMYyVPU"]
   },
   {
     id: "spirit-island",
@@ -2014,9 +2452,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "R. Eric Reuss",
     publisher: "Greater Than Games",
-    intro: "",
+    intro: "Game lấy bối cảnh một hòn đảo nơi các linh hồn thiên nhiên tìm cách bảo vệ cư dân bản địa khỏi những kẻ xâm chiếm. Người chơi điều khiển các linh hồn, sử dụng sức mạnh đặc biệt để đẩy lùi quân xâm lược và ngăn chúng phá hủy hòn đảo. Điểm vui nhất là phối hợp các năng lực khác nhau để tạo ra những chiến thuật bất ngờ và cứu hòn đảo đúng lúc.",
     image: "assets/images/104/104.webp",
-    banner: "assets/images/104/104b.webp"
+    banner: "assets/images/104/104b.webp",
+    videos: ["hAXQfGHhPAA"]
   },
   {
     id: "gaia-project",
@@ -2033,9 +2472,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Jens Drögemüller, Helge Ostertag",
     publisher: "Feuerland / Z-Man",
-    intro: "",
+    intro: "Người chơi là các nền văn minh ngoài không gian cạnh tranh mở rộng lãnh thổ và phát triển trên những hành tinh trong thiên hà. Bạn khai thác tài nguyên, xây dựng công trình, nghiên cứu công nghệ và biến đổi hành tinh để phù hợp với chủng tộc của mình. Điểm hấp dẫn là mỗi chủng tộc có cách phát triển riêng, tạo nên nhiều hướng chiến thuật và cuộc cạnh tranh điểm số căng thẳng.",
     image: "assets/images/105/105.webp",
-    banner: "assets/images/105/105b.webp"
+    banner: "assets/images/105/105b.webp",
+    videos: ["5GN7sNFFZaY"]
   },
   {
     id: "terra-mystica",
@@ -2052,9 +2492,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Jens Drögemüller, Helge Ostertag",
     publisher: "Feuerland",
-    intro: "",
+    intro: "Game đưa người chơi vào một thế giới giả tưởng nơi các chủng tộc cạnh tranh xây dựng lãnh thổ và phát triển nền văn minh. Bạn biến đổi địa hình, xây dựng nhà cửa, nâng cấp công trình và mở rộng ảnh hưởng trên bản đồ. Điểm thú vị là phải tính toán không gian và tài nguyên thật khéo vì các đối thủ luôn cạnh tranh những vị trí có lợi.",
     image: "assets/images/106/106.webp",
-    banner: "assets/images/106/106b.webp"
+    banner: "assets/images/106/106b.webp",
+    videos: ["wFfp1K9evbA"]
   },
   {
     id: "great-western-trail",
@@ -2071,9 +2512,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Alexander Pfister",
     publisher: "eggertspiele / Plan B",
-    intro: "",
+    intro: "Người chơi vào vai những chủ trang trại chăn nuôi gia súc tại miền Tây nước Mỹ. Bạn dẫn đàn bò vượt qua các tuyến đường, thuê nhân công, xây dựng công trình và vận chuyển gia súc đến Kansas City để bán. Điểm hấp dẫn là phải lựa chọn con đường và thời điểm bán hàng hợp lý để tối ưu lợi nhuận và vượt qua đối thủ.",
     image: "assets/images/107/107.webp",
-    banner: "assets/images/107/107b.webp"
+    banner: "assets/images/107/107b.webp",
+    videos: ["AmWJ3ro7sBg"]
   },
   {
     id: "mage-knight-board-game",
@@ -2090,9 +2532,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vlaada Chvátil",
     publisher: "WizKids",
-    intro: "",
+    intro: "Game đưa người chơi vào thế giới giả tưởng nơi các hiệp sĩ phép thuật khám phá vùng đất mới và chinh phục những thành trì. Bạn di chuyển trên bản đồ, chiến đấu với quái vật, chiêu mộ đồng minh và học thêm phép thuật. Điểm thú vị là cảm giác phát triển nhân vật từ yếu thành mạnh, đồng thời phải tính toán từng lá bài để thực hiện những hành động hiệu quả nhất.",
     image: "assets/images/108/108.webp",
-    banner: "assets/images/108/108b.webp"
+    banner: "assets/images/108/108b.webp",
+    videos: ["2Cm0e0liz9A"]
   },
   {
     id: "through-the-ages-a-new-story-of-civilization",
@@ -2109,9 +2552,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Vlaada Chvátil",
     publisher: "Czech Games Edition",
-    intro: "",
+    intro: "Người chơi lãnh đạo một nền văn minh từ thời cổ đại đến thời hiện đại và cạnh tranh để xây dựng đế chế hùng mạnh nhất. Bạn phát triển khoa học, quân sự, văn hóa, kinh tế và quản lý các nhà lãnh đạo cùng công trình của mình. Điểm hấp dẫn là mỗi quyết định đều ảnh hưởng đến sự phát triển lâu dài của nền văn minh và tạo ra cuộc đua chiến lược qua nhiều thời kỳ.",
     image: "assets/images/109/109.webp",
-    banner: "assets/images/109/109b.webp"
+    banner: "assets/images/109/109b.webp",
+    videos: ["ijwmVjlhipA"]
   },
   {
     id: "barrage",
@@ -2128,9 +2572,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Tommaso Battista, Simone Luciani",
     publisher: "Cranio Creations",
-    intro: "",
+    intro: "Game lấy chủ đề xây dựng các đập thủy điện trong cuộc cạnh tranh khai thác năng lượng. Người chơi xây đập, đường dẫn nước và nhà máy để thu thập, điều phối dòng nước nhằm sản xuất điện và hoàn thành mục tiêu. Điểm thú vị là nguồn nước có giới hạn và có thể bị đối thủ sử dụng trước, khiến việc tính toán thời điểm và vị trí xây dựng trở nên cực kỳ quan trọng.",
     image: "assets/images/110/110.webp",
-    banner: "assets/images/110/110b.webp"
+    banner: "assets/images/110/110b.webp",
+    videos: ["L9BBklBqiJM"]
   },
   {
     id: "food-chain-magnate",
@@ -2147,9 +2592,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Jeroen Doumen, Joris Wiersinga",
     publisher: "Splotter Spellen",
-    intro: "",
+    intro: "Người chơi điều hành một công ty thức ăn nhanh và cạnh tranh để trở thành thương hiệu thành công nhất trong thành phố. Bạn tuyển dụng, đào tạo nhân viên, quảng cáo và bán đồ ăn để thu hút khách hàng. Điểm hấp dẫn là khả năng xây dựng bộ máy nhân sự và chiến lược kinh doanh riêng, trong khi một quyết định sai có thể khiến công ty tụt lại phía sau.",
     image: "assets/images/111/111.webp",
-    banner: "assets/images/111/111b.webp"
+    banner: "assets/images/111/111b.webp",
+    videos: ["vJ_KTu2rLoI"]
   },
   {
     id: "eclipse-second-dawn-for-the-galaxy",
@@ -2166,9 +2612,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Touko Tahkokallio, Sampo Sikiö",
     publisher: "Lautapelit.fi",
-    intro: "",
+    intro: "Game đưa người chơi vào cuộc cạnh tranh giữa các nền văn minh ngoài không gian nhằm thống trị thiên hà. Bạn khám phá các khu vực mới, khai thác tài nguyên, nghiên cứu công nghệ, xây dựng hạm đội và chiến đấu với đối thủ. Điểm vui nhất là tự thiết kế và nâng cấp tàu vũ trụ để tạo ra đội quân phù hợp với chiến thuật của mình.",
     image: "assets/images/112/112.webp",
-    banner: "assets/images/112/112b.webp"
+    banner: "assets/images/112/112b.webp",
+    videos: ["bhNRXpE6ynQ"]
   },
   {
     id: "hegemony-lead-your-class-to-victory",
@@ -2185,9 +2632,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Varnavas Timotheou, Vangelis Bagiartakis",
     publisher: "Hegemonic Project",
-    intro: "",
+    intro: "Game mô phỏng cuộc đấu tranh quyền lực giữa các tầng lớp xã hội trong một quốc gia. Người chơi đại diện cho các nhóm như công nhân, tư bản, tầng lớp trung lưu hoặc nhà nước để quản lý nguồn lực, đưa ra chính sách và theo đuổi lợi ích riêng. Điểm hấp dẫn là mỗi phe có mục tiêu và cách chơi khác nhau, tạo nên những cuộc thương lượng và xung đột lợi ích rất thực tế.",
     image: "assets/images/113/113.webp",
-    banner: "assets/images/113/113b.webp"
+    banner: "assets/images/113/113b.webp",
+    videos: ["UMn0PHGJcEs"]
   },
   {
     id: "seti-search-for-extraterrestrial-intelligence",
@@ -2204,9 +2652,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Tomáš Holek",
     publisher: "Czech Games Edition",
-    intro: "",
+    intro: "Người chơi điều hành các tổ chức khoa học tìm kiếm dấu hiệu của sự sống ngoài Trái Đất. Bạn phóng tàu thăm dò, khám phá các hành tinh, thu thập dữ liệu và phân tích tín hiệu từ không gian. Điểm thú vị là cảm giác khám phá những bí ẩn của vũ trụ và cạnh tranh để trở thành đội nghiên cứu có những phát hiện giá trị nhất.",
     image: "assets/images/114/114.webp",
-    banner: "assets/images/114/114b.webp"
+    banner: "assets/images/114/114b.webp",
+    videos: ["94w-VdT3PZM"]
   },
   {
     id: "arcs",
@@ -2223,9 +2672,10 @@ const GAMES = [
     collections: [],
     designer: "Cole Wehrle",
     publisher: "Leder Games",
-    intro: "",
+    intro: "Game lấy bối cảnh một thiên hà đang biến động, nơi các thế lực cạnh tranh quyền kiểm soát và mở rộng ảnh hưởng. Người chơi điều khiển hạm đội, chiếm giữ hành tinh, thu thập tài nguyên và thực hiện các mục tiêu chiến lược. Điểm hấp dẫn là hệ thống bài hành động khiến người chơi phải thích nghi liên tục với tình hình và những nước đi khó đoán của đối thủ.",
     image: "assets/images/115/115.webp",
-    banner: "assets/images/115/115b.webp"
+    banner: "assets/images/115/115b.webp",
+    videos: ["gVIJN0nWjPI"]
   },
   {
     id: "underwater-cities",
@@ -2242,9 +2692,10 @@ const GAMES = [
     collections: [],
     designer: "Vladimír Suchý",
     publisher: "Delicious Games",
-    intro: "",
+    intro: "Người chơi xây dựng các thành phố dưới đáy đại dương trong tương lai khi con người cần tìm nơi sinh sống mới. Bạn đặt công trình, kết nối các thành phố bằng đường hầm và quản lý tài nguyên để phát triển hệ thống dưới biển. Điểm thú vị là phải kết hợp màu sắc của thẻ bài với vị trí hành động để tận dụng lượt chơi và xây dựng mạng lưới hiệu quả.",
     image: "assets/images/116/116.webp",
-    banner: "assets/images/116/116b.webp"
+    banner: "assets/images/116/116b.webp",
+    videos: ["up89Fb3WEBk"]
   },
   {
     id: "anachrony",
@@ -2261,9 +2712,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Dávid Turczi, Viktor Péter, Richard Amann",
     publisher: "Mindclash Games",
-    intro: "",
+    intro: "Game lấy bối cảnh tương lai hậu tận thế, nơi các phe phái chuẩn bị đối mặt với một thảm họa lớn và có khả năng du hành thời gian. Người chơi thu thập tài nguyên, xây dựng công trình, tuyển nhân lực và sử dụng các cỗ máy để thực hiện hành động. Điểm hấp dẫn là cơ chế vay mượn tài nguyên từ tương lai, buộc người chơi cân nhắc giữa lợi ích trước mắt và hậu quả về sau.",
     image: "assets/images/117/117.webp",
-    banner: "assets/images/117/117b.webp"
+    banner: "assets/images/117/117b.webp",
+    videos: ["jBKVc73JSL0"]
   },
   {
     id: "trickerion-legends-of-illusion",
@@ -2280,9 +2732,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Richard Amann, Viktor Péter",
     publisher: "Mindclash Games",
-    intro: "",
+    intro: "Giới thiệu: Người chơi hóa thân thành những ảo thuật gia cạnh tranh để trở thành nghệ sĩ nổi tiếng nhất thành phố. Bạn học và chuẩn bị các màn ảo thuật, tuyển trợ lý, thu thập đạo cụ rồi biểu diễn trước khán giả. Điểm thú vị là phải lên kế hoạch chuẩn bị thật kỹ để kết hợp các tiết mục thành màn trình diễn ấn tượng và ghi được nhiều danh tiếng.",
     image: "assets/images/118/118.webp",
-    banner: "assets/images/118/118b.webp"
+    banner: "assets/images/118/118b.webp",
+    videos: ["Qd8nkYbzrSg"]
   },
   {
     id: "clans-of-caledonia",
@@ -2299,9 +2752,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Juma Al-JouJou",
     publisher: "Karma Games",
-    intro: "",
+    intro: "Game lấy bối cảnh Scotland thế kỷ XIX, nơi các gia tộc cạnh tranh phát triển hoạt động nông nghiệp và thương mại. Người chơi sản xuất hàng hóa, chăn nuôi, xây dựng cơ sở sản xuất và buôn bán để mở rộng kinh tế. Điểm hấp dẫn là phải cân bằng giữa sản xuất và giao thương, đồng thời tận dụng thế mạnh riêng của gia tộc để giành lợi thế.",
     image: "assets/images/119/119.webp",
-    banner: "assets/images/119/119b.webp"
+    banner: "assets/images/119/119b.webp",
+    videos: ["5XMCga5jkGU"]
   },
   {
     id: "scythe",
@@ -2318,9 +2772,10 @@ const GAMES = [
     collections: [],
     designer: "Jamey Stegmaier",
     publisher: "Stonemaier Games",
-    intro: "",
+    intro: "Game diễn ra tại một vùng Đông Âu giả tưởng sau chiến tranh, nơi các phe phái tranh giành quyền lực và tài nguyên quanh một thành phố bí ẩn. Người chơi phát triển lãnh thổ, khai thác tài nguyên, xây dựng công trình, điều khiển mechs và hoàn thành các mục tiêu. Điểm thú vị là sự kết hợp giữa phát triển kinh tế và đe dọa quân sự, khiến người chơi phải cân nhắc khi nào nên hợp tác hoặc đối đầu.",
     image: "assets/images/120/120.webp",
-    banner: "assets/images/120/120b.webp"
+    banner: "assets/images/120/120b.webp",
+    videos: ["-fzUo6hQ6e4"]
   },
   {
     id: "concordia",
@@ -2337,9 +2792,10 @@ const GAMES = [
     collections: [],
     designer: "Mac Gerdts",
     publisher: "PD-Verlag",
-    intro: "",
+    intro: "Game đưa người chơi về thời Đế chế La Mã, nơi các thương nhân cạnh tranh mở rộng mạng lưới kinh doanh khắp các tỉnh. Bạn di chuyển thương nhân, xây nhà, sản xuất và buôn bán hàng hóa để phát triển hoạt động thương mại. Điểm hấp dẫn là bộ bài hành động vừa quyết định việc bạn làm trong lượt chơi, vừa ảnh hưởng đến cách tính điểm cuối game.",
     image: "assets/images/121/121.webp",
-    banner: "assets/images/121/121b.webp"
+    banner: "assets/images/121/121b.webp",
+    videos: ["YkKX8RxPN5Q"]
   },
   {
     id: "ticket-to-ride",
@@ -2349,16 +2805,26 @@ const GAMES = [
     year: 2004,
     players: [2, 5],
     time: [30, 60],
-    age: null,
+    age: 8,
     weight: 1.8,
     rating: 7.4,
     categories: ["gia-dinh"],
     collections: [],
     designer: "Alan R. Moon",
-    publisher: null,
-    intro: "Thu thẻ toa tàu cùng màu để chiếm các tuyến đường sắt trên bản đồ. Mỗi người có những vé bí mật yêu cầu nối hai thành phố. Ai cũng sợ bị chặn đường đúng lúc sắp hoàn thành.",
+    publisher: "Days of Wonder",
+    intro: "Người chơi trở thành những nhà kinh doanh đường sắt cạnh tranh xây dựng các tuyến tàu nối liền nhiều thành phố. Bạn thu thập thẻ toa tàu và sử dụng chúng để chiếm các tuyến đường trên bản đồ, hoàn thành những hành trình được giao. Điểm vui nhất là phải chọn tuyến đường thông minh và chặn đối thủ trước khi họ chiếm mất những đoạn đường quan trọng.",
     image: "assets/images/122/122.webp",
-    banner: "assets/images/122/122b.webp"
+    banner: "assets/images/122/122b.webp",
+    videos: ["VucZBL2dO2c"],
+    rulebook: "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2026/09/DO7202N_TICKET2RIDE_EUROPE_RULES_EN_20260512_compressed.pdf",
+    rulesSummary: [
+      "Thu thập các lá bài toa tàu để nối các tuyến đường sắt kết nối các thành phố trên bản đồ.",
+      "Đầu lượt, chọn 1 trong 3 việc: rút bài toa tàu, đánh bài để chiếm đường, hoặc rút thêm vé nhiệm vụ.",
+      "Đặt các quân tàu của bạn lên bản đồ để ghi điểm ngay dựa trên độ dài tuyến đường.",
+      "Hoàn thành vé nhiệm vụ nối thành công 2 thành phố được cộng thêm điểm; không hoàn thành bị trừ điểm.",
+      "Khi một người còn từ 2 toa tàu trở xuống, tất cả chơi thêm một lượt cuối rồi kết thúc.",
+      "Người có tổng điểm cao nhất từ các tuyến đường và vé nhiệm vụ sẽ giành chiến thắng."
+    ]
   },
   {
     id: "carcassonne",
@@ -2368,16 +2834,26 @@ const GAMES = [
     year: 2000,
     players: [2, 5],
     time: [30, 45],
-    age: null,
+    age: 7,
     weight: 1.9,
     rating: 7.4,
     categories: ["gia-dinh"],
     collections: ["nguoi-moi"],
     designer: "Klaus-Jürgen Wrede",
-    publisher: null,
-    intro: "",
+    publisher: "Hans im Glück",
+    intro: "Game đưa người chơi vào thời Trung Cổ, nơi mọi người cùng xây dựng một vùng đất với thành phố, con đường, tu viện và đồng cỏ. Mỗi lượt, bạn đặt một mảnh bản đồ rồi có thể đặt người theo để chiếm giữ công trình và ghi điểm. Điểm hấp dẫn là bản đồ được tạo ra dần qua từng lượt, khiến người chơi phải tính toán vị trí đặt mảnh và cạnh tranh quyền kiểm soát các khu vực.",
     image: "assets/images/123/123.webp",
-    banner: "assets/images/123/123b.webp"
+    banner: "assets/images/123/123b.webp",
+    videos: ["sc1-AHOGUkU"],
+    rulebook: "https://boardgamegeek.com/filepage/25111/carc-rulespdf",
+    rulesSummary: [
+      "Xây dựng vùng đất Carcassonne bằng cách rút và đặt các mảnh bản đồ cùng các quân meeple.",
+      "Mỗi lượt, rút 1 mảnh bản đồ ngẫu nhiên và đặt vào bảng sao cho khớp các nét đường, thành hoặc chùa.",
+      "Tùy chọn đặt 1 meeple lên mảnh vừa đặt để làm hiệp sĩ, tên cướp, tu sĩ hoặc nông dân.",
+      "Khi một khu vực (đường, thành, chùa) hoàn thành, khu vực đó tính điểm ngay và lấy lại meeple.",
+      "Game kết thúc ngay khi rút hết toàn bộ các mảnh bản đồ trong chồng bài.",
+      "Tính điểm các khu vực chưa xong và nông dân trên đồng cỏ; ai nhiều điểm nhất là người thắng."
+    ]
   },
   {
     id: "azul",
@@ -2387,16 +2863,17 @@ const GAMES = [
     year: 2017,
     players: [2, 4],
     time: [30, 45],
-    age: null,
+    age: 8,
     weight: 1.8,
     rating: 7.7,
     categories: ["gia-dinh", "chien-thuat"],
     collections: ["nguoi-moi"],
     designer: "Michael Kiesling",
-    publisher: null,
+    publisher: "Next Move Games",
     intro: "Người chơi là thợ lát gạch, lần lượt lấy gạch men cùng màu từ các xưởng để trang trí bức tường của mình. Lấy thừa thì gạch rơi vỡ và bị trừ điểm. Đẹp mắt, dễ học nhưng có nhiều cách gài đối thủ.",
     image: "assets/images/124/124.webp",
-    banner: "assets/images/124/124b.webp"
+    banner: "assets/images/124/124b.webp",
+    videos: ["p6NEWG4IZAI"]
   },
   {
     id: "pandemic",
@@ -2406,16 +2883,26 @@ const GAMES = [
     year: 2008,
     players: [2, 4],
     time: [45, 45],
-    age: null,
+    age: 8,
     weight: 2.4,
     rating: 7.5,
     categories: ["hop-tac", "chien-thuat"],
     collections: [],
     designer: "Matt Leacock",
-    publisher: null,
+    publisher: "Z-Man Games",
     intro: "Cả nhóm cùng thắng hoặc cùng thua: bốn dịch bệnh đang lan khắp thế giới. Mỗi người giữ một vai trò có kỹ năng riêng, phải phối hợp di chuyển, chữa bệnh và tìm thuốc giải. Game hợp tác kinh điển cho người chưa từng chơi kiểu này.",
     image: "assets/images/125/125.webp",
-    banner: "assets/images/125/125b.webp"
+    banner: "assets/images/125/125b.webp",
+    videos: ["i7Dz-jweKu0"],
+    rulebook: "https://boardgamegeek.com/filepage/27536/pandemic-rules-with-permission-from-z-man-games",
+    rulesSummary: [
+      "Tất cả người chơi cùng thuộc một đội chuyên gia y tế, hợp tác dập tắt 4 mầm bệnh toàn cầu.",
+      "Mỗi người chơi đảm nhận 1 vai trò với kỹ năng đặc biệt riêng (Bác sĩ, Nhà khoa học...).",
+      "Trong lượt, bạn thực hiện tối đa 4 hành động: di chuyển, chữa bệnh, chia sẻ bài hoặc chế vắc-xin.",
+      "Thực hiện xong hành động, bạn rút 2 lá bài chơi và lật các lá dịch bệnh để làm lây lan mầm bệnh.",
+      "Rút phải lá bùng phát (Epidemic), độ nguy hiểm tăng cao và dịch bệnh lây lan mạnh hơn.",
+      "Cả đội thắng khi tìm đủ vắc-xin cho 4 căn bệnh trước khi hết bài rút hoặc bùng phát quá 8 lần."
+    ]
   },
   {
     id: "7-wonders",
@@ -2425,16 +2912,17 @@ const GAMES = [
     year: 2010,
     players: [3, 7],
     time: [30, 30],
-    age: null,
+    age: 10,
     weight: 2.3,
     rating: 7.7,
     categories: ["the-bai", "chien-thuat"],
     collections: ["dong-nguoi"],
     designer: "Antoine Bauza",
-    publisher: null,
-    intro: "",
+    publisher: "Repos Production",
+    intro: "Người chơi lãnh đạo các nền văn minh cổ đại và xây dựng kỳ quan để đưa thành phố của mình phát triển rực rỡ. Bạn chọn bài để thu thập tài nguyên, phát triển khoa học, xây dựng quân đội và công trình qua ba thời đại. Điểm thú vị là cơ chế chuyền bài liên tục khiến bạn phải cân nhắc nên lấy lá nào và để lại lá nào cho đối thủ.",
     image: "assets/images/126/126.webp",
-    banner: "assets/images/126/126b.webp"
+    banner: "assets/images/126/126b.webp",
+    videos: ["SwrBzzyUwR8"]
   },
   {
     id: "kingdomino",
@@ -2444,16 +2932,26 @@ const GAMES = [
     year: 2016,
     players: [2, 4],
     time: [15, 15],
-    age: null,
+    age: 8,
     weight: 1.2,
     rating: 7.3,
     categories: ["gia-dinh"],
     collections: ["nguoi-moi"],
     designer: "Bruno Cathala",
-    publisher: null,
-    intro: "",
+    publisher: "Blue Orange (EU)",
+    intro: "Người chơi xây dựng vương quốc của riêng mình bằng cách ghép các mảnh đất có địa hình khác nhau. Bạn chọn các quân domino, sắp xếp chúng thành khu vực liền kề và cố gắng tạo ra những vùng đất rộng có nhiều vương miện. Điểm hấp dẫn là phải cân bằng giữa việc chọn mảnh đất tốt và thứ tự được chọn ở lượt tiếp theo.",
     image: "assets/images/127/127.webp",
-    banner: "assets/images/127/127b.webp"
+    banner: "assets/images/127/127b.webp",
+    videos: ["FyHRrods6JE"],
+    rulebook: "https://board-game-rules.com/wp-content/uploads/2025/01/kingdomino_Official-Rules.pdf",
+    rulesSummary: [
+      "Nhập vai các nhà vua đi mở rộng lãnh thổ bằng cách ghép mảnh domino địa hình xung quanh lâu đài 5x5.",
+      "Mỗi lượt, chọn 1 mảnh domino mới từ hàng chờ; mảnh càng giá trị thì lượt sau chọn càng muộn.",
+      "Mảnh domino vừa lấy phải ghép sao cho có ít nhất 1 cạnh địa hình trùng khớp với địa hình kề bên.",
+      "Điểm mỗi vùng được tính bằng tổng số ô địa hình liền kề nhân với tổng số vương miện trong vùng đó.",
+      "Game kết thúc sau 12 vòng khi toàn bộ mảnh domino đã được dùng hết để hoàn thành vương quốc.",
+      "Người chơi có tổng điểm lãnh thổ cao nhất sau khi tính điểm vương miện sẽ chiến thắng."
+    ]
   },
   {
     id: "cascadia",
@@ -2463,16 +2961,26 @@ const GAMES = [
     year: 2021,
     players: [1, 4],
     time: [30, 45],
-    age: null,
+    age: 10,
     weight: 1.8,
     rating: 7.9,
     categories: ["gia-dinh"],
     collections: ["nguoi-moi"],
     designer: "Randy Flynn",
-    publisher: null,
-    intro: "",
+    publisher: "Flatout Games",
+    intro: "Game lấy cảm hứng từ hệ sinh thái vùng Tây Bắc Thái Bình Dương, nơi người chơi xây dựng môi trường sống cho các loài động vật hoang dã. Bạn chọn và ghép các mảnh địa hình, đồng thời đặt động vật vào những khu vực phù hợp để hoàn thành mục tiêu ghi điểm. Điểm thú vị là phải tạo ra cả hệ sinh thái đẹp mắt lẫn cách sắp xếp động vật hợp lý để đạt điểm cao.",
     image: "assets/images/128/128.webp",
-    banner: "assets/images/128/128b.webp"
+    banner: "assets/images/128/128b.webp",
+    videos: ["T5DEowiT8Jk"],
+    rulebook: "https://loodens.com/wp-content/uploads/2023/09/cascadia-rules-english.pdf",
+    rulesSummary: [
+      "Kiến tạo hệ sinh thái môi trường bằng cách kết hợp đặt các ô địa hình và thẻ linh vật tương ứng.",
+      "Trong lượt, bạn chọn 1 cặp gồm 1 ô môi trường và 1 thẻ linh vật từ thị trường chung.",
+      "Ghép ô môi trường vào vùng đất của bạn sao cho tạo thành các dải địa hình liền kề lớn nhất.",
+      "Đặt thẻ linh vật vào ô địa hình phù hợp để đáp ứng các mô hình xếp hình ghi điểm của từng loài.",
+      "Game kết thúc sau 20 lượt đặt bài khi các ô môi trường trên thị trường đã được rút hết.",
+      "Người chơi có tổng điểm cao nhất từ mô hình linh vật và chuỗi địa hình lớn nhất sẽ chiến thắng."
+    ]
   },
   {
     id: "sky-team",
@@ -2482,16 +2990,17 @@ const GAMES = [
     year: 2023,
     players: [2, 2],
     time: [15, 15],
-    age: null,
+    age: 10,
     weight: 2,
     rating: 8,
     categories: ["hop-tac"],
     collections: [],
     designer: "Luc Rémond",
-    publisher: null,
-    intro: "",
+    publisher: "Scorpion Masqué",
+    intro: "Người chơi hóa thân thành hai phi công cùng điều khiển một chiếc máy bay hạ cánh an toàn tại nhiều sân bay khác nhau. Mỗi người bí mật đặt xúc xắc để điều chỉnh tốc độ, hướng bay, bánh đáp và các hệ thống của máy bay. Điểm hấp dẫn là hai phi công phải phối hợp ăn ý dù không được tự do trao đổi về kết quả xúc xắc của mình.",
     image: "assets/images/129/129.webp",
-    banner: "assets/images/129/129b.webp"
+    banner: "assets/images/129/129b.webp",
+    videos: ["miMw-xT3Fkw"]
   },
   {
     id: "just-one",
@@ -2501,16 +3010,17 @@ const GAMES = [
     year: 2018,
     players: [3, 7],
     time: [20, 20],
-    age: null,
+    age: 8,
     weight: 1.1,
     rating: 7.6,
     categories: ["party", "hop-tac"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Ludovic Roudy, Bruno Sautter",
-    publisher: null,
-    intro: "",
+    publisher: "Repos Production",
+    intro: "Đây là trò chơi đoán từ theo nhóm, nơi mọi người cùng giúp một người chơi tìm ra từ bí mật. Những người còn lại viết gợi ý bằng một từ, nhưng các gợi ý trùng nhau sẽ bị loại trước khi người đoán được xem. Điểm vui nhất là nghĩ ra gợi ý vừa sáng tạo vừa đủ rõ ràng để giúp đồng đội đoán đúng mà không bị trùng với người khác.",
     image: "assets/images/130/130.webp",
-    banner: "assets/images/130/130b.webp"
+    banner: "assets/images/130/130b.webp",
+    videos: ["iUgNXf3Kmgk"]
   },
   {
     id: "hanabi",
@@ -2520,16 +3030,26 @@ const GAMES = [
     year: 2010,
     players: [2, 5],
     time: [25, 25],
-    age: null,
+    age: 8,
     weight: 1.7,
     rating: 7,
     categories: ["hop-tac", "the-bai"],
     collections: ["nguoi-moi"],
     designer: "Antoine Bauza",
-    publisher: null,
-    intro: "",
+    publisher: "ABACUSSPIELE",
+    intro: "Người chơi cùng hợp tác tạo nên một màn pháo hoa rực rỡ bằng cách sắp xếp các lá bài theo đúng màu sắc và thứ tự. Mỗi người cầm bài quay mặt về phía những người khác nên phải dựa vào các gợi ý hạn chế để suy luận bài của mình. Điểm thú vị là bạn phải ghi nhớ thông tin và hiểu ý đồng đội để phối hợp mà không được nhìn thấy bài trên tay mình.",
     image: "assets/images/131/131.webp",
-    banner: "assets/images/131/131b.webp"
+    banner: "assets/images/131/131b.webp",
+    videos: ["sPRzpmhqAdY"],
+    rulebook: "https://cdn.1j1ju.com/medias/b3/a9/0e-hanabi-rulebook.pdf",
+    rulesSummary: [
+      "Tất cả người chơi hợp tác để bắn một màn pháo hoa rực rỡ bằng cách xếp các lá bài theo thứ tự 1 đến 5.",
+      "Điểm đặc biệt: bạn cầm bài hướng ra ngoài nên chỉ người khác thấy bài bạn, còn bạn thì không.",
+      "Trong lượt, chọn 1 trong 3 hành động: cho người khác gợi ý, bỏ 1 lá bài, hoặc đánh 1 lá bài ra bàn.",
+      "Cho gợi ý tốn 1 đồng Token gợi ý; bạn chỉ được gợi ý về màu sắc hoặc số lượng của các lá bài.",
+      "Đánh sai lá bài (không đúng thứ tự 1-5) sẽ làm mất 1 Token cầu chì; mất đủ 3 Token cả đội thua ngay.",
+      "Trò chơi kết thúc khi hoàn thành cả 5 chồng pháo hoa hoặc rút hết bài; điểm số dựa trên tổng số lá đánh đúng."
+    ]
   },
   {
     id: "the-quacks-of-quedlinburg",
@@ -2539,16 +3059,17 @@ const GAMES = [
     year: 2018,
     players: [2, 4],
     time: [45, 45],
-    age: null,
+    age: 10,
     weight: 1.9,
     rating: 7.8,
     categories: ["gia-dinh"],
     collections: ["nguoi-moi"],
     designer: "Wolfgang Warsch",
-    publisher: null,
-    intro: "",
+    publisher: "CMYK",
+    intro: "Người chơi vào vai những thầy thuốc chuyên pha chế thuốc bằng cách bỏ các nguyên liệu vào nồi. Mỗi lượt, bạn tự quyết định rút thêm nguyên liệu để tăng giá trị thuốc hoặc dừng lại trước khi nồi phát nổ. Điểm vui nhất là cảm giác mạo hiểm khi không biết nên rút tiếp hay dừng đúng lúc.",
     image: "assets/images/132/132.webp",
-    banner: "assets/images/132/132b.webp"
+    banner: "assets/images/132/132b.webp",
+    videos: ["Nwzhq0QkEKA"]
   },
   {
     id: "dune-imperium-uprising",
@@ -2558,16 +3079,17 @@ const GAMES = [
     year: 2023,
     players: [1, 6],
     time: [60, 120],
-    age: null,
+    age: 13,
     weight: 3.4,
     rating: 8.7,
     categories: ["chien-thuat", "the-bai"],
     collections: ["dong-nguoi"],
     designer: "Paul Dennen",
-    publisher: null,
-    intro: "",
+    publisher: "Dire Wolf",
+    intro: "Trò chơi lấy bối cảnh thế giới Dune, nơi các gia tộc tranh giành quyền lực và tài nguyên trên hành tinh sa mạc Arrakis. Người chơi sử dụng thẻ bài để điều động nhân vật, thu thập tài nguyên, xây dựng quân đội và tham gia các cuộc chiến nhằm giành ảnh hưởng. Điểm hấp dẫn nhất là phải kết hợp chiến thuật xây dựng bộ bài, lựa chọn hành động và tính toán thời điểm tham chiến để vượt qua đối thủ.",
     image: "assets/images/133/133.webp",
-    banner: "assets/images/133/133b.webp"
+    banner: "assets/images/133/133b.webp",
+    videos: ["USox2C-QnQY"]
   },
   {
     id: "everdell",
@@ -2577,16 +3099,17 @@ const GAMES = [
     year: 2018,
     players: [1, 4],
     time: [40, 80],
-    age: null,
+    age: 10,
     weight: 2.8,
     rating: 8,
     categories: ["chien-thuat", "the-bai"],
     collections: [],
     designer: "James A. Wilson",
-    publisher: null,
-    intro: "",
+    publisher: "Starling Games",
+    intro: "Người chơi xây dựng một thành phố xinh đẹp dành cho các loài động vật trong khu rừng Everdell. Bạn thu thập tài nguyên, đưa các nhân vật vào làm việc và sử dụng thẻ bài để xây dựng công trình, phát triển cộng đồng của mình. Điểm vui nhất là tạo ra một thành phố ngày càng hoàn chỉnh với những sự kết hợp thẻ bài thú vị.",
     image: "assets/images/134/134.webp",
-    banner: "assets/images/134/134b.webp"
+    banner: "assets/images/134/134b.webp",
+    videos: ["NhzFJVFVbYs"]
   },
   {
     id: "heat-pedal-to-the-metal",
@@ -2596,16 +3119,17 @@ const GAMES = [
     year: 2022,
     players: [1, 6],
     time: [30, 60],
-    age: null,
+    age: 10,
     weight: 2.2,
     rating: 8,
     categories: ["gia-dinh"],
     collections: ["dong-nguoi"],
     designer: "Asger Harding Granerud, Daniel Skjold Pedersen",
-    publisher: null,
-    intro: "",
+    publisher: "Days of Wonder",
+    intro: "Trò chơi đưa người chơi vào những cuộc đua xe tốc độ cao trên đường đua đầy thử thách. Bạn sử dụng các lá bài để tăng tốc, vào cua và điều chỉnh nhiệt độ động cơ, đồng thời phải tránh khiến xe quá nóng. Điểm hấp dẫn nhất là cảm giác cạnh tranh nghẹt thở khi phải quyết định lúc nào nên tăng tốc hết mức và lúc nào cần giữ an toàn để vượt lên dẫn đầu.",
     image: "assets/images/135/135.webp",
-    banner: "assets/images/135/135b.webp"
+    banner: "assets/images/135/135b.webp",
+    videos: ["JLIXUDHNFFg"]
   },
   {
     id: "lost-ruins-of-arnak",
@@ -2615,16 +3139,17 @@ const GAMES = [
     year: 2020,
     players: [1, 4],
     time: [30, 120],
-    age: null,
+    age: 12,
     weight: 2.9,
     rating: 8.1,
     categories: ["chien-thuat"],
     collections: [],
     designer: "Elwen, Mín",
-    publisher: null,
-    intro: "",
+    publisher: "Czech Games Edition (CGE)",
+    intro: "Người chơi vào vai những nhà thám hiểm khám phá một hòn đảo bí ẩn chứa nhiều di tích cổ đại và kho báu. Bạn thu thập tài nguyên, sử dụng thẻ bài, thuê trợ lý và cử các nhà thám hiểm đi khám phá những địa điểm mới để tìm kiếm cổ vật. Điểm thú vị nhất là phải lựa chọn giữa nhiều hướng phát triển khác nhau trong khi luôn cố gắng tận dụng tốt từng lượt đi.",
     image: "assets/images/136/136.webp",
-    banner: "assets/images/136/136b.webp"
+    banner: "assets/images/136/136b.webp",
+    videos: ["5Jc4CEoWINI"]
   },
   {
     id: "the-castles-of-burgundy",
@@ -2634,16 +3159,17 @@ const GAMES = [
     year: 2011,
     players: [1, 4],
     time: [30, 90],
-    age: null,
+    age: 12,
     weight: 3,
     rating: 8.1,
     categories: ["chien-thuat"],
     collections: [],
     designer: "Stefan Feld",
-    publisher: null,
-    intro: "",
+    publisher: "alea",
+    intro: "Trò chơi lấy bối cảnh vùng Burgundy thời Trung cổ, nơi người chơi quản lý lãnh địa và xây dựng một vùng đất thịnh vượng. Bạn tung xúc xắc để lựa chọn hành động, xây dựng công trình, phát triển nông trại, khai thác mỏ và mở rộng khu vực của mình. Điểm hấp dẫn nhất là cách tận dụng kết quả xúc xắc để tạo ra những chuỗi hành động hiệu quả và tối ưu điểm số.",
     image: "assets/images/137/137.webp",
-    banner: "assets/images/137/137b.webp"
+    banner: "assets/images/137/137b.webp",
+    videos: ["yH1AGi02MEs"]
   },
   {
     id: "arkham-horror-the-card-game",
@@ -2653,16 +3179,17 @@ const GAMES = [
     year: 2016,
     players: [1, 4],
     time: [60, 120],
-    age: null,
+    age: 14,
     weight: 3.5,
     rating: 8.1,
     categories: ["hop-tac", "the-bai"],
     collections: ["dong-nao"],
     designer: "Nate French, Matthew Newman",
-    publisher: null,
-    intro: "",
+    publisher: "Fantasy Flight Games",
+    intro: "Trò chơi lấy cảm hứng từ thế giới kinh dị của H.P. Lovecraft, nơi những điều huyền bí và quái vật đáng sợ đang đe dọa thành phố Arkham. Người chơi hóa thân thành các điều tra viên, cùng nhau thu thập manh mối, chiến đấu với quái vật và giải quyết những bí ẩn thông qua các lá bài. Điểm hấp dẫn nhất là cốt truyện thay đổi theo lựa chọn của người chơi, tạo cảm giác như đang cùng nhau tham gia một bộ phim kinh dị.",
     image: "assets/images/138/138.webp",
-    banner: "assets/images/138/138b.webp"
+    banner: "assets/images/138/138b.webp",
+    videos: ["M7aLZx9M-BU"]
   },
   {
     id: "marvel-champions-the-card-game",
@@ -2672,16 +3199,17 @@ const GAMES = [
     year: 2019,
     players: [1, 4],
     time: [45, 90],
-    age: null,
+    age: 14,
     weight: 2.9,
     rating: 8.1,
     categories: ["hop-tac", "the-bai"],
     collections: [],
     designer: "Michael Boggs, Nate French, Caleb Grace",
-    publisher: null,
-    intro: "",
+    publisher: "Fantasy Flight Games",
+    intro: "Người chơi hóa thân thành các siêu anh hùng Marvel như Iron Man, Spider-Man hay Captain Marvel để chống lại những kẻ phản diện nguy hiểm. Bạn xây dựng bộ bài cho nhân vật, sử dụng kỹ năng đặc biệt, phối hợp với đồng đội và ngăn chặn âm mưu của kẻ thù. Điểm vui nhất là được kết hợp sức mạnh của các siêu anh hùng yêu thích để tạo ra những màn chiến đấu đầy kịch tính.",
     image: "assets/images/139/139.webp",
-    banner: "assets/images/139/139b.webp"
+    banner: "assets/images/139/139b.webp",
+    videos: ["lkCbv864g4c"]
   },
   {
     id: "mansions-of-madness-second-edition",
@@ -2691,14 +3219,14 @@ const GAMES = [
     year: 2016,
     players: [1, 5],
     time: [120, 180],
-    age: null,
+    age: 14,
     weight: 2.7,
     rating: 8,
     categories: ["hop-tac", "suy-luan"],
     collections: [],
     designer: "Nikki Valens",
-    publisher: null,
-    intro: "",
+    publisher: "Fantasy Flight Games",
+    intro: "Trò chơi đưa người chơi vào những căn biệt thự và địa điểm bí ẩn, nơi các thế lực siêu nhiên cùng những bí mật kinh hoàng đang chờ được khám phá. Người chơi hợp tác điều tra hiện trường, tìm kiếm vật phẩm, giải câu đố và chiến đấu với những sinh vật đáng sợ, trong khi ứng dụng điện tử điều khiển diễn biến câu chuyện. Điểm hấp dẫn nhất là cảm giác hồi hộp khi cả nhóm phải cùng nhau giải mã bí ẩn và đối mặt với những tình huống bất ngờ.",
     image: "assets/images/140/140.webp",
     banner: "assets/images/140/140b.webp"
   },
@@ -2710,16 +3238,26 @@ const GAMES = [
     year: 2016,
     players: [2, 4],
     time: [30, 60],
-    age: null,
+    age: 12,
     weight: 2.2,
     rating: 7.7,
     categories: ["the-bai", "gia-dinh"],
     collections: [],
     designer: "Paul Dennen",
-    publisher: null,
-    intro: "",
+    publisher: "Dire Wolf",
+    intro: "Người chơi vào vai những tên trộm đột nhập vào hang ổ của rồng để tìm kiếm kho báu quý giá. Bạn sử dụng thẻ bài để di chuyển, chiến đấu, mua thêm vật phẩm và thu thập kho báu trước khi tìm đường thoát ra ngoài. Điểm vui nhất là càng lấy được nhiều kho báu thì càng dễ khiến rồng chú ý, tạo nên những màn chạy trốn đầy căng thẳng.",
     image: "assets/images/141/141.webp",
-    banner: "assets/images/141/141b.webp"
+    banner: "assets/images/141/141b.webp",
+    videos: ["QRyaEaj0AKQ"],
+    rulebook: "https://cdn.1j1ju.com/medias/dc/cc/ae-clank-a-deck-building-adventure-rulebook.pdf",
+    rulesSummary: [
+      "Bạn là tên trộm đột nhập vào hang rồng để cướp kho báu và rút lui an toàn ra ngoài.",
+      "Đầu lượt, đánh các lá bài trên tay để lấy điểm di chuyển, điểm chiến đấu hoặc mua thêm bài mới.",
+      "Các hành động gây ra tiếng động sẽ phải đặt các viên cube \"Clank!\" của bạn vào túi rồng.",
+      "Khi rút bài có biểu tượng Rồng, bốc ngẫu nhiên các viên cube trong túi; cube màu nào thì người đó mất máu.",
+      "Cướp lấy ít nhất 1 cổ vật và nhanh chóng thoát khỏi hầm ngục trước khi bị rồng hạ gục.",
+      "Game kết thúc khi tất cả người chơi thoát ra hoặc bị nốc ao; ai nhiều điểm kho báu nhất sẽ thắng."
+    ]
   },
   {
     id: "king-of-tokyo",
@@ -2729,16 +3267,26 @@ const GAMES = [
     year: 2011,
     players: [2, 6],
     time: [30, 30],
-    age: null,
+    age: 8,
     weight: 1.5,
     rating: 7.2,
     categories: ["party", "gia-dinh"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Richard Garfield",
-    publisher: null,
-    intro: "",
+    publisher: "IELLO",
+    intro: "Người chơi hóa thân thành những quái vật khổng lồ đang tranh giành quyền thống trị thành phố Tokyo. Bạn tung xúc xắc để tấn công đối thủ, hồi máu, tích lũy năng lượng hoặc ghi điểm chiến thắng, đồng thời có thể mua những lá bài sức mạnh đặc biệt. Điểm hấp dẫn nhất là những màn đối đầu hỗn loạn khi mọi người vừa cố gắng chiếm Tokyo vừa tìm cách hạ gục quái vật đang dẫn đầu.",
     image: "assets/images/142/142.webp",
-    banner: "assets/images/142/142b.webp"
+    banner: "assets/images/142/142b.webp",
+    videos: ["JpYsM2UYRog"],
+    rulebook: "https://cdn.1j1ju.com/medias/f9/2f/9b-king-of-tokyo-rulebook.pdf",
+    rulesSummary: [
+      "Hóa thân thành các quái thú khổng lồ tranh giành quyền kiểm soát thành phố Tokyo.",
+      "Trong lượt, đổ 6 xúc xắc và được phép đổ lại tối đa 2 lần để chọn giữ các biểu tượng mong muốn.",
+      "Xúc xắc giúp bạn ghi điểm chiến thắng, hồi máu, tích năng lượng hoặc tung đòn tấn công quái thú khác.",
+      "Chiếm Tokyo mang lại nhiều điểm hơn nhưng không thể hồi máu bằng xúc xắc và bị tất cả quái thú bên ngoài tấn công.",
+      "Dùng năng lượng tích lũy được để mua các lá bài thảm họa nhằm sở hữu kỹ năng đặc biệt.",
+      "Trò chơi kết thúc khi có quái thú đạt 20 điểm chiến thắng hoặc là quái thú duy nhất còn sống sót."
+    ]
   },
   {
     id: "jaipur",
@@ -2748,16 +3296,17 @@ const GAMES = [
     year: 2009,
     players: [2, 2],
     time: [30, 30],
-    age: null,
+    age: 10,
     weight: 1.5,
     rating: 7.5,
     categories: ["the-bai"],
     collections: ["nguoi-moi"],
     designer: "Sébastien Pauchon",
-    publisher: null,
-    intro: "",
+    publisher: "Space Cowboys",
+    intro: "Người chơi là hai thương nhân đang cạnh tranh để trở thành người buôn bán giỏi nhất tại thành phố Jaipur của Ấn Độ. Bạn thu thập và trao đổi các loại hàng hóa như vải, gia vị, da và đá quý để bán lấy tiền và nhận điểm thưởng. Điểm thú vị nhất là phải quyết định nên bán hàng sớm để lấy thưởng hay tiếp tục tích trữ để có được phần thưởng lớn hơn.",
     image: "assets/images/143/143.webp",
-    banner: "assets/images/143/143b.webp"
+    banner: "assets/images/143/143b.webp",
+    videos: ["hBR3IwakFx8"]
   },
   {
     id: "lost-cities",
@@ -2767,16 +3316,17 @@ const GAMES = [
     year: 1999,
     players: [2, 2],
     time: [30, 30],
-    age: null,
+    age: 10,
     weight: 1.5,
     rating: 7.1,
     categories: ["the-bai"],
     collections: ["nguoi-moi"],
     designer: "Reiner Knizia",
-    publisher: null,
-    intro: "",
+    publisher: "KOSMOS",
+    intro: "Trò chơi mô phỏng những chuyến thám hiểm đến các vùng đất xa xôi và bí ẩn. Người chơi lần lượt đánh các lá bài theo thứ tự tăng dần để bắt đầu hoặc tiếp tục những chuyến hành trình, đồng thời cân nhắc xem có nên đầu tư thêm vào từng cuộc thám hiểm hay không. Điểm hấp dẫn nhất là phải tính toán thời điểm bắt đầu hành trình và lựa chọn bài thật khéo léo vì những chuyến đi không thành công có thể khiến bạn mất điểm.",
     image: "assets/images/144/144.webp",
-    banner: "assets/images/144/144b.webp"
+    banner: "assets/images/144/144b.webp",
+    videos: ["3h0n48Vf4Qg"]
   },
   {
     id: "sushi-go",
@@ -2786,16 +3336,26 @@ const GAMES = [
     year: 2013,
     players: [2, 5],
     time: [15, 15],
-    age: null,
+    age: 8,
     weight: 1.2,
     rating: 7,
     categories: ["the-bai", "gia-dinh"],
     collections: ["nguoi-moi"],
     designer: "Phil Walker-Harding",
-    publisher: null,
-    intro: "",
+    publisher: "Gamewright",
+    intro: "Người chơi tham gia một bữa tiệc sushi và cố gắng tạo ra những bộ món ăn có giá trị điểm cao nhất. Mỗi lượt, bạn chọn một lá bài món ăn từ bộ bài trên tay rồi chuyển những lá còn lại cho người bên cạnh. Điểm vui nhất là phải nhanh chóng chọn được món mình cần trước khi đối thủ lấy mất, đồng thời dự đoán những bộ bài họ đang muốn thu thập.",
     image: "assets/images/145/145.webp",
-    banner: "assets/images/145/145b.webp"
+    banner: "assets/images/145/145b.webp",
+    videos: ["SAEzGeh7QW4"],
+    rulebook: "https://cdn.1j1ju.com/medias/e5/92/74-sushi-go-rulebook.pdf",
+    rulesSummary: [
+      "Trò chơi chuyền bài nhẩm điểm nhanh, mô phỏng chọn các món ăn trên băng chuyền sushi.",
+      "Game diễn ra trong 3 vòng; đầu mỗi vòng mỗi người được chia một số lá bài nhất định trên tay.",
+      "Mỗi lượt, mọi người chọn 1 lá bài trên tay úp xuống, lật mở đồng thời, rồi chuyền xấp bài còn lại cho người kế bên.",
+      "Mỗi món sushi có cách tính điểm riêng: Tempura tính theo cặp, Sashimi tính theo bộ 3, Nigiri nhân điểm nhờ Wasabi.",
+      "Tích lũy các lá Pudding để dành tính điểm thưởng hoặc phạt ở cuối vòng 3.",
+      "Sau 3 vòng chơi, người có tổng điểm tích lũy từ các món ăn cao nhất sẽ giành chiến thắng."
+    ]
   },
   {
     id: "star-realms",
@@ -2805,16 +3365,17 @@ const GAMES = [
     year: 2014,
     players: [2, 2],
     time: [20, 20],
-    age: null,
+    age: 12,
     weight: 1.9,
     rating: 7.5,
     categories: ["the-bai"],
     collections: ["nguoi-moi"],
     designer: "Darwin Kastle, Robert Dougherty",
-    publisher: null,
-    intro: "",
+    publisher: "Wise Wizard Games",
+    intro: "Người chơi chỉ huy một hạm đội không gian và cạnh tranh để trở thành thế lực mạnh nhất trong vũ trụ. Bạn sử dụng tiền để mua tàu vũ trụ và căn cứ mới, sau đó dùng sức mạnh của chúng để tấn công đối thủ và giảm điểm uy thế của họ. Điểm hấp dẫn nhất là khả năng kết hợp các lá bài cùng phe để tạo ra những đòn tấn công mạnh mẽ và lật ngược tình thế.",
     image: "assets/images/146/146.webp",
-    banner: "assets/images/146/146b.webp"
+    banner: "assets/images/146/146b.webp",
+    videos: ["5-Nm1HsP0Tk"]
   },
   {
     id: "cartographers",
@@ -2824,16 +3385,17 @@ const GAMES = [
     year: 2019,
     players: [1, 100],
     time: [30, 45],
-    age: null,
+    age: 10,
     weight: 1.9,
     rating: 7.6,
     categories: ["gia-dinh"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Jordy Adan",
-    publisher: null,
-    intro: "",
+    publisher: "Thunderworks Games",
+    intro: "Người chơi vào vai những nhà bản đồ được giao nhiệm vụ khám phá và vẽ bản đồ cho một vùng đất mới. Mỗi lượt, bạn chọn hình dạng địa hình từ các lá bài rồi vẽ chúng vào khu vực bản đồ của mình sao cho đáp ứng các mục tiêu ghi điểm. Điểm thú vị nhất là phải sắp xếp từng mảnh đất thật hợp lý để đạt nhiều mục tiêu cùng lúc, trong khi những cuộc phục kích có thể làm xáo trộn bản đồ của bạn.",
     image: "assets/images/147/147.webp",
-    banner: "assets/images/147/147b.webp"
+    banner: "assets/images/147/147b.webp",
+    videos: ["E324qnL-Ppc"]
   },
   {
     id: "the-mind",
@@ -2843,16 +3405,17 @@ const GAMES = [
     year: 2018,
     players: [2, 4],
     time: [20, 20],
-    age: null,
+    age: 8,
     weight: 1.1,
     rating: 6.8,
     categories: ["hop-tac", "the-bai"],
     collections: ["nguoi-moi"],
     designer: "Wolfgang Warsch",
-    publisher: null,
-    intro: "",
+    publisher: "NSV",
+    intro: "Đây là trò chơi hợp tác trong đó mọi người phải cùng nhau vượt qua các màn chơi bằng cách sắp xếp những lá bài số theo thứ tự tăng dần. Người chơi không được trao đổi trực tiếp về con số mình đang giữ mà phải dựa vào cảm nhận và quan sát để quyết định thời điểm đánh bài. Điểm hấp dẫn nhất là cả nhóm phải phối hợp gần như không cần lời nói, tạo cảm giác hồi hộp khi chờ xem mọi người có hiểu được nhịp suy nghĩ của nhau hay không.",
     image: "assets/images/148/148.webp",
-    banner: "assets/images/148/148b.webp"
+    banner: "assets/images/148/148b.webp",
+    videos: ["z3bE8w1_GJ0"]
   },
   {
     id: "wavelength",
@@ -2862,16 +3425,17 @@ const GAMES = [
     year: 2019,
     players: [2, 12],
     time: [30, 45],
-    age: null,
+    age: 14,
     weight: 1.1,
     rating: 7.4,
     categories: ["party"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Wolfgang Warsch, Alex Hague, Justin Vickers",
-    publisher: null,
-    intro: "",
+    publisher: "CMYK",
+    intro: "Người chơi tham gia một trò chơi giao tiếp và đoán ý đồng đội thông qua những chủ đề có hai thái cực đối lập, chẳng hạn như nóng – lạnh hoặc dễ – khó. Một người đưa ra gợi ý để đồng đội đoán vị trí của đáp án trên một chiếc vòng quay bí mật. Điểm vui nhất là những cuộc tranh luận hài hước khi mỗi người có cách hiểu khác nhau về cùng một gợi ý.",
     image: "assets/images/149/149.webp",
-    banner: "assets/images/149/149b.webp"
+    banner: "assets/images/149/149b.webp",
+    videos: ["CwL3Hzv0cQk"]
   },
   {
     id: "mysterium",
@@ -2881,16 +3445,17 @@ const GAMES = [
     year: 2015,
     players: [2, 7],
     time: [42, 42],
-    age: null,
+    age: 10,
     weight: 1.9,
     rating: 7.2,
     categories: ["hop-tac", "suy-luan"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Oleksandr Nevskiy, Oleg Sidorenko",
-    publisher: null,
-    intro: "",
+    publisher: "Libellud",
+    intro: "Trò chơi lấy bối cảnh một căn biệt thự ma ám, nơi một hồn ma đang cố gắng giúp những nhà ngoại cảm tìm ra sự thật về cái chết của mình. Một người đóng vai hồn ma và đưa ra các lá bài hình ảnh làm manh mối, trong khi những người còn lại phải suy luận để tìm ra hung thủ, địa điểm và hung khí. Điểm hấp dẫn nhất là những hình ảnh kỳ lạ có thể được hiểu theo nhiều cách khác nhau, khiến cả nhóm phải tranh luận và phối hợp để giải mã bí ẩn.",
     image: "assets/images/150/150.webp",
-    banner: "assets/images/150/150b.webp"
+    banner: "assets/images/150/150b.webp",
+    videos: ["UX8LjaGUTTk"]
   },
   {
     id: "takenoko",
@@ -2900,16 +3465,17 @@ const GAMES = [
     year: 2011,
     players: [2, 4],
     time: [45, 45],
-    age: null,
+    age: 8,
     weight: 1.9,
     rating: 7.3,
     categories: ["gia-dinh"],
     collections: ["nguoi-moi"],
     designer: "Antoine Bauza",
-    publisher: null,
-    intro: "",
+    publisher: "Matagot",
+    intro: "Người chơi trở thành những người chăm sóc khu vườn tre của hoàng gia Nhật Bản, nơi có một chú gấu trúc rất thích ăn tre. Bạn di chuyển người làm vườn để trồng tre, tưới nước cho các mảnh đất và điều khiển gấu trúc ăn tre nhằm hoàn thành những nhiệm vụ được giao. Điểm vui nhất là phải vừa phát triển khu vườn vừa tìm cách đáp ứng các mục tiêu trong khi chú gấu trúc liên tục phá hỏng kế hoạch bằng cách ăn mất tre.",
     image: "assets/images/151/151.webp",
-    banner: "assets/images/151/151b.webp"
+    banner: "assets/images/151/151b.webp",
+    videos: ["JUzi-SxMqgw"]
   },
   {
     id: "tokaido",
@@ -2919,16 +3485,17 @@ const GAMES = [
     year: 2012,
     players: [2, 5],
     time: [45, 45],
-    age: null,
+    age: 8,
     weight: 1.6,
     rating: 7,
     categories: ["gia-dinh"],
     collections: ["nguoi-moi"],
     designer: "Antoine Bauza",
-    publisher: null,
-    intro: "",
+    publisher: "Funforge",
+    intro: "Trò chơi mô phỏng chuyến hành trình dọc theo con đường Tokaido nổi tiếng của Nhật Bản thời xưa. Người chơi lần lượt di chuyển qua các địa điểm để thưởng thức món ăn, ngắm cảnh, gặp gỡ người dân, mua quà lưu niệm và trải nghiệm những hoạt động thú vị. Điểm hấp dẫn nhất là không chỉ cạnh tranh về điểm số mà còn phải lựa chọn hành trình riêng, bởi đôi khi đi chậm để tận hưởng nhiều trải nghiệm lại mang đến lợi thế lớn.",
     image: "assets/images/152/152.webp",
-    banner: "assets/images/152/152b.webp"
+    banner: "assets/images/152/152b.webp",
+    videos: ["RQRhxtkh6Ik"]
   },
   {
     id: "bang",
@@ -2938,16 +3505,26 @@ const GAMES = [
     year: 2002,
     players: [4, 7],
     time: [20, 40],
-    age: null,
+    age: 10,
     weight: 1.6,
     rating: 6.6,
     categories: ["the-bai", "suy-luan"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Emiliano Sciarra",
-    publisher: null,
-    intro: "",
+    publisher: "dV Giochi",
+    intro: "Trò chơi lấy bối cảnh miền Viễn Tây, nơi các cảnh sát trưởng, phó cảnh sát, kẻ ngoài vòng pháp luật và những tên phản bội đối đầu nhau. Mỗi người nhận một vai trò bí mật và sử dụng các lá bài để bắn đối thủ, phòng thủ, hồi máu hoặc thực hiện những hành động đặc biệt nhằm hoàn thành mục tiêu của phe mình. Điểm vui nhất là không ai biết chắc đồng đội hay kẻ thù của mình là ai, tạo nên những màn lừa gạt và đấu súng đầy bất ngờ.",
     image: "assets/images/153/153.webp",
-    banner: "assets/images/153/153b.webp"
+    banner: "assets/images/153/153b.webp",
+    videos: ["ixxbRc9kNKk"],
+    rulebook: "https://cdn.1j1ju.com/medias/8d/fc/eb-bang-rulebook.pdf",
+    rulesSummary: [
+      "Mỗi người nhận bí mật một vai trò: Cảnh sát trưởng, Cảnh sát viên, Tội phạm hoặc Kẻ hai mặt.",
+      "Cảnh sát trưởng lộ diện ngay từ đầu; các vai trò khác giữ bí mật để ẩn thân và làm nhiệm vụ riêng.",
+      "Đầu lượt, rút 2 lá bài từ chồng bài chung.",
+      "Trong lượt, đánh bài để trang bị vũ khí, hồi máu hoặc bắn lá BANG! vào người chơi khác trong tầm bắn.",
+      "Người bị bắn phải dùng lá MISSED! để né, nếu không sẽ bị mất 1 máu; hết máu sẽ bị loại khỏi game.",
+      "Phe Cảnh sát thắng khi diệt hết Tội phạm; Tội phạm thắng khi diệt Cảnh sát trưởng; Kẻ hai mặt thắng nếu sống sót cuối cùng."
+    ]
   },
   {
     id: "jenga",
@@ -2957,16 +3534,57 @@ const GAMES = [
     year: 1983,
     players: [1, 8],
     time: [20, 20],
-    age: null,
+    age: 6,
     weight: 1.1,
     rating: 5.8,
     categories: ["party", "gia-dinh"],
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Leslie Scott",
-    publisher: null,
-    intro: "",
+    publisher: "Hasbro",
+    intro: "Người chơi cùng xây dựng một tòa tháp bằng những thanh gỗ được xếp thành từng tầng, sau đó lần lượt rút một thanh gỗ bất kỳ và đặt nó lên đỉnh tháp. Mỗi người phải thật khéo léo để lấy thanh gỗ mà không làm đổ toàn bộ công trình. Điểm hấp dẫn nhất là sự căng thẳng tăng dần qua từng lượt, khi tòa tháp ngày càng chênh vênh và chỉ một thao tác sai cũng có thể khiến người chơi thua cuộc.",
     image: "assets/images/154/154.webp",
-    banner: "assets/images/154/154b.webp"
+    banner: "assets/images/154/154b.webp",
+    videos: ["IF6ZnAS9lSI"]
+  },
+  {
+    id: "len-mam",
+    stt: 155,
+    name: "Lên Mâm",
+    nameVi: "",
+    year: 2021,
+    players: [2, 4],
+    time: [15, 20],
+    age: 8,
+    weight: 2,
+    rating: null,
+    categories: ["the-bai", "gia-dinh"],
+    collections: [],
+    designer: "Toàn Nguyễn, Mẫn Trần",
+    publisher: "Ngũ Hành Games",
+    intro: "Cả nhà cùng nấu mâm cỗ ngày Tết. Mỗi món ứng với một màu và cần đủ bốn nguyên liệu khác nhau, bỏ nguyên liệu khác màu vào nồi thì được dùng năng lực của lá đó, nhưng bỏ quá nhiều sẽ hỏng cả nồi. Ai đặt lá cuối cùng hoàn thành món ăn sẽ được bưng cả nồi lên mâm để tính điểm.",
+    image: "assets/images/155/155.webp",
+    banner: "assets/images/155/155b.webp",
+    videos: ["kG_k7mner8U"]
+  },
+  {
+    id: "kinh-luoc",
+    stt: 156,
+    name: "Kinh Lược",
+    nameVi: "",
+    year: 2020,
+    players: [2, 4],
+    time: [30, 45],
+    age: 14,
+    weight: 3.0,
+    rating: null,
+    categories: ["gia-dinh", "chien-thuat"],
+    collections: [],
+    designer: "Toàn Nguyễn, Mẫn Trần",
+    publisher: "Ngũ Hành Games",
+    intro: "Năm 1698, Nguyễn Hữu Cảnh vào Nam kinh lược và lập nên vùng đất Sài Gòn. Người chơi là các quan lại giúp ông khai phá, đặt những lá bài rừng, ruộng, bến cảng và chợ nối với nhau theo kiểu domino. Luật dễ học, còn cách tính điểm đòi hỏi chiến thuật, lại kể được một đoạn lịch sử phương Nam.",
+    image: "assets/images/156/156.webp",
+    banner: "assets/images/156/156b.webp",
+    videos: ["PNi-9VC9RQs"]
   },
   {
     id: "xiangqi",
@@ -2983,9 +3601,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Hai bên đỏ và đen dùng xe, pháo, mã, tượng, sĩ và tốt để bắt tướng của nhau. Bàn cờ có sông chia đôi, tướng chỉ được đi trong cung, còn pháo muốn ăn quân thì phải nhảy qua đúng một quân khác. Luật học một buổi là xong, nhưng khai cuộc và tàn cuộc thì nghiên cứu cả đời chưa hết.",
     image: "assets/images/157/157.webp",
-    banner: "assets/images/157/157b.webp"
+    banner: "assets/images/157/157b.webp",
+    videos: ["ZVZLfuCGRfg"]
   },
   {
     id: "chess",
@@ -3002,9 +3621,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Mỗi bên có 16 quân, mỗi loại đi một kiểu riêng, và ai chiếu hết vua đối phương trước thì thắng. Game không có xúc xắc hay lá bài nào, thắng thua chỉ nằm ở chỗ ai tính trước được nhiều nước hơn. Người mới học vài phút là chơi được, người giỏi thì còn cả kho khai cuộc để học thêm.",
     image: "assets/images/158/158.webp",
-    banner: "assets/images/158/158b.webp"
+    banner: "assets/images/158/158b.webp",
+    videos: ["jT_AeMzuhxA"]
   },
   {
     id: "go",
@@ -3021,9 +3641,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Hai người lần lượt đặt quân đen và trắng lên giao điểm của bàn cờ 19×19 để vây lấy đất. Nhóm quân nào bị vây kín hết khí thì bị bắt khỏi bàn. Luật chỉ có vài dòng, vậy mà máy tính phải đến năm 2016 mới thắng được kỳ thủ hàng đầu thế giới.",
     image: "assets/images/159/159.webp",
-    banner: "assets/images/159/159b.webp"
+    banner: "assets/images/159/159b.webp",
+    videos: ["uSrZDx7JVgw"]
   },
   {
     id: "ludo",
@@ -3040,9 +3661,10 @@ const GAMES = [
     collections: [],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người có bốn con ngựa, phải gieo được mặt 6 mới ra quân, rồi đưa ngựa chạy hết một vòng bàn cờ để về chuồng đích. Đi đúng vào ô có ngựa đối thủ thì đá nó về chuồng, nên đang dẫn đầu vẫn có thể mất hết chỉ vì một lần gieo. Game may rủi, luật dễ, cả nhà chơi được, nhất là dịp Tết.",
     image: "assets/images/160/160.webp",
-    banner: "assets/images/160/160b.webp"
+    banner: "assets/images/160/160b.webp",
+    videos: ["HlkgLP5xF70"]
   },
   {
     id: "o-an-quan",
@@ -3059,9 +3681,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi dân gian Việt Nam với bàn cờ mười ô dân và hai ô quan lớn ở hai đầu. Mỗi lượt bạn bốc hết sỏi trong một ô rồi rải từng viên sang các ô kế tiếp, rải xong mà gặp ô trống thì được ăn ô sau đó. Chỉ cần vạch phấn trên sân và một nắm sỏi là chơi được, nhưng muốn ăn được quan thì phải đếm sỏi thật kỹ.",
     image: "assets/images/161/161.webp",
-    banner: "assets/images/161/161b.webp"
+    banner: "assets/images/161/161b.webp",
+    videos: ["HzmnAqxBDRE"]
   },
   {
     id: "checkers",
@@ -3078,9 +3701,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Hai bên đi quân theo đường chéo trên các ô tối và ăn quân đối phương bằng cách nhảy qua nó. Quân nào đi tới hàng cuối bên kia được phong vua và đi lùi được. Theo luật quốc tế, có nước ăn thì bắt buộc phải ăn, nên người chơi hay cố ý thí quân để dụ đối thủ vào bẫy.",
     image: "assets/images/162/162.webp",
-    banner: "assets/images/162/162b.webp"
+    banner: "assets/images/162/162b.webp",
+    videos: ["YspHceyGczE"]
   },
   {
     id: "gomoku",
@@ -3097,9 +3721,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Hai người lần lượt đánh X và O trên lưới ô vuông, ai có năm quân liền nhau theo hàng ngang, dọc hoặc chéo trước thì thắng. Học sinh Việt Nam hay chơi trên giấy kẻ ô trong giờ ra chơi. Người đi trước có lợi khá nhiều, nên nhiều nơi thêm luật chặn hai đầu cho công bằng hơn.",
     image: "assets/images/163/163.webp",
-    banner: "assets/images/163/163.webp"
+    banner: "assets/images/163/163.webp",
+    videos: ["ZO5kPLOys1g"]
   },
   {
     id: "mahjong",
@@ -3116,9 +3741,10 @@ const GAMES = [
     collections: [],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Bốn người bốc và đánh các quân bài in chữ vạn, hình tròn và que tre, cố ghép tay bài thành bốn bộ và một đôi để ù. Mỗi lượt bốc một quân, bỏ một quân, và được ăn quân người khác vừa bỏ ra nếu nó ghép được bộ. Mạt chược có nhiều biến thể như kiểu Hồng Kông hay Riichi của Nhật, mỗi kiểu tính điểm một cách.",
     image: "assets/images/164/164.webp",
-    banner: "assets/images/164/164b.webp"
+    banner: "assets/images/164/164b.webp",
+    videos: ["viyZTUedNrI"]
   },
   {
     id: "backgammon",
@@ -3135,9 +3761,10 @@ const GAMES = [
     collections: [],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Đây là một trong những trò chơi bàn cờ lâu đời nhất. Hai người gieo hai xúc xắc để đưa 15 quân của mình chạy quanh bàn rồi đem ra khỏi bàn, quân nào đứng một mình có thể bị đối thủ đá ra ngoài và phải đi lại từ đầu. Game có thêm khối xúc xắc nhân đôi điểm, nên ngoài chuyện may rủi còn có màn đọ gan xem ai dám tố.",
     image: "assets/images/165/165.webp",
-    banner: "assets/images/165/165b.webp"
+    banner: "assets/images/165/165b.webp",
+    videos: ["KDvvKWi0ijs"]
   },
   {
     id: "othello",
@@ -3154,9 +3781,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Goro Hasegawa",
     publisher: null,
-    intro: "",
+    intro: "Mỗi quân cờ có một mặt đen và một mặt trắng. Khi bạn đặt quân kẹp một hàng quân đối phương vào giữa, cả hàng đó bị lật sang màu của bạn. Thế cờ có thể đảo ngược chỉ trong vài nước cuối, nên dẫn trước nhiều cũng chưa chắc thắng.",
     image: "assets/images/166/166.webp",
-    banner: "assets/images/166/166b.webp"
+    banner: "assets/images/166/166b.webp",
+    videos: ["8VAq0C3oMBc"]
   },
   {
     id: "scrabble",
@@ -3173,9 +3801,10 @@ const GAMES = [
     collections: [],
     designer: "Alfred Mosher Butts",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người có bảy chữ cái, xếp thành từ tiếng Anh nối vào các từ đã có trên bàn giống như giải ô chữ. Chữ hiếm như Q hay Z được nhiều điểm, đặt trúng ô nhân đôi, nhân ba thì điểm càng cao. Vừa chơi vừa học từ vựng, nên nhiều lớp tiếng Anh dùng game này.",
     image: "assets/images/167/167.webp",
-    banner: "assets/images/167/167b.webp"
+    banner: "assets/images/167/167b.webp",
+    videos: ["7xwhbFGt5wg"]
   },
   {
     id: "cluedo",
@@ -3192,9 +3821,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Anthony E. Pratt",
     publisher: null,
-    intro: "",
+    intro: "Một vụ án mạng xảy ra trong biệt thự, và người chơi phải tìm ra hung thủ, hung khí và căn phòng gây án. Bạn đi qua các phòng, đưa ra giả thuyết, và người có bằng chứng ngược lại phải bí mật cho bạn xem một lá bài. Ai ghi chép kỹ và loại trừ khéo sẽ phá án trước người khác.",
     image: "assets/images/168/168.webp",
-    banner: "assets/images/168/168b.webp"
+    banner: "assets/images/168/168b.webp",
+    videos: ["F0MotIzYxJM"]
   },
   {
     id: "risk",
@@ -3211,9 +3841,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Albert Lamorisse",
     publisher: null,
-    intro: "",
+    intro: "Bản đồ thế giới chia thành 42 vùng lãnh thổ, và người chơi đem quân đi chiếm đất để thống trị cả thế giới. Đánh nhau bằng xúc xắc, bên tấn công và bên phòng thủ cùng gieo rồi so từng viên. Chiếm trọn một châu lục thì mỗi lượt được thêm quân, nên Úc và Nam Mỹ vì dễ giữ luôn bị tranh nhau.",
     image: "assets/images/169/169.webp",
-    banner: "assets/images/169/169b.webp"
+    banner: "assets/images/169/169b.webp",
+    videos: ["nCv_IQtFl5s"]
   },
   {
     id: "battleship",
@@ -3230,9 +3861,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: null,
     publisher: null,
-    intro: "",
+    intro: "Mỗi người bí mật xếp hạm đội của mình trên một lưới ô vuông mà đối thủ không nhìn thấy. Hai bên lần lượt gọi tọa độ để bắn, bên kia phải báo trúng hay trượt. Ai bắn chìm hết tàu đối phương trước là thắng, đơn giản đến mức trẻ con chơi bằng giấy bút cũng được.",
     image: "assets/images/170/170.webp",
-    banner: "assets/images/170/170b.webp"
+    banner: "assets/images/170/170b.webp",
+    videos: ["1E2TiJMtkhY"]
   },
   {
     id: "connect-four",
@@ -3249,9 +3881,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Howard Wexler, Ned Strongin",
     publisher: null,
-    intro: "",
+    intro: "Hai người lần lượt thả đĩa màu vào một khung dựng đứng có bảy cột, đĩa rơi xuống ô thấp nhất còn trống. Ai có bốn đĩa liền nhau theo hàng ngang, dọc hoặc chéo trước thì thắng. Một ván chỉ vài phút, nhưng vừa phải tạo thế cho mình vừa phải nhớ chặn đối thủ.",
     image: "assets/images/171/171.webp",
-    banner: "assets/images/171/171b.webp"
+    banner: "assets/images/171/171b.webp",
+    videos: ["7q3eEXEGsCE"]
   },
   {
     id: "rummikub",
@@ -3268,9 +3901,10 @@ const GAMES = [
     collections: [],
     designer: "Ephraim Hertzano",
     publisher: null,
-    intro: "",
+    intro: "Người chơi xếp các quân số thành dãy liên tiếp cùng màu, hoặc thành bộ cùng số khác màu. Lần ra bài đầu tiên phải đủ 30 điểm, sau đó bạn được tách và ghép lại cả những bộ đang nằm trên bàn. Ai hết quân trên giá trước thì thắng, và vui nhất là những lượt xếp lại cả bàn chỉ để nhét thêm được một quân.",
     image: "assets/images/172/172.webp",
-    banner: "assets/images/172/172b.webp"
+    banner: "assets/images/172/172b.webp",
+    videos: ["BZ6S3xa0EwE"]
   },
   {
     id: "yahtzee",
@@ -3287,9 +3921,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Edwin S. Lowe",
     publisher: null,
-    intro: "",
+    intro: "Mỗi lượt bạn gieo năm viên xúc xắc và được gieo lại tối đa hai lần những viên mình chọn. Kết quả cuối phải ghi vào một ô trên bảng điểm, như cù lũ, sảnh, hay năm mặt giống nhau gọi là Yahtzee. Bảng có 13 ô và ô nào cũng chỉ ghi được một lần, nên gặp lượt xui thì phải chọn hy sinh ô nào.",
     image: "assets/images/173/173.webp",
-    banner: "assets/images/173/173b.webp"
+    banner: "assets/images/173/173b.webp",
+    videos: ["rLYVZjbc9gw"]
   },
   {
     id: "mastermind",
@@ -3306,9 +3941,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Mordecai Meirowitz",
     publisher: null,
-    intro: "",
+    intro: "Một người bí mật xếp một mã gồm bốn chốt màu, người kia phải đoán ra. Sau mỗi lần đoán, người giữ mã cắm chốt nhỏ để báo có bao nhiêu màu đúng chỗ và bao nhiêu màu đúng nhưng sai chỗ. Giải ra mã trong càng ít lượt càng giỏi, giống giải một câu đố logic có người ra đề ngồi đối diện.",
     image: "assets/images/174/174.webp",
-    banner: "assets/images/174/174b.webp"
+    banner: "assets/images/174/174b.webp",
+    videos: ["Dn0iqlY5tMU"]
   },
   {
     id: "stratego",
@@ -3325,9 +3961,10 @@ const GAMES = [
     collections: [],
     designer: "Jacques Johan Mogendorff",
     publisher: null,
-    intro: "",
+    intro: "Mỗi bên xếp 40 quân quay mặt chữ về phía mình, nên đối thủ không biết quân nào là thống chế, quân nào là bom. Hai quân gặp nhau thì lật lên, quân cấp cao hơn thắng. Mục tiêu là cướp lá cờ của đối phương, nên giấu cờ ở đâu và đặt bom chỗ nào đã là cả một màn đấu trí trước khi ván bắt đầu.",
     image: "assets/images/175/175.webp",
-    banner: "assets/images/175/175b.webp"
+    banner: "assets/images/175/175b.webp",
+    videos: ["3R7d0A9ymwQ"]
   },
   {
     id: "scotland-yard",
@@ -3344,9 +3981,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Nhóm tác giả Ravensburger",
     publisher: null,
-    intro: "",
+    intro: "Một người làm Mister X trốn chạy trên bản đồ London, những người còn lại là thám tử cùng nhau truy bắt. Mister X đi bí mật bằng taxi, xe buýt hoặc tàu điện ngầm và chỉ lộ vị trí vào vài lượt cố định. Thám tử phải dựa vào loại vé hắn vừa dùng để khoanh vùng rồi vây lại.",
     image: "assets/images/176/176.webp",
-    banner: "assets/images/176/176b.webp"
+    banner: "assets/images/176/176b.webp",
+    videos: ["E1AOxkenWk0"]
   },
   {
     id: "bau-cua-ca-cop",
@@ -3363,9 +4001,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi quen thuộc ngày Tết ở Việt Nam, bàn có sáu ô in hình các con vật như bầu, cua, tôm, cá, gà. Người chơi đặt kẹo hoặc tiền lẻ vào ô mình chọn, nhà cái lắc ba viên xúc xắc, con nào hiện ra bao nhiêu mặt thì ô đó được trả bấy nhiêu lần. Luật xem một lượt là hiểu, nên cả nhà từ trẻ đến già đều quây lại chơi được.",
     image: "assets/images/177/177.webp",
-    banner: "assets/images/177/177b.webp"
+    banner: "assets/images/177/177b.webp",
+    videos: ["nb8w2RRWY5Y"]
   },
   {
     id: "tien-len-mien-nam",
@@ -3382,9 +4021,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Dân gian",
     publisher: null,
-    intro: "",
+    intro: "Kiểu đánh bài phổ biến nhất ở Việt Nam, mỗi người nhận 13 lá và tìm cách đánh hết bài trước. Bài đánh ra phải cùng kiểu với bài trên bàn và lớn hơn, có thể là lá lẻ, đôi, sám hay sảnh. Heo là lá lớn nhất, nhưng vẫn bị tứ quý hoặc ba đôi thông chặt, và màn chặt heo luôn làm cả bàn la lên.",
     image: "assets/images/178/178.webp",
-    banner: "assets/images/178/178b.webp"
+    banner: "assets/images/178/178b.webp",
+    videos: ["-M0diTi1eQE"]
   },
   {
     id: "dobble",
@@ -3401,9 +4041,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Denis Blanchot, Jacques Cottereau",
     publisher: null,
-    intro: "",
+    intro: "Hai lá bất kỳ trong bộ bài luôn có đúng một hình giống nhau. Mọi người thi xem ai nhìn ra hình đó nhanh nhất rồi hô tên nó lên. Bộ bài có nhiều kiểu chơi nhỏ khác nhau, ván nào cũng ồn ào và hợp cả trẻ con lẫn người lớn.",
     image: "assets/images/179/179.webp",
-    banner: "assets/images/179/179b.webp"
+    banner: "assets/images/179/179b.webp",
+    videos: ["aeMkydnMUrA"]
   },
   {
     id: "taboo",
@@ -3420,9 +4061,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Brian Hersch",
     publisher: null,
-    intro: "",
+    intro: "Bạn phải làm đồng đội đoán ra từ trên lá bài, nhưng bị cấm nói năm từ liên quan nhất in ngay bên dưới. Đội kia cầm còi và bấm ngay khi bạn lỡ miệng. Đồng hồ cát chạy liên tục nên ai cũng lắp bắp tìm cách nói vòng, và đó là đoạn buồn cười nhất.",
     image: "assets/images/180/180.webp",
-    banner: "assets/images/180/180b.webp"
+    banner: "assets/images/180/180b.webp",
+    videos: ["4QeA4nrcQV0"]
   },
   {
     id: "pictionary",
@@ -3439,9 +4081,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Robert Angel",
     publisher: null,
-    intro: "",
+    intro: "Người chơi chia đội, một người vẽ còn đồng đội đoán từ trước khi hết giờ. Người vẽ không được nói và không được viết chữ. Vẽ xấu cũng không sao, nhiều khi càng xấu cả bàn càng cười.",
     image: "assets/images/181/181.webp",
-    banner: "assets/images/181/181b.webp"
+    banner: "assets/images/181/181b.webp",
+    videos: ["CXUWdmZv-cg"]
   },
   {
     id: "telestrations",
@@ -3458,9 +4101,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Nhóm tác giả The Op",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người vẽ một từ bí mật vào sổ của mình rồi chuyền cho người bên cạnh đoán, người kế tiếp lại vẽ theo câu đoán đó. Cuốn sổ cứ thế đi hết một vòng giống trò tam sao thất bản. Lúc mở sổ xem từ ban đầu đã biến thành cái gì là lúc cả bàn cười nhiều nhất.",
     image: "assets/images/182/182.webp",
-    banner: "assets/images/182/182b.webp"
+    banner: "assets/images/182/182b.webp",
+    videos: ["JGRLUKrGgCE"]
   },
   {
     id: "codenames-duet",
@@ -3477,9 +4121,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Scot Eaton, Vlaada Chvátil",
     publisher: null,
-    intro: "",
+    intro: "Phiên bản Mật Danh cho hai người chơi cùng phe. Mỗi người nhìn một mặt khác nhau của thẻ khóa và lần lượt gợi ý một từ để người kia tìm đặc vụ. Hai người phải tìm đủ 15 đặc vụ trong số lượt có hạn mà không đụng phải sát thủ.",
     image: "assets/images/183/183.webp",
-    banner: "assets/images/183/183b.webp"
+    banner: "assets/images/183/183b.webp",
+    videos: ["siaNZYg3MhY"]
   },
   {
     id: "codenames-pictures",
@@ -3496,9 +4141,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Vlaada Chvátil",
     publisher: null,
-    intro: "",
+    intro: "Luật giống Mật Danh, nhưng trên bàn là 20 lá tranh vẽ thay cho 25 lá chữ. Đội trưởng đưa ra một từ và một con số để đồng đội chọn đúng tranh của đội mình. Tranh vẽ kỳ quặc, hiểu theo kiểu nào cũng được, nên gợi ý hay bị hiểu sai một cách rất buồn cười.",
     image: "assets/images/184/184.webp",
-    banner: "assets/images/184/184b.webp"
+    banner: "assets/images/184/184b.webp",
+    videos: ["28fpnTMiM0E"]
   },
   {
     id: "decrypto",
@@ -3515,9 +4161,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Thomas Dagenais-Lespérance",
     publisher: null,
-    intro: "",
+    intro: "Hai đội truyền cho nhau mật mã ba chữ số bằng những gợi ý dựa trên bốn từ khóa mà chỉ đội mình biết. Đội kia nghe hết gợi ý qua từng vòng và cố đoán ra mật mã để chặn. Gợi ý quá rõ thì bị bắt bài, quá mơ hồ thì đồng đội đoán sai, nên phải cân thật khéo.",
     image: "assets/images/185/185.webp",
-    banner: "assets/images/185/185b.webp"
+    banner: "assets/images/185/185b.webp",
+    videos: ["2DBg7Z2-pQ4"]
   },
   {
     id: "spyfall",
@@ -3534,9 +4181,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Alexandr Ushan",
     publisher: null,
-    intro: "",
+    intro: "Mọi người nhận lá bài ghi cùng một địa điểm, trừ một người là gián điệp và không biết mình đang ở đâu. Cả nhóm thay nhau hỏi đáp để lần ra gián điệp, còn gián điệp thì nghe ngóng để đoán địa điểm. Hỏi quá cụ thể thì lộ địa điểm cho gián điệp, trả lời quá chung chung thì bị nghi chính mình là gián điệp.",
     image: "assets/images/186/186.webp",
-    banner: "assets/images/186/186b.webp"
+    banner: "assets/images/186/186b.webp",
+    videos: ["OT8Ok-08_Vs"]
   },
   {
     id: "the-resistance",
@@ -3553,9 +4201,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Don Eskridge",
     publisher: null,
-    intro: "",
+    intro: "Một nhóm quân kháng chiến đi làm nhiệm vụ, trong đó có vài gián điệp trà trộn. Mỗi vòng thủ lĩnh chọn người đi, cả nhóm bỏ phiếu đồng ý hay không, rồi người được chọn bí mật bỏ thẻ thành công hoặc phá hoại. Game không cần quản trò, chơi xong trong khoảng nửa tiếng, và là bản gốc của Avalon.",
     image: "assets/images/187/187.webp",
-    banner: "assets/images/187/187b.webp"
+    banner: "assets/images/187/187b.webp",
+    videos: ["DUENzjE9Jwg"]
   },
   {
     id: "insider",
@@ -3572,9 +4221,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Akihiro Itoh, Kito Shinzawa, Kwaji",
     publisher: null,
-    intro: "",
+    intro: "Cả nhóm hỏi những câu có hoặc không để đoán một từ bí mật trong năm phút. Quản trò biết từ đó, nhưng trong nhóm còn một kẻ nội gián cũng biết và đang lén dắt mọi người tới đáp án. Đoán ra từ rồi vẫn chưa xong, cả nhóm còn phải chỉ ra ai là nội gián.",
     image: "assets/images/188/188.webp",
-    banner: "assets/images/188/188b.webp"
+    banner: "assets/images/188/188b.webp",
+    videos: ["8bqohjVevGo"]
   },
   {
     id: "werewords",
@@ -3591,9 +4241,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Ted Alspach",
     publisher: null,
-    intro: "",
+    intro: "Một người làm Thị trưởng giữ từ bí mật, những người khác hỏi câu có hoặc không để đoán ra trước khi hết giờ. Trong nhóm có Sói biết từ và tìm cách phá, còn Tiên tri cũng biết từ và phải giúp mà không để lộ mình. Game chạy bằng ứng dụng điện thoại nên không ai phải ngồi canh giờ.",
     image: "assets/images/189/189.webp",
-    banner: "assets/images/189/189b.webp"
+    banner: "assets/images/189/189b.webp",
+    videos: ["hFugSx8vvds"]
   },
   {
     id: "concept",
@@ -3610,9 +4261,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Alain Rivollet, Gaëtan Beaujannot",
     publisher: null,
-    intro: "",
+    intro: "Bàn chơi là một bảng đầy biểu tượng như màu sắc, hình dạng, con vật hay chất liệu. Người gợi ý đặt các con cờ lên biểu tượng để mô tả một từ, ví dụ con mèo có thể là \"con vật\", \"nhỏ\" và \"trong nhà\". Không được nói câu nào, nên xem người khác loay hoay ghép biểu tượng cũng vui như tự mình đoán.",
     image: "assets/images/190/190.webp",
-    banner: "assets/images/190/190b.webp"
+    banner: "assets/images/190/190b.webp",
+    videos: ["hjGrbVNGHS8"]
   },
   {
     id: "wits-wagers",
@@ -3629,9 +4281,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Dominic Crapuchettes",
     publisher: null,
-    intro: "",
+    intro: "Câu hỏi nào cũng có đáp án là một con số, như năm một thứ được phát minh hay chiều cao một ngọn núi. Mọi người viết đáp án của mình, xếp lên bàn theo thứ tự, rồi đặt cược vào đáp án gần đúng nhất mà không vượt quá. Không cần biết nhiều, chỉ cần đoán được ai trong nhóm đoán giỏi là vẫn thắng.",
     image: "assets/images/191/191.webp",
-    banner: "assets/images/191/191b.webp"
+    banner: "assets/images/191/191b.webp",
+    videos: ["xv0b_vFQcUg"]
   },
   {
     id: "cockroach-poker",
@@ -3648,9 +4301,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Jacques Zeimet",
     publisher: null,
-    intro: "",
+    intro: "Bạn úp một lá bài hình con vật đưa cho người khác và nói đó là con gì, thật hay dối tùy bạn. Người nhận phải đoán bạn nói thật hay không, hoặc xem lén rồi chuyền tiếp cho người khác. Ai đoán sai phải giữ lá đó trước mặt, và ai gom đủ bốn lá cùng một con thì thua.",
     image: "assets/images/192/192.webp",
-    banner: "assets/images/192/192b.webp"
+    banner: "assets/images/192/192b.webp",
+    videos: ["cqIB9jHrPaU"]
   },
   {
     id: "unstable-unicorns",
@@ -3667,9 +4321,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Ramy Badie",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người xây một chuồng kỳ lân, ai đủ bảy con trước thì thắng. Trên tay có kỳ lân, phép thuật và bài chặn để giết, cướp hoặc phá chuồng của người khác. Hình vẽ dễ thương, nhưng chơi thì đâm sau lưng nhau liên tục.",
     image: "assets/images/193/193.webp",
-    banner: "assets/images/193/193b.webp"
+    banner: "assets/images/193/193b.webp",
+    videos: ["Lgu_JbxW4RM"]
   },
   {
     id: "munchkin",
@@ -3686,9 +4341,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Steve Jackson",
     publisher: null,
-    intro: "",
+    intro: "Người chơi là những nhà thám hiểm đạp cửa xuống hầm ngục, đánh quái và nhặt đồ để lên cấp. Ai lên cấp 10 trước thì thắng, nên hễ có người sắp thắng là cả bàn xúm vào thả thêm quái cho người đó thua. Bài toàn đồ vật và quái vật nhại lại game nhập vai, đọc thôi đã thấy buồn cười.",
     image: "assets/images/194/194.webp",
-    banner: "assets/images/194/194b.webp"
+    banner: "assets/images/194/194b.webp",
+    videos: ["WTFCWILpEo8"]
   },
   {
     id: "throw-throw-burrito",
@@ -3705,9 +4361,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Elan Lee, Matthew Inman",
     publisher: null,
-    intro: "",
+    intro: "Mọi người cùng lúc đổi bài liên tục để gom bộ ba lá giống nhau. Khi ai đó gom được bộ có hình burrito, cả bàn phải giành lấy những chiếc burrito nhồi bông để ném vào nhau. Bị ném trúng thì mất điểm, nên vừa đổi bài vừa phải canh để né.",
     image: "assets/images/195/195.webp",
-    banner: "assets/images/195/195b.webp"
+    banner: "assets/images/195/195b.webp",
+    videos: ["Rw36LUOeeBo"]
   },
   {
     id: "monopoly-deal",
@@ -3724,9 +4381,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Katharine Chapman",
     publisher: null,
-    intro: "",
+    intro: "Phiên bản bài lá của Cờ tỷ phú, một ván chỉ khoảng 15 phút. Bạn gom thẻ đất cùng màu và ai có đủ ba bộ hoàn chỉnh trước thì thắng. Bài hành động cho phép đòi tiền thuê, cướp đất hay giật cả bộ của người khác, nên sắp thắng vẫn có thể mất trắng trong một lượt.",
     image: "assets/images/196/196.webp",
-    banner: "assets/images/196/196b.webp"
+    banner: "assets/images/196/196b.webp",
+    videos: ["rIJ3SzZFF_4"]
   },
   {
     id: "mafia-de-cuba",
@@ -3743,9 +4401,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Loïc Lamy, Philippe des Pallières",
     publisher: null,
-    intro: "",
+    intro: "Người chơi là thuộc hạ của một ông trùm, và hộp xì gà đựng kim cương được chuyền qua tay từng người. Mỗi người lén lấy một thứ trong hộp, có thể là kim cương hoặc một thẻ vai như thuộc hạ trung thành hay đặc vụ. Ông trùm nhận lại hộp thấy thiếu kim cương thì phải tra hỏi cả bàn để tìm kẻ trộm, trong khi ai cũng chối.",
     image: "assets/images/197/197.webp",
-    banner: "assets/images/197/197b.webp"
+    banner: "assets/images/197/197b.webp",
+    videos: ["1TIUbGGuDWk"]
   },
   {
     id: "captain-sonar",
@@ -3762,9 +4421,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Roberto Fraga, Yohan Lemonnier",
     publisher: null,
-    intro: "",
+    intro: "Hai đội điều khiển hai tàu ngầm săn nhau, mỗi người giữ một vị trí như thuyền trưởng, kỹ sư hay sĩ quan vô tuyến. Ở chế độ thời gian thực, hai đội ra lệnh cùng lúc chứ không chờ lượt. Sĩ quan vô tuyến phải nghe lệnh di chuyển của đội kia để vẽ lại đường đi và đoán tàu địch đang ở đâu.",
     image: "assets/images/198/198.webp",
-    banner: "assets/images/198/198b.webp"
+    banner: "assets/images/198/198b.webp",
+    videos: ["MAXlfOxkEkE"]
   },
   {
     id: "so-clover",
@@ -3781,9 +4441,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "François Romain",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người đặt bốn lá có từ lên tấm bảng hình cỏ bốn lá và viết một từ gợi ý chung cho mỗi cặp từ nằm cạnh nhau. Sau đó cả nhóm nhận bảng của từng người, kèm thêm một lá gây nhiễu, và phải xếp các lá về đúng chỗ. Đây là game hợp tác, nên cả nhóm cùng bàn, cùng đoán và cùng tính điểm.",
     image: "assets/images/199/199.webp",
-    banner: "assets/images/199/199b.webp"
+    banner: "assets/images/199/199b.webp",
+    videos: ["o2csk3gbj2M"]
   },
   {
     id: "sushi-go-party",
@@ -3800,9 +4461,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Phil Walker-Harding",
     publisher: null,
-    intro: "",
+    intro: "Mọi người chọn giữ một lá trên tay rồi chuyền phần còn lại cho người bên cạnh, giống băng chuyền sushi. Mỗi món tính điểm một kiểu, như sashimi phải đủ ba lá, còn bánh pudding để dành đến cuối ván mới tính. Bản Party có nhiều món hơn bản gốc, mỗi ván chọn một thực đơn khác và chơi được tới tám người.",
     image: "assets/images/200/200.webp",
-    banner: "assets/images/200/200b.webp"
+    banner: "assets/images/200/200b.webp",
+    videos: ["SUwSRv29xLU"]
   },
   {
     id: "zombie-dice",
@@ -3819,9 +4481,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Steve Jackson",
     publisher: null,
-    intro: "",
+    intro: "Bạn là zombie đi săn não, mỗi lượt bốc ba viên xúc xắc trong cốc ra gieo để xem được ăn não, để người chạy thoát hay ăn đạn. Muốn gieo tiếp bao nhiêu lần cũng được, nhưng dính đủ ba phát súng là mất hết số não của lượt đó. Ai đạt 13 não trước thì thắng, mỗi ván chỉ chừng mười lăm phút.",
     image: "assets/images/201/201.webp",
-    banner: "assets/images/201/201b.webp"
+    banner: "assets/images/201/201b.webp",
+    videos: ["cAfdoq_j-Wo"]
   },
   {
     id: "cosmic-encounter",
@@ -3838,9 +4501,10 @@ const GAMES = [
     collections: [],
     designer: "Bill Eberle, Jack Kittredge, Bill Norton, Peter Olotka",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người chơi hóa thân thành một chủng tộc ngoài hành tinh sở hữu năng lực phá vỡ mọi quy tắc cơ bản để tranh giành thuộc địa khắp vũ trụ. Trong lượt, bạn bốc thẻ định mệnh để tấn công hành tinh của đối thủ, kêu gọi đồng minh hai bên rồi cùng đặt bài sức mạnh hoặc bài thương lượng bí mật. Không có ván nào giống ván nào nhờ hàng chục chủng tộc kết hợp với những màn mặc cả, phản bội đầy tiếng cười.",
     image: "assets/images/202/202.webp",
-    banner: "assets/images/202/202b.webp"
+    banner: "assets/images/202/202b.webp",
+    videos: ["W7PzdGBpgQw"]
   },
   {
     id: "the-chameleon",
@@ -3857,9 +4521,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Rikki Tahta",
     publisher: null,
-    intro: "",
+    intro: "Tất cả người chơi đều biết từ khóa bí mật nằm trên bảng chủ đề 16 từ, ngoại trừ duy nhất một kẻ đóng vai Tắc Kè Hoa. Lần lượt từng người nói đúng một từ gợi ý liên quan đến từ khóa sao cho đồng đội nhận ra nhưng không để lộ cho Tắc Kè Hoa đoán trúng. Cảm giác nín thở khi cố nói mơ hồ để khỏi bị nghi oan và pha lật mặt cuối vòng luôn cực kỳ giải trí.",
     image: "assets/images/203/203.webp",
-    banner: "assets/images/203/203b.webp"
+    banner: "assets/images/203/203b.webp",
+    videos: ["3IEEUcG0nSo"]
   },
   {
     id: "ticket-to-ride-europe",
@@ -3876,9 +4541,10 @@ const GAMES = [
     collections: [],
     designer: "Alan R. Moon",
     publisher: null,
-    intro: "",
+    intro: "Đưa bạn du ngoạn qua các kinh đô hoa lệ của châu Âu đầu thế kỷ 20, người chơi thu thập bài toa tàu để nối liền mạng lưới đường sắt xuyên lục địa. So với bản Mỹ, phiên bản châu Âu bổ sung thêm nhà ga cho phép đi ké đường đối thủ, hầm xuyên núi đầy rủi ro và phà vượt biển. Trò chơi giữ nguyên luật đơn giản dễ làm quen nhưng tăng thêm chiều sâu chiến thuật để xoay sở khi bị chặn tuyến.",
     image: "assets/images/204/204.webp",
-    banner: "assets/images/204/204b.webp"
+    banner: "assets/images/204/204b.webp",
+    videos: ["7z1JOcuq_UA"]
   },
   {
     id: "azul-summer-pavilion",
@@ -3895,9 +4561,10 @@ const GAMES = [
     collections: [],
     designer: "Michael Kiesling",
     publisher: null,
-    intro: "",
+    intro: "Bạn trở thành nghệ nhân lát gạch tài hoa trang trí công trình cung điện mùa hè chưa từng được xây dựng của hoàng gia Bồ Đào Nha. Mỗi lượt, bạn chọn gạch hình thoi từ các xưởng chung rồi khéo léo ghép thành những ngôi sao sáu cánh theo màu sắc và quy tắc tiêu tốn gạch tăng dần. Bảng điểm mới mẻ với phần thưởng khi lát quanh cột trụ giúp trải nghiệm vừa thư giãn vừa tính toán chặt chẽ hơn bản gốc.",
     image: "assets/images/205/205.webp",
-    banner: "assets/images/205/205b.webp"
+    banner: "assets/images/205/205b.webp",
+    videos: ["3p5p2ZK6-p4"]
   },
   {
     id: "sagrada",
@@ -3914,9 +4581,10 @@ const GAMES = [
     collections: [],
     designer: "Adrian Adamescu, Daryl Andrews",
     publisher: null,
-    intro: "",
+    intro: "Trong vai nghệ nhân chế tác kính màu cho nhà thờ Sagrada Familia lừng danh, bạn tuyển chọn những viên xúc xắc rực rỡ để lắp đầy khung cửa sổ của mình. Mỗi viên xúc xắc vừa mang màu sắc vừa mang giá trị số, đòi hỏi phải đặt tuân thủ quy tắc không trùng màu hay trùng số kề bên. Việc xoay xở với kết quả đổ xúc xắc ngẫu nhiên và tận dụng công cụ hỗ trợ tạo nên bài toán xếp hình đầy lôi cuốn.",
     image: "assets/images/206/206.webp",
-    banner: "assets/images/206/206b.webp"
+    banner: "assets/images/206/206b.webp",
+    videos: ["e7rZ5oodAuM"]
   },
   {
     id: "splendor-duel",
@@ -3933,9 +4601,10 @@ const GAMES = [
     collections: [],
     designer: "Marc André, Bruno Cathala",
     publisher: null,
-    intro: "",
+    intro: "Được thiết kế riêng cho hai người chơi, Splendor Duel nâng tầm công thức thu thập đá quý kinh điển thành cuộc đấu trí tay đôi sắc bén. Hai đối thủ luân phiên lấy tối đa ba viên đá thẳng hàng trên bảng 5×5, kích hoạt ngọc trai hiếm, đặc quyền cuộn giấy và ba điều kiện thắng hoàn toàn khác nhau. Nhịp chơi dồn dập khiến bạn phải vừa xây cỗ máy giảm giá cho mình vừa phá thế lấy đá của đối phương.",
     image: "assets/images/207/207.webp",
-    banner: "assets/images/207/207b.webp"
+    banner: "assets/images/207/207b.webp",
+    videos: ["MZG9v3DeHaM"]
   },
   {
     id: "7-wonders-architects",
@@ -3952,9 +4621,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Antoine Bauza",
     publisher: null,
-    intro: "",
+    intro: "Đưa dòng game 7 Wonders về phiên bản tinh gọn siêu dễ tiếp cận, bạn xây dựng kỳ quan cổ đại gồm năm mảnh ghép riêng biệt bằng cách rút bài từ chồng chung của mình hoặc đối thủ hai bên. Mỗi lá bài cho phép lấy tài nguyên, tích lũy tri thức khoa học, xây dựng lực lượng quân sự hoặc kích hoạt sức mạnh của chú mèo thần bí. Với hộp đựng chia khay sẵn cho từng nền văn minh, cả nhóm chỉ mất hai phút chuẩn bị là chơi được ngay.",
     image: "assets/images/208/208.webp",
-    banner: "assets/images/208/208b.webp"
+    banner: "assets/images/208/208b.webp",
+    videos: ["ptl4fWwdkx4"]
   },
   {
     id: "point-salad",
@@ -3971,9 +4641,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Molly Johnson, Robert Melvin, Shawn Stankewich",
     publisher: null,
-    intro: "",
+    intro: "Point Salad là trò chơi thẻ bài tốc độ cao với hơn một trăm cách tính điểm khác nhau xoay quanh sáu loại rau củ đầy màu sắc. Đến lượt, bạn chọn lấy hai lá rau từ chợ hoặc lấy một lá công thức tính điểm ở mặt sau để ghép thành bộ combo sinh lời lớn nhất. Luật học trong một phút nhưng khả năng kết hợp chiến lược biến hóa liên tục khiến mọi buổi chơi đều sôi nổi.",
     image: "assets/images/209/209.webp",
-    banner: "assets/images/209/209b.webp"
+    banner: "assets/images/209/209b.webp",
+    videos: ["Uau4z5Ffqsc"]
   },
   {
     id: "kingdom-builder",
@@ -3990,9 +4661,10 @@ const GAMES = [
     collections: [],
     designer: "Donald X. Vaccarino",
     publisher: null,
-    intro: "",
+    intro: "Bạn vào vai người đi xây dựng vương quốc trên bản đồ lục giác đa dạng địa hình bằng cách đặt ba ngôi nhà mỗi lượt theo lá địa hình rút được. Quy tắc bắt buộc phải xây liền kề nhà có sẵn giúp bạn kiểm soát mở rộng lãnh thổ và săn tìm các ô đặc biệt cho phép đi thêm nước phụ. Ba thẻ mục tiêu tính điểm ngẫu nhiên thay đổi qua từng ván đảm bảo giá trị chơi lại cực kỳ cao.",
     image: "assets/images/210/210.webp",
-    banner: "assets/images/210/210b.webp"
+    banner: "assets/images/210/210b.webp",
+    videos: ["GhcaMiyXZvg"]
   },
   {
     id: "camel-up",
@@ -4009,9 +4681,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Steffen Bogen",
     publisher: null,
-    intro: "",
+    intro: "Khán giả trường đua Ai Cập cổ đại cùng đặt cược vào năm chú lạc đà ngộ nghĩnh trong một chặng đua đầy hỗn loạn. Mỗi lượt, bạn có thể lắc kim tự tháp tung xúc xắc cho lạc đà chạy, đặt gạch sa mạc đẩy lùi hoặc đẩy tiến cả đoàn lạc đà đang cõng nhau trên lưng. Những pha đảo chiều phút chót khi chú lạc đà chót bảng nhảy lên lưng đối thủ về nhất tạo nên tiếng cười không ngớt.",
     image: "assets/images/211/211.webp",
-    banner: "assets/images/211/211b.webp"
+    banner: "assets/images/211/211b.webp",
+    videos: ["N-5zDfqmppM"]
   },
   {
     id: "santorini",
@@ -4028,9 +4701,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Gordon Hamilton",
     publisher: null,
-    intro: "",
+    intro: "Trên hòn đảo Santorini trắng muốt, các người chơi di chuyển thợ xây và dựng dần những tòa tháp ba tầng mái xanh để leo lên đỉnh cao nhất giành chiến thắng. Phiên bản đầy đủ bổ sung hàng chục lá bài thần thoại Hy Lạp ban cho mỗi người một siêu năng lực phá luật riêng biệt. Dù chỉ cần vài giây để hiểu cách đi quân và xây nhà, chiều sâu chiến thuật biến hóa của các vị thần khiến ván đấu luôn bất ngờ.",
     image: "assets/images/212/212.webp",
-    banner: "assets/images/212/212b.webp"
+    banner: "assets/images/212/212b.webp",
+    videos: ["dVH68HbsZ3s"]
   },
   {
     id: "hive",
@@ -4047,9 +4721,10 @@ const GAMES = [
     collections: [],
     designer: "John Yianni",
     publisher: null,
-    intro: "",
+    intro: "Không cần bàn cờ, Hive là trò cờ chiến thuật trừu tượng hai người chơi sử dụng các quân cờ lục giác khắc hình côn trùng. Hai bên lần lượt đặt và di chuyển kiến, nhện, bọ hung, châu chấu theo cách đi riêng sao cho vây kín được Ong Chúa của đối phương mà không làm đứt gãy đàn tổ ong. Gọn nhẹ, bền bỉ và giàu tính đấu trí như cờ vua giúp bạn có thể mang Hive đi chơi ở bất cứ đâu.",
     image: "assets/images/213/213.webp",
-    banner: "assets/images/213/213b.webp"
+    banner: "assets/images/213/213b.webp",
+    videos: ["Cxel-9kKBhM"]
   },
   {
     id: "quoridor",
@@ -4066,9 +4741,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Mirko Marchesi",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người điều khiển một quân cờ gỗ đơn giản tìm cách băng qua bàn cờ đến hàng đối diện trước đối thủ. Điểm sáng thiên tài là ở mỗi lượt bạn được chọn bước đi một ô hoặc đặt một thanh chắn bằng gỗ để chặn đường đối phương đi vòng xa hơn. Luật cực ngắn nhưng những màn đấu trí dựng mê cung khiến cả trẻ nhỏ lẫn người lớn đều say mê.",
     image: "assets/images/214/214.webp",
-    banner: "assets/images/214/214b.webp"
+    banner: "assets/images/214/214b.webp",
+    videos: ["6ISruhN0Hc0"]
   },
   {
     id: "blokus",
@@ -4085,9 +4761,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Bernard Tavitian",
     publisher: null,
-    intro: "",
+    intro: "Blokus là tựa game xếp hình gia đình kinh điển nơi bốn người chơi lần lượt đặt các mảnh nhựa nhiều ô vuông lên bàn cờ chung. Quy tắc vàng duy nhất là mảnh mới của bạn chỉ được chạm góc với mảnh cùng màu của mình chứ không được chạm cạnh. Càng về cuối ván, không gian bàn cờ càng thu hẹp buộc bạn phải luồn lách khéo léo để tống khứ hết quân trên tay.",
     image: "assets/images/215/215.webp",
-    banner: "assets/images/215/215b.webp"
+    banner: "assets/images/215/215b.webp",
+    videos: ["LCXxp1yTcJI"]
   },
   {
     id: "qwirkle",
@@ -4104,9 +4781,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Susan McKinley Ross",
     publisher: null,
-    intro: "",
+    intro: "Thay vì ghép chữ như Scrabble, Qwirkle sử dụng những viên gạch gỗ khắc sáu hình dạng và sáu màu sắc khác nhau. Trong lượt, bạn xếp gạch nối tiếp thành hàng cùng màu hoặc cùng hình để ghi điểm theo tổng độ dài chuỗi vừa tạo, đồng thời săn thưởng lớn khi hoàn thành trọn bộ sáu viên gọi là Qwirkle. Dễ học với mọi lứa tuổi nhưng vẫn đòi hỏi quan sát tinh tế để không dâng cơ hội ăn điểm cho người sau.",
     image: "assets/images/216/216.webp",
-    banner: "assets/images/216/216b.webp"
+    banner: "assets/images/216/216b.webp",
+    videos: ["dEfbIENkXv0"]
   },
   {
     id: "ingenious",
@@ -4123,9 +4801,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Reiner Knizia",
     publisher: null,
-    intro: "",
+    intro: "Ingenious là trò chơi xếp gạch lục giác đầy sắc màu của tác giả Reiner Knizia, nơi bạn ghép hai ô biểu tượng để kéo dài các dãy màu trên bàn cờ. Điểm độc đáo làm nên thương hiệu là điểm số cuối cùng của bạn không tính bằng màu cao nhất mà chỉ tính theo màu có điểm thấp nhất. Cơ chế này buộc người chơi phải phát triển cân bằng cả sáu màu thay vì chạy theo một hướng duy nhất.",
     image: "assets/images/217/217.webp",
-    banner: "assets/images/217/217b.webp"
+    banner: "assets/images/217/217b.webp",
+    videos: ["ArdcD8vSJG4"]
   },
   {
     id: "railroad-ink-deep-blue-edition",
@@ -4142,9 +4821,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Hjalmar Hach, Lorenzo Silva",
     publisher: null,
-    intro: "",
+    intro: "Mỗi người cầm một cây bút lông và một tấm bảng trắng vẽ mạng lưới đường sắt lẫn đường cao tốc nối liền các cổng xung quanh bản đồ. Đầu mỗi vòng, cả bàn dùng chung kết quả đổ bốn viên xúc xắc vẽ đường để tự thiết kế hệ thống giao thông sao cho nối được nhiều cửa ra và đi qua ô trung tâm nhất. Nhanh gọn, dễ mở rộng cho nhóm đông và gây nghiện bởi cảm giác tô vẽ đầy sáng tạo.",
     image: "assets/images/218/218.webp",
-    banner: "assets/images/218/218b.webp"
+    banner: "assets/images/218/218b.webp",
+    videos: ["fJeY_O0bzUs"]
   },
   {
     id: "welcome-to",
@@ -4161,9 +4841,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Benoit Turpin",
     publisher: null,
-    intro: "",
+    intro: "Bạn hóa thân thành kiến trúc sư quy hoạch khu dân cư kiểu Mỹ thập niên 1950 trên một tờ bản đồ giấy với ba dãy phố cần đánh số nhà tăng dần. Mỗi lượt, mọi người chọn một trong ba cặp thẻ Số nhà và Công năng đang mở chung để điền số, dựng hàng rào chia lô hoặc xây công viên, hồ bơi kiếm điểm. Sức chứa lên đến hàng trăm người cùng chơi đồng thời khiến game trở thành lựa chọn tuyệt vời cho nhóm đông.",
     image: "assets/images/219/219.webp",
-    banner: "assets/images/219/219b.webp"
+    banner: "assets/images/219/219b.webp",
+    videos: ["7paRbT0_8zg"]
   },
   {
     id: "calico",
@@ -4180,9 +4861,10 @@ const GAMES = [
     collections: [],
     designer: "Kevin Russ",
     publisher: null,
-    intro: "",
+    intro: "Trong Calico, bạn may một tấm chăn ghép vải rực rỡ nhằm thu hút những chú mèo đáng yêu cuộn tròn nằm ngủ lên trên. Mỗi lượt, bạn đặt một mảnh vải lục giác lên bảng cá nhân để vừa khớp màu và họa tiết theo yêu cầu của ba thẻ mục tiêu cố định vừa tạo cụm thu hút mèo và khuy áo. Đằng sau vẻ ngoài dễ thương ấm áp là một bài toán tối ưu không gian cực kỳ xoắn não ở những nước cuối.",
     image: "assets/images/220/220.webp",
-    banner: "assets/images/220/220b.webp"
+    banner: "assets/images/220/220b.webp",
+    videos: ["OMvaFLXFkFs"]
   },
   {
     id: "parks",
@@ -4199,9 +4881,10 @@ const GAMES = [
     collections: [],
     designer: "Henry Audubon",
     publisher: null,
-    intro: "",
+    intro: "PARKS tôn vinh vẻ đẹp thiên nhiên hùng vĩ qua hành trình đi bộ xuyên suốt bốn mùa ghé thăm các vườn quốc gia nước Mỹ. Bạn điều khiển hai người leo núi lần lượt bước dọc theo con đường mòn biến đổi mỗi mùa để thu thập tài nguyên nắng, nước, núi, rừng rồi đổi lấy thẻ vườn quốc gia tuyệt đẹp. Minh họa nghệ thuật đỉnh cao cùng nhịp chơi nhẹ nhàng khiến mỗi ván đấu như một chuyến dã ngoại thư thái.",
     image: "assets/images/221/221.webp",
-    banner: "assets/images/221/221b.webp"
+    banner: "assets/images/221/221b.webp",
+    videos: ["85yR3HrUJls"]
   },
   {
     id: "meadow",
@@ -4218,9 +4901,10 @@ const GAMES = [
     collections: [],
     designer: "Klemens Kalicki",
     publisher: null,
-    intro: "",
+    intro: "Lấy cảm hứng từ những chuyến dạo chơi quan sát thiên nhiên, người chơi thu thập các lá bài động thực vật vẽ tay bằng màu nước tinh tế để ghép vào cuốn sổ đồng cỏ của mình. Mỗi thẻ bài đặt xuống yêu cầu có sẵn những biểu tượng môi trường tương ứng từ các lá trước, tạo nên hệ sinh thái chồng tầng ngày càng phong phú. Bên cạnh đó, lửa trại trung tâm cho phép bạn tranh giành mục tiêu ghép cặp điểm thưởng với đối thủ.",
     image: "assets/images/222/222.webp",
-    banner: "assets/images/222/222b.webp"
+    banner: "assets/images/222/222b.webp",
+    videos: ["cVGm7ahfRAM"]
   },
   {
     id: "flamme-rouge",
@@ -4237,9 +4921,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Asger Harding Granerud",
     publisher: null,
-    intro: "",
+    intro: "Flamme Rouge tái hiện kịch tính của giải đua xe đạp chuyên nghiệp nơi mỗi người điều khiển hai cua-rơ: một tay đua đường trường và một tay đua nước rút. Bạn chọn bí mật các lá bài tốc độ để tiến lên, tận dụng hiệu ứng núp gió giúp xe sau lao theo nhóm dẫn đầu nhưng phải cẩn thận tránh nhận quá nhiều bài kiệt sức. Cảm giác căn lực bung nước rút đúng khúc cua cuối về đích vô cùng chân thực.",
     image: "assets/images/223/223.webp",
-    banner: "assets/images/223/223b.webp"
+    banner: "assets/images/223/223b.webp",
+    videos: ["VvTkwGVwC6Q"]
   },
   {
     id: "downforce",
@@ -4256,9 +4941,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Wolfgang Kramer",
     publisher: null,
-    intro: "",
+    intro: "Bạn bước vào trường đua xe công thức 1 sôi động từ khâu đấu giá mua xe cho đến lúc điều khiển cả đoàn xe lao qua những khúc cua hẹp. Mỗi lá bài tốc độ đánh ra không chỉ đẩy xe của bạn tiến lên mà còn di chuyển cả xe đối thủ, tạo nên những pha kẹp xe ép đường ngoạn mục. Bên cạnh việc cho xe về nhất, bạn còn kiếm bộn tiền nhờ đặt cược bí mật vào chiếc xe thực sự dẫn đầu qua từng chặng.",
     image: "assets/images/224/224.webp",
-    banner: "assets/images/224/224b.webp"
+    banner: "assets/images/224/224b.webp",
+    videos: ["CpihysTOamo"]
   },
   {
     id: "tsuro",
@@ -4275,9 +4961,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Tom McMurchie",
     publisher: null,
-    intro: "",
+    intro: "Trong thế giới rồng phương Đông thanh bình, bạn đặt các mảnh gạch vẽ đường uốn lượn lên bàn cờ để dẫn lối cho quân cờ của mình bay đi an toàn. Quy tắc sống còn cực kỳ đơn giản: mọi quân cờ chạm vào con đường mới đặt đều phải chạy dọc theo đường đó cho tới điểm dừng, và nếu lao ra khỏi rìa bàn cờ bạn lập tức bị loại. Một ván chỉ kéo dài 15 phút với luật dễ hiểu ngay lập tức cho mọi lứa tuổi.",
     image: "assets/images/225/225.webp",
-    banner: "assets/images/225/225b.webp"
+    banner: "assets/images/225/225b.webp",
+    videos: ["cxpQDmkdEQY"]
   },
   {
     id: "labyrinth",
@@ -4294,9 +4981,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Max J. Kobbert",
     publisher: null,
-    intro: "",
+    intro: "Labyrinth đưa các pháp sư nhí bước vào mê cung phép thuật có cấu trúc tường dịch chuyển không ngừng qua từng lượt chơi. Đầu lượt, bạn đẩy một mảnh đường thừa vào rìa bàn cờ khiến cả hàng đường trượt đi để mở lối tiếp cận kho báu bí mật của riêng mình. Việc vừa mở đường cho bản thân vừa vô tình khóa lối hoặc đẩy đối thủ trôi ra xa mang lại niềm vui bất tận cho gia đình.",
     image: "assets/images/226/226.webp",
-    banner: "assets/images/226/226b.webp"
+    banner: "assets/images/226/226b.webp",
+    videos: ["Vh_UccGyJrQ"]
   },
   {
     id: "coloretto",
@@ -4313,9 +5001,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Michael Schacht",
     publisher: null,
-    intro: "",
+    intro: "Coloretto là trò chơi thẻ bài nhỏ gọn về các chú tắc kè hoa nơi bạn gom bài cùng màu nhưng phải biết dừng lại đúng lúc. Mỗi lượt, bạn rút một lá đặt vào bất kỳ hàng nào trên bàn hoặc lấy trọn một hàng bài về tay mình, nhưng cuối ván chỉ ba màu nhiều nhất mới được cộng điểm còn mọi màu thừa đều bị trừ điểm nặng. Từng quyết định bỏ thêm bài vào hàng của đối thủ để gài bẫy họ đầy tính tâm lý.",
     image: "assets/images/227/227.webp",
-    banner: "assets/images/227/227b.webp"
+    banner: "assets/images/227/227b.webp",
+    videos: ["or3xjQIJACs"]
   },
   {
     id: "barenpark",
@@ -4332,9 +5021,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Phil Walker-Harding",
     publisher: null,
-    intro: "",
+    intro: "Bạn hóa thân thành giám đốc thiết kế công viên gấu hiện đại, thu thập các mảnh ghép đa giác để bố trí chuồng gấu Bắc Cực, gấu trúc, gấu túi và lối đi cho du khách. Mỗi khi che lấp các biểu tượng dụng cụ trên đất nền, bạn lập tức nhận thêm mảnh ghép mới xịn hơn hoặc mở rộng thêm khu đất mới. Nhịp chơi mượt mà, không bị đối kháng gay gắt nhưng luôn kích thích đua tranh hoàn thành tượng gấu vàng trước tiên.",
     image: "assets/images/228/228.webp",
-    banner: "assets/images/228/228b.webp"
+    banner: "assets/images/228/228b.webp",
+    videos: ["BQTPYhVsnic"]
   },
   {
     id: "the-castles-of-mad-king-ludwig",
@@ -4351,9 +5041,10 @@ const GAMES = [
     collections: [],
     designer: "Ted Alspach",
     publisher: null,
-    intro: "",
+    intro: "Được thuê thiết kế lâu đài kỳ quặc nhất thế giới cho vua Ludwig xứ Bavaria, bạn chọn mua những căn phòng đủ hình dáng từ hành lang, phòng ngủ đến hầm tối. Ở mỗi vòng, một người đóng vai Thầu xây dựng đứng ra định giá từng căn phòng cho những người khác mua trước, khiến bạn phải đoán đúng căn phòng đối thủ đang thèm khát để hét giá kiếm lời. Thành phẩm là một lâu đài độc nhất vô nhị đầy ắp combo thưởng nối phòng.",
     image: "assets/images/229/229.webp",
-    banner: "assets/images/229/229b.webp"
+    banner: "assets/images/229/229b.webp",
+    videos: ["_SBCrF6MHrA"]
   },
   {
     id: "suburbia",
@@ -4370,9 +5061,10 @@ const GAMES = [
     collections: [],
     designer: "Ted Alspach",
     publisher: null,
-    intro: "",
+    intro: "Suburbia trao cho bạn quyền quy hoạch một đô thị hiện đại từ khu dân cư, công xưởng, sân bay đến công viên xanh mát bằng các mảnh lục giác. Mỗi công trình đặt xuống sẽ tương tác trực tiếp với những ô lân cận ở cả thành phố bạn lẫn thành phố đối thủ để tăng dân số và thu nhập. Cân bằng khéo léo giữa dòng tiền phát triển và tránh quá tải dân số là chìa khóa dẫn đến chiến thắng.",
     image: "assets/images/230/230.webp",
-    banner: "assets/images/230/230b.webp"
+    banner: "assets/images/230/230b.webp",
+    videos: ["4e82eJ2rbMI"]
   },
   {
     id: "king-of-new-york",
@@ -4389,9 +5081,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Richard Garfield",
     publisher: null,
-    intro: "",
+    intro: "Kế thừa tinh thần đại chiến quái thú từ King of Tokyo, phiên bản New York mở rộng chiến trường qua năm quận sầm uất của thành phố không ngủ. Bên cạnh việc đổ sáu viên xúc xắc để tấn công và mua lá bài đột biến, quái thú còn có thể đập phá tòa nhà cao tầng, chiến đấu với quân đội và tranh giành danh hiệu Siêu sao. Nhiều lựa chọn hành động hơn giúp ván đấu trở nên kịch tính và đa dạng chiến thuật hơn.",
     image: "assets/images/231/231.webp",
-    banner: "assets/images/231/231b.webp"
+    banner: "assets/images/231/231b.webp",
+    videos: ["YGWLYlq488w"]
   },
   {
     id: "dice-forge",
@@ -4408,9 +5101,10 @@ const GAMES = [
     collections: [],
     designer: "Régis Bonnessée",
     publisher: null,
-    intro: "",
+    intro: "Dice Forge mang đến cơ chế chế tác xúc xắc có một không hai khi cho phép bạn tháo lắp trực tiếp từng mặt nhựa trên hai viên xúc xắc của mình. Mỗi lượt, cả bàn cùng đổ xúc xắc để nhận vàng, mảnh mặt trời, mảnh mặt trăng, rồi bạn dùng tài nguyên đó mua mặt xúc xắc xịn hơn hoặc thực hiện chiến công ghi điểm. Cảm giác viên xúc xắc tự tay độ lại ngày càng tuôn ra hàng loạt tài nguyên vô cùng thỏa mãn.",
     image: "assets/images/232/232.webp",
-    banner: "assets/images/232/232b.webp"
+    banner: "assets/images/232/232b.webp",
+    videos: ["7mY9U56gXZI"]
   },
   {
     id: "libertalia-winds-of-galecrest",
@@ -4427,9 +5121,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Paolo Mori",
     publisher: null,
-    intro: "",
+    intro: "Lấy bối cảnh thế giới không tặc trên bầu trời Galecrest, bạn cùng các thuyền trưởng cạnh tranh chia chác kho báu qua ba chuyến hải trình. Đầu mỗi ngày, tất cả đều cầm một bộ bài nhân vật giống hệt nhau, chọn úp một lá xuống rồi đồng loạt lật mở để xếp thứ tự ưu tiên kích hoạt kỹ năng và chọn chiến lợi phẩm. Những màn đoán ý nhau và tránh né kho báu bị nguyền rủa tạo nên kịch tính liên hồi.",
     image: "assets/images/233/233.webp",
-    banner: "assets/images/233/233b.webp"
+    banner: "assets/images/233/233b.webp",
+    videos: ["ADFxLnVG3lE"]
   },
   {
     id: "boop",
@@ -4446,9 +5141,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Scott Brady",
     publisher: null,
-    intro: "",
+    intro: "Trên tấm nệm vải chần bông ấm cúng, hai người chơi lần lượt đặt những chú mèo con dễ thương lên lưới 6×6 để xếp đủ ba chú mèo thẳng hàng. Điểm thú vị nằm ở tên gọi của game: mỗi chú mèo mới đặt xuống sẽ kêu \"boop\" đẩy văng tất cả các chú mèo xung quanh ra xa một ô hoặc rơi khỏi nệm. Đằng sau ngoại hình đáng yêu khó cưỡng là trò cờ chiến thuật trừu tượng đầy bất ngờ.",
     image: "assets/images/234/234.webp",
-    banner: "assets/images/234/234b.webp"
+    banner: "assets/images/234/234b.webp",
+    videos: ["r5mo6Ou9n7o"]
   },
   {
     id: "bohnanza",
@@ -4465,9 +5161,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Uwe Rosenberg",
     publisher: null,
-    intro: "",
+    intro: "Bohnanza là trò chơi trồng đậu và đàm phán sôi nổi đến mức người chơi gần như nói chuyện không ngừng nghỉ trong suốt ván đấu. Bạn phải giữ nguyên thứ tự các lá đậu trên tay không được xáo trộn, buộc lòng phải chào mời trao đổi hoặc thậm chí tặng không những giống đậu thừa cho đối thủ để dọn tay. Không khí mặc cả ồn ào để bán đậu thu vàng tạo nên sự gắn kết cực vui cho mọi nhóm bạn.",
     image: "assets/images/235/235.webp",
-    banner: "assets/images/235/235b.webp"
+    banner: "assets/images/235/235b.webp",
+    videos: ["qC3qUS0kH0k"]
   },
   {
     id: "tiny-towns",
@@ -4484,9 +5181,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Peter McPherson",
     publisher: null,
-    intro: "",
+    intro: "Bạn là thị trưởng của một thị trấn sinh vật tí hon trong rừng sâu, phải xây dựng các công trình trên lưới đất 4×4 chật hẹp. Từng lượt, một người đọc tên loại nguyên liệu bất kỳ và toàn bộ bàn chơi đều bắt buộc phải đặt đúng khối nguyên liệu đó lên đất của mình sao cho ghép khớp thành hình mẫu của các tòa nhà. Sự căng thẳng dâng cao khi thị trấn đầy dần mà nguyên liệu thừa không có chỗ chứa.",
     image: "assets/images/236/236.webp",
-    banner: "assets/images/236/236b.webp"
+    banner: "assets/images/236/236b.webp",
+    videos: ["TieoPT61Xho"]
   },
   {
     id: "kingsburg",
@@ -4503,9 +5201,10 @@ const GAMES = [
     collections: [],
     designer: "Andrea Chiarvesio, Luca Iennaco",
     publisher: null,
-    intro: "",
+    intro: "Kingsburg kết hợp tài tình giữa việc đổ ba viên xúc xắc và cử cố vấn triều đình nhằm xây dựng tỉnh biên cương vững mạnh trước họa xâm lăng. Bạn chia tổng điểm trên xúc xắc để mua chuộc các nhân vật hoàng gia từ Vua, Hoàng hậu đến Thương nhân, qua đó thu thập gỗ, đá, vàng xây công trình nâng cấp. Cuối mỗi năm, cả bàn đều phải đối mặt với một đợt quân xâm lược chung buộc bạn phải chuẩn bị lực lượng phòng thủ chu đáo.",
     image: "assets/images/237/237.webp",
-    banner: "assets/images/237/237b.webp"
+    banner: "assets/images/237/237b.webp",
+    videos: ["pNGRQ2JNN5U"]
   },
   {
     id: "the-isle-of-cats",
@@ -4522,9 +5221,10 @@ const GAMES = [
     collections: [],
     designer: "Frank West",
     publisher: null,
-    intro: "",
+    intro: "Bạn điều khiển thuyền cứu hộ đến hòn đảo kỳ bí để giải cứu những chú mèo hoang quý hiếm trước khi đội quân hắc ám của chúa tể Vesh đổ bộ. Mỗi vòng, người chơi chuyền bài chọn thẻ hành động, dành cá để dụ mèo rồi ghép các mảnh mèo nhiều hình dáng lên boong tàu sao cho kín chỗ và theo bầy đàn cùng màu. Các thẻ nhiệm vụ bí mật cùng hình dáng mảnh ghép đa dạng khiến mỗi chuyến đi đều mới mẻ.",
     image: "assets/images/238/238.webp",
-    banner: "assets/images/238/238b.webp"
+    banner: "assets/images/238/238b.webp",
+    videos: ["nA5S64rip4M"]
   },
   {
     id: "my-city",
@@ -4541,9 +5241,10 @@ const GAMES = [
     collections: [],
     designer: "Reiner Knizia",
     publisher: null,
-    intro: "",
+    intro: "My City mang trải nghiệm legacy nhẹ nhàng cho gia đình qua chiến dịch gồm 24 tập nối tiếp, chứng kiến thành phố của bạn phát triển qua nhiều thời kỳ. Cả bàn cùng lật một lá bài hình khối giống hệt nhau để dán hoặc đặt mảnh nhà lên bảng cá nhân sao cho né đá, tránh cây và gom cụm khu phố hợp lý. Sau mỗi ván ngắn 30 phút, bạn mở phong bì bí mật thêm luật và nhãn dán mới thay đổi vĩnh viễn bàn chơi của mình.",
     image: "assets/images/239/239.webp",
-    banner: "assets/images/239/239b.webp"
+    banner: "assets/images/239/239b.webp",
+    videos: ["hvuS-uwi_zw"]
   },
   {
     id: "draftosaurus",
@@ -4560,9 +5261,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Antoine Bauza, Corentin Lebrat, Ludovic Maublanc, Théo Rivière",
     publisher: null,
-    intro: "",
+    intro: "Chỉ diễn ra trong 15 phút siêu nhanh, bạn đóng vai chủ công viên kỷ Jura thu thập các chú khủng long gỗ đầy màu sắc thả vào các khu chuồng sinh thái. Mỗi lượt, bạn chọn kín một chú khủng long trên tay rồi chuyền số còn lại cho người kế bên, đồng thời bị giới hạn khu vực đặt bởi viên xúc xắc vị trí do một người vừa tung. Luật đơn giản, đồ chơi gỗ dễ thương và tính chiến thuật nhẩm bài nhẹ nhàng khiến ai cũng thích mê.",
     image: "assets/images/240/240.webp",
-    banner: "assets/images/240/240b.webp"
+    banner: "assets/images/240/240b.webp",
+    videos: ["yXfUsbipE9g"]
   },
   {
     id: "forbidden-island",
@@ -4579,9 +5281,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Matt Leacock",
     publisher: null,
-    intro: "",
+    intro: "Đảo Cấm đưa cả nhóm trở thành đội thám hiểm hợp tác tìm bốn cổ vật thiêng liêng trước khi hòn đảo chìm hẳn xuống đáy đại dương. Mỗi lượt, bạn thực hiện tối đa ba hành động để di chuyển, tát nước chống ngập hoặc trao đổi thẻ kho báu cho đồng đội, sau đó rút bài làm dâng mực nước biển. Cảm giác từng ô đất chìm mất vĩnh viễn và chạy đua đến bãi đáp trực thăng ở phút cuối vô cùng gay cấn.",
     image: "assets/images/241/241.webp",
-    banner: "assets/images/241/241b.webp"
+    banner: "assets/images/241/241b.webp",
+    videos: ["qKIqrp7-yO8"]
   },
   {
     id: "forbidden-desert",
@@ -4598,9 +5301,10 @@ const GAMES = [
     collections: [],
     designer: "Matt Leacock",
     publisher: null,
-    intro: "",
+    intro: "Tiếp nối thành công của Đảo Cấm với độ thử thách cao hơn, cả đội thám hiểm bị rơi máy bay giữa sa mạc rực lửa và phải sửa lại con tàu bay cổ xưa để trốn thoát. Thay vì nước dâng, một cơn bão cát hung dữ liên tục thổi bay các mảnh bản đồ và chôn vùi cả vùng đất dưới lớp cát dày đặc. Bạn phải vừa dọn cát mở đường, chia sẻ từng ngụm nước uống chống nắng vừa ghép đúng tọa độ tìm bốn bộ phận máy bay.",
     image: "assets/images/242/242.webp",
-    banner: "assets/images/242/242b.webp"
+    banner: "assets/images/242/242b.webp",
+    videos: ["wyhd_KQ83Lg"]
   },
   {
     id: "pandemic-legacy-season-1",
@@ -4617,9 +5321,10 @@ const GAMES = [
     collections: [],
     designer: "Rob Daviau, Matt Leacock",
     publisher: null,
-    intro: "",
+    intro: "Là tượng đài mở đường cho dòng game Legacy, Pandemic Legacy: Season 1 đưa cả đội vào chiến dịch kéo dài một năm sinh tử chống lại bốn căn bệnh toàn cầu. Mọi thắng thua, vết sẹo nhân vật, thành phố sụp đổ và những gói luật bí mật mở dần qua từng tháng sẽ thay đổi vĩnh viễn bàn cờ của bạn bằng nhãn dán và bút viết. Cảm giác kịch tính khi câu chuyện biến chuyển không lường trước tạo nên hành trình khó quên nhất trong làng board game.",
     image: "assets/images/243/243.webp",
-    banner: "assets/images/243/243b.webp"
+    banner: "assets/images/243/243b.webp",
+    videos: ["KiuMvXhtE08"]
   },
   {
     id: "flash-point-fire-rescue",
@@ -4636,9 +5341,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Kevin Lanzing",
     publisher: null,
-    intro: "",
+    intro: "Cả nhóm hóa thân thành tiểu đội lính cứu hỏa lao vào ngôi nhà đang bùng cháy dữ dội để cứu các nạn nhân mắc kẹt trước khi công trình đổ sập. Mỗi lượt, bạn dùng điểm hành động phá tường mở lối, dập tắt khói lửa và cõng nạn nhân ra ngoài xe cứu thương an toàn trong khi ngọn lửa lan rộng ngẫu nhiên sau mỗi lượt. Hai cấp độ gia đình và chuyên nghiệp với vai trò chuyên biệt giúp game dễ nhập cuộc nhưng vẫn đầy áp lực.",
     image: "assets/images/244/244.webp",
-    banner: "assets/images/244/244b.webp"
+    banner: "assets/images/244/244b.webp",
+    videos: ["eRAuAt0XBoE"]
   },
   {
     id: "horrified",
@@ -4655,9 +5361,10 @@ const GAMES = [
     collections: [],
     designer: "Prospero Hall",
     publisher: null,
-    intro: "",
+    intro: "Horrified đưa người chơi hợp tác bảo vệ một thị trấn cổ khỏi sự hoành hành của các quái vật kinh điển như Dracula, Frankenstein, Người Sói hay Xác Ướp. Điểm độc đáo nhất là mỗi loại quái vật đều có cách tiêu diệt hoàn toàn riêng biệt: đập phá quan tài, giải mã chữ tượng hình hay pha chế thuốc giải. Nhịp chơi mượt mà và khả năng tự chọn tổ hợp quái vật để điều chỉnh độ khó rất thân thiện cho cả nhóm.",
     image: "assets/images/245/245.webp",
-    banner: "assets/images/245/245b.webp"
+    banner: "assets/images/245/245b.webp",
+    videos: ["hJBDbcizWOk"]
   },
   {
     id: "dead-of-winter",
@@ -4674,9 +5381,10 @@ const GAMES = [
     collections: [],
     designer: "Jonathan Gilmour, Isaac Vega",
     publisher: null,
-    intro: "",
+    intro: "Trong mùa đông hậu tận thế đầy zombie bao vây, cả nhóm vừa phải hợp tác giữ vững thuộc địa sinh tồn vừa theo đuổi một mục tiêu bí mật của riêng mình. Thậm chí, giữa các bạn có thể ẩn nấp một kẻ phản bội ngầm phá hoại tinh thần đồng đội để lật kèo vào phút chót. Các thẻ Ngã Rẽ bất ngờ kích hoạt theo từng hành động tạo nên những câu chuyện đạo đức đầy ám ảnh và nghi ngờ lẫn nhau.",
     image: "assets/images/246/246.webp",
-    banner: "assets/images/246/246b.webp"
+    banner: "assets/images/246/246b.webp",
+    videos: ["nCJxH6WCRUY"]
   },
   {
     id: "robinson-crusoe-adventures-on-the-cursed-island",
@@ -4693,9 +5401,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Ignacy Trzewiczek",
     publisher: null,
-    intro: "",
+    intro: "Bị đắm tàu dạt lên hoang đảo khắc nghiệt, người chơi hợp tác dựng lều, nhóm lửa, chế tạo công cụ và thám hiểm hòn đảo để sống sót qua bảy kịch bản khác nhau. Điểm làm nên sức nặng của trò chơi là hệ thống rủi ro thông minh: bạn có thể chọn làm một việc chắc chắn bằng hai quân công nhân hoặc liều mình đi một quân rồi đổ xúc xắc đối mặt với chấn thương và sự kiện dây chuyền. Từng bữa ăn và trận bão đều đòi hỏi cả đội phải tính toán cặn kẽ.",
     image: "assets/images/247/247.webp",
-    banner: "assets/images/247/247b.webp"
+    banner: "assets/images/247/247b.webp",
+    videos: ["5ax4Fep6Pfc"]
   },
   {
     id: "eldritch-horror",
@@ -4712,9 +5421,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Corey Konieczka, Nikki Valens",
     publisher: null,
-    intro: "",
+    intro: "Lấy cảm hứng từ vũ trụ kinh dị Lovecraft, bạn cùng tối đa bảy điều tra viên chu du khắp toàn cầu những năm 1920 để ngăn chặn Cổ Thần thức tỉnh hủy diệt nhân loại. Bạn di chuyển qua các thành phố lớn từ London đến Thượng Hải, giải mã bí ẩn, đóng cổng không gian và chiến đấu với quái vật dị giới bằng các bài kiểm tra kỹ năng. Quy mô hoành tráng cùng hàng trăm thẻ sự kiện kể chuyện mang lại cảm giác phiêu lưu điện ảnh cuốn hút.",
     image: "assets/images/248/248.webp",
-    banner: "assets/images/248/248b.webp"
+    banner: "assets/images/248/248b.webp",
+    videos: ["yDY-1DK9zf8"]
   },
   {
     id: "arkham-horror",
@@ -4731,9 +5441,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Richard Launius, Kevin Wilson, Nikki Valens",
     publisher: null,
-    intro: "",
+    intro: "Thu hẹp chiến trường về riêng thị trấn ma quái Arkham nhưng đẩy chiều sâu cốt truyện lên cao, phiên bản thứ ba mang đến bốn kịch bản điều tra có bản đồ mô-đun thay đổi linh hoạt. Mỗi vòng, các điều tra viên vừa lo dọn dẹp Dị Giới (Doom) đang âm thầm lan khắp các khu phố vừa thu thập manh mối chống lại thế lực hắc ám. Cơ chế túi quái vật và các thẻ sự kiện phân nhánh theo lựa chọn giúp trải nghiệm nhập vai chặt chẽ và đậm chất trinh thám.",
     image: "assets/images/249/249.webp",
-    banner: "assets/images/249/249b.webp"
+    banner: "assets/images/249/249b.webp",
+    videos: ["6xQwfxL8SAE"]
   },
   {
     id: "zombicide-2nd-edition",
@@ -4750,9 +5461,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Raphaël Guiton, Jean-Baptiste Lullien, Nicolas Raoult",
     publisher: null,
-    intro: "",
+    intro: "Lấy bối cảnh đại dịch xác sống bùng phát giữa thành phố hiện đại, nhóm người sống sót phối hợp tìm nhu yếu phẩm, nâng cấp vũ khí và quét sạch bầy zombie đông nghẹt. Phiên bản 2nd Edition tinh giản khâu chuẩn bị nhanh chóng hơn, cân bằng lại hệ thống tấn công tầm xa và bổ sung cơ chế bầy xác sống Abomination đầy uy lực. Cảm giác lên cấp Adrenaline mở khóa kỹ năng bá đạo và tung hàng nắm xúc xắc tiêu diệt cả đàn zombie rất sảng khoái.",
     image: "assets/images/250/250.webp",
-    banner: "assets/images/250/250b.webp"
+    banner: "assets/images/250/250b.webp",
+    videos: ["P3B_HTmbQhQ"]
   },
   {
     id: "magic-maze",
@@ -4769,9 +5481,10 @@ const GAMES = [
     collections: ["nguoi-moi", "dong-nguoi"],
     designer: "Kasper Lapp",
     publisher: null,
-    intro: "",
+    intro: "Magic Maze là trò chơi hợp tác thời gian thực độc nhất vô nhị khi cả nhóm chỉ có vài phút giúp bốn anh hùng trộm đồ trong siêu thị và thoát ra ngoài. Điểm oái oăm gây cười nhất là mỗi người chỉ nắm quyền điều khiển đúng một hướng đi hoặc hành động nhất định, và tuyệt đối không được nói chuyện với nhau suốt lúc chơi. Bạn chỉ có thể dùng chiếc cọc gỗ đặt cộp xuống trước mặt đồng đội để thúc giục họ nhanh tay trước khi đồng hồ cát cạn sạch.",
     image: "assets/images/251/251.webp",
-    banner: "assets/images/251/251b.webp"
+    banner: "assets/images/251/251b.webp",
+    videos: ["N7tRhIJCzoQ"]
   },
   {
     id: "the-game",
@@ -4788,9 +5501,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Steffen Benndorf",
     publisher: null,
-    intro: "",
+    intro: "Với bộ bài đánh số từ 2 đến 99, tất cả người chơi hợp tác đánh toàn bộ 98 lá bài lên bốn chồng chung: hai chồng tăng dần và hai chồng giảm dần. Bạn không được phép nói ra con số chính xác trên tay mà chỉ được ra hiệu cảnh báo đồng đội giữ lại những chồng sắp bị chặn, đồng thời tận dụng quy tắc nhảy ngược 10 đơn vị để cứu nguy. Luật cực giản dị nhưng cảm giác đồng lòng vượt qua giới hạn bộ bài khiến cả bàn chơi đi chơi lại mãi không chán.",
     image: "assets/images/252/252.webp",
-    banner: "assets/images/252/252b.webp"
+    banner: "assets/images/252/252b.webp",
+    videos: ["pS6KXrLpyYU"]
   },
   {
     id: "unlock-escape-adventures",
@@ -4807,9 +5521,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Cyril Demaegd, Alice Carroll, Thomas Cauët",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi tái hiện trải nghiệm phòng thoát hiểm ngay trên bàn với ba kịch bản phiêu lưu kỳ bí khác nhau. Người chơi cùng nhau tìm manh mối trên các lá bài, kết hợp đồ vật và nhập mật mã vào ứng dụng hỗ trợ để mở khóa các bước tiếp theo. Điểm vui nhất là cảm giác vỡ òa khi cả nhóm cùng giải ra một câu đố hóc búa ngay trước khi đồng hồ đếm ngược kết thúc.",
     image: "assets/images/253/253.webp",
-    banner: "assets/images/253/253b.webp"
+    banner: "assets/images/253/253b.webp",
+    videos: ["bVU2Ve8tryk"]
   },
   {
     id: "exit-the-game-the-abandoned-cabin",
@@ -4826,7 +5541,7 @@ const GAMES = [
     collections: [],
     designer: "Inka Brand, Markus Brand",
     publisher: null,
-    intro: "",
+    intro: "Game đưa cả nhóm vào tình huống bị nhốt trong một căn nhà gỗ hoang vắng giữa rừng và phải tìm cách thoát thân. Bạn cùng đồng đội giải mã các câu đố logic, sử dụng đĩa giải mã và thậm chí cắt, gấp trực tiếp các thành phần trong hộp để tìm đáp án. Điểm hấp dẫn nhất là những màn giải đố sáng tạo đầy bất ngờ, buộc người chơi phải suy nghĩ vượt ra ngoài khuôn khổ thông thường.",
     image: "assets/images/254/254.webp",
     banner: "assets/images/254/254b.webp"
   },
@@ -4845,9 +5560,10 @@ const GAMES = [
     collections: ["nguoi-moi"],
     designer: "Kristian Amundsen Østby",
     publisher: null,
-    intro: "",
+    intro: "Người chơi vào vai những nhà thám hiểm đang cố gắng thoát khỏi một ngôi đền cổ bị nguyền rủa trước khi nó sụp đổ hoàn toàn. Tất cả mọi người cùng đổ xúc xắc liên tục trong thời gian thực để di chuyển qua các căn phòng, kích hoạt đá quý và mở lối ra. Điểm kịch tính nhất là nhịp độ dồn dập theo bản nhạc nền kéo dài đúng 10 phút, khiến cả bàn chơi luôn hò hét và hỗ trợ nhau không ngừng nghỉ.",
     image: "assets/images/255/255.webp",
-    banner: "assets/images/255/255b.webp"
+    banner: "assets/images/255/255b.webp",
+    videos: ["PjzE1N9tvPU"]
   },
   {
     id: "the-crew-mission-deep-sea",
@@ -4864,9 +5580,10 @@ const GAMES = [
     collections: [],
     designer: "Thomas Sing",
     publisher: null,
-    intro: "",
+    intro: "Game lấy bối cảnh chuyến thám hiểm dưới đáy đại dương sâu thẳm để tìm kiếm lục địa mất tích. Người chơi phối hợp đánh bài ăn lượt nhằm hoàn thành các điều kiện nhiệm vụ ngày càng khó qua từng màn chơi. Điểm thú vị nhất là mọi người không được phép trao đổi trực tiếp về bài trên tay, buộc cả đội phải tự hiểu ý nhau qua từng nước đi.",
     image: "assets/images/256/256.webp",
-    banner: "assets/images/256/256b.webp"
+    banner: "assets/images/256/256b.webp",
+    videos: ["E6dSwLjxArU"]
   },
   {
     id: "aeon-s-end",
@@ -4883,9 +5600,10 @@ const GAMES = [
     collections: [],
     designer: "Kevin Riley, Nick Little",
     publisher: null,
-    intro: "",
+    intro: "Thế giới trong game xoay quanh cuộc chiến sinh tồn của những pháp sư bảo vệ thành phố cuối cùng của nhân loại trước lũ quái vật từ khe nứt không gian. Bạn xây dựng bộ bài phép thuật từ một bộ bài khởi đầu cố định, tích tụ năng lượng và tung chiêu tiêu diệt trùm cuối. Điểm lôi cuốn nhất là bạn không bao giờ xáo lại chồng bài bỏ, cho phép người chơi chủ động sắp xếp thứ tự bài rút ra ở các lượt sau.",
     image: "assets/images/257/257.webp",
-    banner: "assets/images/257/257b.webp"
+    banner: "assets/images/257/257b.webp",
+    videos: ["7npvD7Xrcyo"]
   },
   {
     id: "paleo",
@@ -4902,9 +5620,10 @@ const GAMES = [
     collections: [],
     designer: "Peter Rustemeyer",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi đưa bạn trở về thời kỳ đồ đá, nơi cả nhóm cùng dẫn dắt một bộ lạc nguyên thủy sinh tồn qua từng ngày. Người chơi khám phá các vùng đất mới, săn bắt, hái lượm, chế tạo công cụ và hoàn thành bức tranh hang động biểu tượng của bộ lạc. Điểm hấp dẫn nhất là việc chia sẻ nguồn lực và gánh vác rủi ro cùng nhau, vì chỉ cần một thành viên gục ngã là cả nhóm đều gặp nguy hiểm.",
     image: "assets/images/258/258.webp",
-    banner: "assets/images/258/258b.webp"
+    banner: "assets/images/258/258b.webp",
+    videos: ["BAy2xf_CgH8"]
   },
   {
     id: "mechs-vs-minions",
@@ -4921,9 +5640,10 @@ const GAMES = [
     collections: [],
     designer: "Chris Cantrell, Rick Ernst, Stone Librande, Prashant Saraswat, Nathan Tiras",
     publisher: null,
-    intro: "",
+    intro: "Lấy bối cảnh vũ trụ Liên Minh Huyền Thoại, người chơi điều khiển các nhân vật Yordle lái cỗ máy chiến đấu chống lại binh đoàn quái vật đang tràn tới. Bạn lập trình chuỗi hành động cho cỗ máy của mình bằng cách ghép các lá bài lệnh vào bảng điều khiển theo thứ tự. Điểm vui nhất là những pha hỗn loạn đầy hài hước khi cỗ máy bị hư hại khiến chuỗi lệnh bị xáo trộn, làm nhân vật di chuyển hoặc bắn nhầm hướng.",
     image: "assets/images/259/259.webp",
-    banner: "assets/images/259/259b.webp"
+    banner: "assets/images/259/259b.webp",
+    videos: ["FLtVB6zkvcs"]
   },
   {
     id: "puerto-rico",
@@ -4940,9 +5660,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Andreas Seyfarth",
     publisher: null,
-    intro: "",
+    intro: "Game mô phỏng công cuộc khai khẩn và phát triển kinh tế tại hòn đảo Puerto Rico vào thời kỳ thuộc địa. Người chơi chọn các vai trò luân phiên như thị trưởng, thương nhân hay thuyền trưởng để xây dựng đồn điền, sản xuất hàng hóa và xuất khẩu về châu Âu. Điểm đặc sắc nhất là cơ chế chọn vai trò: người chọn được hưởng lợi ích đặc biệt, nhưng tất cả người chơi khác cũng được thực hiện hành động đó theo sau.",
     image: "assets/images/260/260.webp",
-    banner: "assets/images/260/260b.webp"
+    banner: "assets/images/260/260b.webp",
+    videos: ["hTYTZTlv7n8"]
   },
   {
     id: "power-grid",
@@ -4959,9 +5680,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Friedemann Friese",
     publisher: null,
-    intro: "",
+    intro: "Người chơi hóa thân thành những ông trùm ngành điện lực cạnh tranh cung cấp điện năng cho các thành phố trên bản đồ. Bạn đấu giá mua các nhà máy điện, thu mua nhiên liệu trên thị trường và mở rộng mạng lưới đường dây tải điện. Điểm cuốn hút nhất là sự biến động cung cầu cực kỳ thực tế: càng nhiều người dùng chung một loại nhiên liệu thì giá của nó càng tăng vọt.",
     image: "assets/images/261/261.webp",
-    banner: "assets/images/261/261b.webp"
+    banner: "assets/images/261/261b.webp",
+    videos: ["1SESyb6_W5w"]
   },
   {
     id: "orleans",
@@ -4978,9 +5700,10 @@ const GAMES = [
     collections: [],
     designer: "Reiner Stockhausen",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi lấy bối cảnh nước Pháp thời trung cổ, nơi bạn xây dựng thế lực của riêng mình thông qua việc chiêu mộ các tầng lớp dân cư. Người chơi rút ngẫu nhiên các đồng xu nhân vật từ túi vải và đặt vào bảng điều khiển để thực hiện giao thương, nghiên cứu hoặc mở rộng lãnh thổ. Điểm thú vị nhất là cảm giác xây dựng \"túi nhân lực\" sao cho tỷ lệ rút ra luôn phục vụ đúng chuỗi hành động mình cần.",
     image: "assets/images/262/262.webp",
-    banner: "assets/images/262/262b.webp"
+    banner: "assets/images/262/262b.webp",
+    videos: ["c2mEsrgkrIo"]
   },
   {
     id: "viticulture-essential-edition",
@@ -4997,9 +5720,10 @@ const GAMES = [
     collections: ["dong-nguoi"],
     designer: "Jamey Stegmaier, Alan Stone",
     publisher: null,
-    intro: "",
+    intro: "Game đưa người chơi đến vùng Tuscany nước Ý để tiếp quản và phát triển một điền trang sản xuất rượu vang truyền thống. Bạn cử công nhân đi trồng nho, thu hoạch, ủ rượu trong hầm và hoàn thành các đơn đặt hàng để tích lũy danh tiếng. Điểm thư giãn và lôi cuốn nhất là nhịp điệu phát triển theo bốn mùa rõ rệt, giúp bạn cảm nhận trọn vẹn quá trình tạo nên những chai rượu thượng hạng.",
     image: "assets/images/263/263.webp",
-    banner: "assets/images/263/263b.webp"
+    banner: "assets/images/263/263b.webp",
+    videos: ["ThfnwQrBGag"]
   },
   {
     id: "tzolk-in-the-mayan-calendar",
@@ -5016,9 +5740,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Simone Luciani, Daniele Tascini",
     publisher: null,
-    intro: "",
+    intro: "Lấy cảm hứng từ nền văn minh Maya cổ đại, trò chơi xoay quanh việc dâng lễ vật cho các vị thần và phát triển bộ tộc. Người chơi đặt công nhân lên các bánh răng khổng lồ trên bàn cờ và chờ chúng xoay theo từng vòng để nhận phần thưởng lớn hơn. Điểm độc đáo nhất là cơ chế bánh răng cơ học liên động: đặt công nhân sớm hay rút ra đúng thời điểm quyết định toàn bộ nhịp độ chiến thuật của bạn.",
     image: "assets/images/264/264.webp",
-    banner: "assets/images/264/264b.webp"
+    banner: "assets/images/264/264b.webp",
+    videos: ["L3z4JW6Ogh8"]
   },
   {
     id: "istanbul",
@@ -5035,9 +5760,10 @@ const GAMES = [
     collections: [],
     designer: "Rüdiger Dorn",
     publisher: null,
-    intro: "",
+    intro: "Người chơi vào vai những thương nhân tất bật điều hành đoàn tùy tùng len lỏi qua khu chợ sầm uất ở thành phố Istanbul. Bạn di chuyển xe hàng qua các gian hàng để thu thập vải vóc, gia vị, trái cây và đổi lấy những viên hồng ngọc quý giá. Điểm vui nhất là phải tính toán lộ trình di chuyển thật khéo để không bị kẹt mất trợ thủ giữa đường và tránh chạm mặt đối thủ quá tốn kém.",
     image: "assets/images/265/265.webp",
-    banner: "assets/images/265/265b.webp"
+    banner: "assets/images/265/265b.webp",
+    videos: ["AOZtPrvNwR8"]
   },
   {
     id: "lords-of-waterdeep",
@@ -5054,9 +5780,10 @@ const GAMES = [
     collections: [],
     designer: "Peter Lee, Rodney Thompson",
     publisher: null,
-    intro: "",
+    intro: "Game đưa bạn vào thành phố giả tưởng Waterdeep, nơi các lãnh chúa ngầm tranh giành quyền lực thông qua việc điều động các nhóm mạo hiểm giả. Bạn cử đặc vụ tới các tòa nhà trong thành phố để chiêu mộ chiến binh, pháp sư, đạo tặc và hoàn thành nhiệm vụ bí mật. Điểm hấp dẫn nhất là lối chơi đặt công nhân rất mượt mà kết hợp với các lá bài mưu kế giúp bạn trực tiếp cản trở hoặc ép đối thủ làm nhiệm vụ cho mình.",
     image: "assets/images/266/266.webp",
-    banner: "assets/images/266/266b.webp"
+    banner: "assets/images/266/266b.webp",
+    videos: ["dTLU3XE4oCs"]
   },
   {
     id: "raiders-of-the-north-sea",
@@ -5073,9 +5800,10 @@ const GAMES = [
     collections: [],
     designer: "Shem Phillips",
     publisher: null,
-    intro: "",
+    intro: "Người chơi chỉ huy một băng nhóm chiến binh Viking đi cướp bóc các khu định cư dọc bờ biển phương Bắc để giành vinh quang. Ở mỗi lượt, bạn đặt một công nhân xuống bàn cờ để làm hành động, sau đó nhấc một công nhân khác lên và thực hiện thêm hành động tại đó. Điểm thú vị nhất là nhịp điệu \"đặt một, lấy một\" đầy tính toán, buộc bạn phải cân nhắc xem mình đang mở đường cho đối thủ những ô nào.",
     image: "assets/images/267/267.webp",
-    banner: "assets/images/267/267b.webp"
+    banner: "assets/images/267/267b.webp",
+    videos: ["cuAGOi1l9Dg"]
   },
   {
     id: "architects-of-the-west-kingdom",
@@ -5092,9 +5820,10 @@ const GAMES = [
     collections: [],
     designer: "Shem Phillips, S J Macdonald",
     publisher: null,
-    intro: "",
+    intro: "Bối cảnh game diễn ra vào cuối thời kỳ Carolingian, khi các kiến trúc sư hoàng gia thi đua xây dựng công trình và thánh đường cho nhà vua. Bạn điều động thợ thuyền đi thu thập tài nguyên, thuê học việc và thậm chí bắt giữ công nhân của đối thủ để tống vào ngục. Điểm lôi cuốn nhất là thang đo đạo đức: đi đường tắt ở chợ đen giúp bạn giàu nhanh nhưng lại bị cấm tham gia xây dựng công trình lớn.",
     image: "assets/images/268/268.webp",
-    banner: "assets/images/268/268b.webp"
+    banner: "assets/images/268/268b.webp",
+    videos: ["mvUaKySjQ14"]
   },
   {
     id: "champions-of-midgard",
@@ -5111,9 +5840,10 @@ const GAMES = [
     collections: [],
     designer: "Ole Steiness",
     publisher: null,
-    intro: "",
+    intro: "Game kết hợp yếu tố quản lý làng mạc và phiêu lưu chiến đấu trong thế giới thần thoại Bắc Âu đầy rẫy quái vật. Người chơi cử dân làng đi kiếm thức ăn, gỗ, thuyền bè rồi đưa các chiến binh xúc xắc ra khơi tiêu diệt quái vật khổng lồ. Điểm hồi hộp nhất là những trận chiến bằng xúc xắc đầy may rủi nhưng cực kỳ phấn khích, nơi bạn phải chấp nhận hy sinh chiến binh để đổi lấy vinh quang.",
     image: "assets/images/269/269.webp",
-    banner: "assets/images/269/269b.webp"
+    banner: "assets/images/269/269b.webp",
+    videos: ["BeQGQtYJK8I"]
   },
   {
     id: "teotihuacan-city-of-gods",
@@ -5130,9 +5860,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Daniele Tascini",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi tái hiện công cuộc xây dựng kim tự tháp Mặt Trời vĩ đại tại thành phố cổ Teotihuacan ở Trung Mỹ. Người chơi điều khiển các viên xúc xắc đóng vai trò là công nhân di chuyển quanh bàn cờ, tăng cấp độ làm việc và góp đá xây kim tự tháp. Điểm sáng tạo nhất là xúc xắc ở đây không dùng để đổ ngẫu nhiên mà thể hiện kinh nghiệm của thợ: làm việc càng nhiều cấp càng cao, cho đến khi \"thăng thiên\" và tái sinh thành thợ mới.",
     image: "assets/images/270/270.webp",
-    banner: "assets/images/270/270b.webp"
+    banner: "assets/images/270/270b.webp",
+    videos: ["DhB5IvJa7d0"]
   },
   {
     id: "lorenzo-il-magnifico",
@@ -5149,9 +5880,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Flaminia Brasini, Virginio Gigli, Simone Luciani",
     publisher: null,
-    intro: "",
+    intro: "Lấy bối cảnh nước Ý thời Phục Hưng, người chơi đứng đầu một gia tộc quyền quý cạnh tranh tầm ảnh hưởng về văn hóa, quân sự và tôn giáo. Bạn sử dụng các thành viên gia đình có giá trị dựa trên ba viên xúc xắc chung của cả bàn để lấy thẻ phát triển và mở rộng lãnh địa. Điểm kịch tính nhất là luật trừng phạt của Giáo hội cuối mỗi giai đoạn: nếu không đủ điểm đức tin, gia tộc của bạn sẽ gánh chịu những hình phạt rất nặng nề.",
     image: "assets/images/271/271.webp",
-    banner: "assets/images/271/271b.webp"
+    banner: "assets/images/271/271b.webp",
+    videos: ["HTlVLKb9C0E"]
   },
   {
     id: "grand-austria-hotel",
@@ -5168,9 +5900,10 @@ const GAMES = [
     collections: [],
     designer: "Virginio Gigli, Simone Luciani",
     publisher: null,
-    intro: "",
+    intro: "Người chơi hóa thân thành những chủ khách sạn tại thủ đô Vienna hào hoa đầu thế kỷ 20, tìm cách phục vụ các vị khách khó tính. Bạn chọn xúc xắc trên bàn chung để chuẩn bị bánh ngọt, cà phê, dọn phòng và mời khách vào nghỉ nhằm kích hoạt các chuỗi phần thưởng. Điểm thỏa mãn nhất là khi tạo ra được một chuỗi kết hợp liên hoàn, giúp bạn phục vụ xong một vị khách và lập tức nhận thêm hàng loạt lợi ích miễn phí khác.",
     image: "assets/images/272/272.webp",
-    banner: "assets/images/272/272b.webp"
+    banner: "assets/images/272/272b.webp",
+    videos: ["9hX-AawCcfY"]
   },
   {
     id: "the-voyages-of-marco-polo",
@@ -5187,9 +5920,10 @@ const GAMES = [
     collections: [],
     designer: "Simone Luciani, Daniele Tascini",
     publisher: null,
-    intro: "",
+    intro: "Game tái hiện hành trình khám phá con đường tơ lụa huyền thoại của nhà thám hiểm Marco Polo từ Venice đến phương Đông. Mỗi vòng, bạn đổ bộ xúc xắc cá nhân và đặt chúng vào các ô hành động để buôn bán, hoàn thành hợp đồng và mở rộng trạm giao thương trên bản đồ. Điểm thú vị nhất là mỗi nhân vật sở hữu một năng lực \"phá luật\" cực mạnh, tạo nên phong cách chơi hoàn toàn khác biệt giữa các người chơi.",
     image: "assets/images/273/273.webp",
-    banner: "assets/images/273/273b.webp"
+    banner: "assets/images/273/273b.webp",
+    videos: ["euiDyQA0saY"]
   },
   {
     id: "el-grande",
@@ -5206,9 +5940,10 @@ const GAMES = [
     collections: [],
     designer: "Wolfgang Kramer, Richard Ulrich",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi đưa bạn đến Tây Ban Nha thời trung cổ, nơi các đại quý tộc tranh giành quyền kiểm soát các vùng lãnh thổ trên khắp vương quốc. Bạn đấu giá bằng thẻ bài để giành quyền đi trước, sau đó điều động các hiệp sĩ của mình vào các vùng đất hoặc thả bí mật vào tòa tháp trung tâm. Điểm hồi hộp nhất là khoảnh khắc nhấc tòa tháp lên trong vòng tính điểm, khi tất cả hiệp sĩ bên trong đổ ào xuống và đảo ngược cục diện bàn cờ.",
     image: "assets/images/274/274.webp",
-    banner: "assets/images/274/274b.webp"
+    banner: "assets/images/274/274b.webp",
+    videos: ["alPlesO0XII"]
   },
   {
     id: "tigris-euphrates",
@@ -5225,9 +5960,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Reiner Knizia",
     publisher: null,
-    intro: "",
+    intro: "Lấy bối cảnh vùng Lưỡng Hà cổ đại, người chơi đóng vai các triều đại phát triển nền văn minh giữa hai con sông lớn. Bạn đặt các mảnh ghép đền thờ, chợ búa, nông trại và điều động bốn vị thủ lĩnh để mở rộng vương quốc. Điểm đặc sắc nhất là cơ chế tính điểm theo màu yếu nhất của bạn, buộc người chơi phải phát triển cân bằng cả bốn lĩnh vực thay vì chỉ dồn sức vào một thế mạnh duy nhất.",
     image: "assets/images/275/275.webp",
-    banner: "assets/images/275/275b.webp"
+    banner: "assets/images/275/275b.webp",
+    videos: ["fDArj1fVMYk"]
   },
   {
     id: "caylus",
@@ -5244,9 +5980,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "William Attia",
     publisher: null,
-    intro: "",
+    intro: "Game xoay quanh việc xây dựng một tòa lâu đài kiên cố cho vua Philip IV tại thị trấn Caylus nước Pháp. Người chơi đặt công nhân dọc theo con đường dẫn từ lâu đài ra ngoài để thu thập tài nguyên, xây thêm công trình mới và đóng góp vào việc dựng thành. Điểm gay cấn nhất là nhân vật quan giám thị trên đường: người chơi có thể hối lộ để đẩy ông ta lùi lại, khiến công nhân của đối thủ đứng phía sau bị vô hiệu hóa hoàn toàn.",
     image: "assets/images/276/276.webp",
-    banner: "assets/images/276/276b.webp"
+    banner: "assets/images/276/276b.webp",
+    videos: ["e1STxGPx1sk"]
   },
   {
     id: "mombasa",
@@ -5263,7 +6000,7 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Alexander Pfister",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi lấy bối cảnh thời kỳ các công ty thương mại châu Âu mở rộng mạng lưới khai thác trên khắp lục địa châu Phi. Bạn lập kế hoạch đánh bài đồng thời để mở rộng trạm giao thương, tích lũy cổ phần của bốn công ty lớn và nâng cấp sổ sách kế toán. Điểm cuốn hút nhất là cơ chế tách bài bỏ thành nhiều chồng: thứ tự thu hồi bài ở các lượt sau đòi hỏi người chơi phải tính toán trước nhiều bước đi.",
     image: "assets/images/277/277.webp",
     banner: "assets/images/277/277b.webp"
   },
@@ -5282,9 +6019,10 @@ const GAMES = [
     collections: [],
     designer: "Jamey Stegmaier",
     publisher: null,
-    intro: "",
+    intro: "Game đưa bạn dẫn dắt một nền văn minh từ thuở hồng hoang cho đến kỷ nguyên chinh phục vũ trụ. Người chơi tiến bước trên bốn đường phát triển gồm khoa học, công nghệ, khám phá và quân sự để nhận tài nguyên và xây dựng thủ đô cá nhân. Điểm vui nhất là cảm giác kết hợp các thẻ bài di sản và công trình độc đáo, giúp nền văn minh của mỗi người phát triển theo một hướng không ai giống ai.",
     image: "assets/images/278/278.webp",
-    banner: "assets/images/278/278b.webp"
+    banner: "assets/images/278/278b.webp",
+    videos: ["j92sSjLj7yE"]
   },
   {
     id: "terraforming-mars-ares-expedition",
@@ -5301,9 +6039,10 @@ const GAMES = [
     collections: [],
     designer: "Sydney Engstrom, Nick Little, Jacob Fryxelius",
     publisher: null,
-    intro: "",
+    intro: "Đây là phiên bản thẻ bài tinh gọn của hành trình cải tạo sao Hỏa thành hành tinh có thể sinh sống được. Người chơi bí mật chọn một trong năm giai đoạn hành động mỗi lượt để xây dựng dự án, tăng nhiệt độ, tạo oxy và phủ xanh bề mặt hành tinh. Điểm lôi cuốn nhất là nhịp chơi nhanh và liền mạch khi mọi người cùng hành động đồng thời, giúp bạn xây dựng cỗ máy sản xuất tài nguyên khổng lồ mà không phải chờ đợi lâu.",
     image: "assets/images/279/279.webp",
-    banner: "assets/images/279/279b.webp"
+    banner: "assets/images/279/279b.webp",
+    videos: ["QRB393AEmAk"]
   },
   {
     id: "race-for-the-galaxy",
@@ -5320,9 +6059,10 @@ const GAMES = [
     collections: [],
     designer: "Thomas Lehmann",
     publisher: null,
-    intro: "",
+    intro: "Game đưa người chơi vào cuộc đua xây dựng đế chế thiên hà thông qua việc xâm chiếm các hành tinh và phát triển công nghệ ngoài hành tinh. Bạn sử dụng chính các lá bài trên tay làm tiền tệ để trả chi phí xây dựng những lá bài khác vào khu vực của mình. Điểm hấp dẫn nhất là chiều sâu chiến thuật gói gọn trong những ván đấu chỉ kéo dài 30 phút, nơi mỗi quyết định giữ hay bỏ bài đều ảnh hưởng trực tiếp đến tốc độ bứt phá.",
     image: "assets/images/280/280.webp",
-    banner: "assets/images/280/280b.webp"
+    banner: "assets/images/280/280b.webp",
+    videos: ["YoZSPFMHaIY"]
   },
   {
     id: "roll-for-the-galaxy",
@@ -5339,9 +6079,10 @@ const GAMES = [
     collections: [],
     designer: "Wei-Hwa Huang, Thomas Lehmann",
     publisher: null,
-    intro: "",
+    intro: "Mang chủ đề khám phá và phát triển đế chế không gian tương tự phiên bản thẻ bài, nhưng lần này toàn bộ hành động của bạn được vận hành bằng xúc xắc. Người chơi đổ hàng chục viên xúc xắc nhiều màu sắc sau tấm bình phong và phân bổ chúng vào các giai đoạn khai phá, định cư hay giao thương. Điểm phấn khích nhất là cảm giác nắm trong tay cả vốc xúc xắc đại diện cho lực lượng lao động và xoay xở để tận dụng tối đa mọi mặt xúc xắc đổ ra.",
     image: "assets/images/281/281.webp",
-    banner: "assets/images/281/281b.webp"
+    banner: "assets/images/281/281b.webp",
+    videos: ["AJTB9rkQqi0"]
   },
   {
     id: "res-arcana",
@@ -5358,9 +6099,10 @@ const GAMES = [
     collections: [],
     designer: "Thomas Lehmann",
     publisher: null,
-    intro: "",
+    intro: "Trong thế giới giả tưởng đầy ma thuật, bạn vào vai một pháp sư tìm cách chế tạo những cổ vật quyền năng để giành lấy quyền tối cao. Chỉ với một bộ bài vỏn vẹn 8 lá cố định suốt cả ván, bạn kết hợp các nguyên tố tinh hoa để kích hoạt năng lực, thu phục rồng và chiếm giữ các địa điểm linh thiêng. Điểm tinh tế nhất là việc phải vắt kiệt từng giọt tài nguyên từ bộ bài siêu nhỏ của mình để tạo ra cỗ máy ghi điểm nhanh hơn đối thủ.",
     image: "assets/images/282/282.webp",
-    banner: "assets/images/282/282b.webp"
+    banner: "assets/images/282/282b.webp",
+    videos: ["3E4t4rJjlwE"]
   },
   {
     id: "san-juan",
@@ -5377,9 +6119,10 @@ const GAMES = [
     collections: [],
     designer: "Andreas Seyfarth",
     publisher: null,
-    intro: "",
+    intro: "Lấy cảm hứng từ trò chơi Puerto Rico, game đưa bạn vào cuộc cạnh tranh xây dựng thành phố thịnh vượng bậc nhất tại vùng Caribe bằng thẻ bài. Người chơi lần lượt chọn các vai trò như thợ xây, nhà sản xuất hay thương nhân để dựng công trình, tạo hàng hóa và bán kiếm thêm bài trên tay. Điểm cuốn hút nhất là sự đơn giản, gọn nhẹ nhưng vẫn giữ nguyên tinh thần tính toán nhịp độ và tận dụng lượt chọn vai trò của đối thủ.",
     image: "assets/images/283/283.webp",
-    banner: "assets/images/283/283b.webp"
+    banner: "assets/images/283/283b.webp",
+    videos: ["Sit-73aYBaw"]
   },
   {
     id: "twilight-struggle",
@@ -5396,9 +6139,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Ananda Gupta, Jason Matthews",
     publisher: null,
-    intro: "",
+    intro: "Game tái hiện trọn vẹn cuộc đối đầu căng thẳng suốt 45 năm của Chiến tranh Lạnh giữa hai siêu cường Mỹ và Liên Xô. Hai người chơi đánh các lá bài sự kiện lịch sử để gia tăng tầm ảnh hưởng, đảo chính và tranh giành quyền kiểm soát các khu vực trên bản đồ thế giới. Điểm nghẹt thở nhất là bạn buộc phải đánh cả những lá bài sự kiện có lợi cho đối thủ trên tay mình, biến mỗi lượt đi thành một màn cân não tìm cách giảm thiểu thiệt hại.",
     image: "assets/images/284/284.webp",
-    banner: "assets/images/284/284b.webp"
+    banner: "assets/images/284/284b.webp",
+    videos: ["en-lhkX4HZE"]
   },
   {
     id: "war-of-the-ring",
@@ -5415,9 +6159,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Roberto Di Meglio, Marco Maggi, Francesco Nepitello",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi tái hiện sử thi Chúa tể những chiếc nhẫn với cuộc chiến giữa liên minh các dân tộc tự do và thế lực bóng tối của Sauron. Một bên điều động đại quân chinh phạt các thành trì, trong khi bên còn lại âm thầm dẫn dắt nhóm hộ nhẫn tiến về núi Doom. Điểm tuyệt vời nhất là sự đối đầu bất đối xứng đầy cảm xúc, nơi diễn biến trên bàn cờ hòa quyện chặt chẽ với cốt truyện kinh điển.",
     image: "assets/images/285/285.webp",
-    banner: "assets/images/285/285b.webp"
+    banner: "assets/images/285/285b.webp",
+    videos: ["fi2v3jadtmE"]
   },
   {
     id: "dune",
@@ -5434,9 +6179,10 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Bill Eberle, Jack Kittredge, Peter Olotka",
     publisher: null,
-    intro: "",
+    intro: "Lấy bối cảnh hành tinh sa mạc Arrakis khắc nghiệt, người chơi điều khiển một trong sáu phe phái tranh giành quyền kiểm soát nguồn hương dược quý giá. Bạn triển khai quân đội, đấu giá vũ khí bí mật, lập liên minh và điều khiển lực lượng trên bản đồ xoay theo cơn bão cát. Điểm kịch tính nhất là những màn thương lượng, liên minh công khai và những cú phản bội bất ngờ vào phút chót giữa các phe phái.",
     image: "assets/images/286/286.webp",
-    banner: "assets/images/286/286b.webp"
+    banner: "assets/images/286/286b.webp",
+    videos: ["USox2C-QnQY"]
   },
   {
     id: "rising-sun",
@@ -5453,9 +6199,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Eric M. Lang",
     publisher: null,
-    intro: "",
+    intro: "Game đưa người chơi vào thời kỳ phong kiến Nhật Bản huyền bí, nơi các gia tộc tranh giành quyền lực với sự trợ giúp của các vị thần và yêu quái. Bạn thực hiện các mệnh lệnh chính trị, thiết lập liên minh và đưa quân đội vào những trận chiến phân định bằng việc đặt cược tiền xu bí mật. Điểm độc đáo nhất là cơ chế đấu trí trong giao tranh: bạn không chỉ cố gắng thắng trận mà còn có thể cố tình thua để nhận tiền bồi thường hoặc thực hiện nghi lễ mổ bụng danh dự lấy điểm.",
     image: "assets/images/287/287.webp",
-    banner: "assets/images/287/287b.webp"
+    banner: "assets/images/287/287b.webp",
+    videos: ["5eILiDvuagw"]
   },
   {
     id: "ankh-gods-of-egypt",
@@ -5472,9 +6219,10 @@ const GAMES = [
     collections: [],
     designer: "Eric M. Lang",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi lấy bối cảnh Ai Cập cổ đại đang dần chuyển sang kỷ nguyên độc thần, buộc các vị thần phải chiến đấu để không bị rơi vào quên lãng. Người chơi điều khiển vị thần và đoàn tùy tùng xây dựng kim tự tháp, đền thờ và tranh giành sự sùng bái của các vùng đất. Điểm táo bạo nhất là sự kiện hợp nhất ở cuối game: hai vị thần đứng cuối bảng sẽ sáp nhập thành một thực thể duy nhất để cùng nhau lật ngược thế cờ.",
     image: "assets/images/288/288.webp",
-    banner: "assets/images/288/288b.webp"
+    banner: "assets/images/288/288b.webp",
+    videos: ["eZXWCgLSE5s"]
   },
   {
     id: "inis",
@@ -5491,9 +6239,10 @@ const GAMES = [
     collections: [],
     designer: "Christian Martinez",
     publisher: null,
-    intro: "",
+    intro: "Lấy cảm hứng từ thần thoại Celtic, người chơi đóng vai các thủ lĩnh bộ tộc tìm cách trở thành Đại vương của vùng đất mới. Bạn sử dụng một bộ bài hành động chung được chia lại mỗi vòng để khám phá lãnh thổ, xây dựng thánh địa và điều động quân đội. Điểm tinh tế nhất là ba điều kiện chiến thắng rõ ràng nhưng đầy giằng co, khiến mọi nước đi đều là cuộc đấu trí ngăn chặn đối thủ đạt đủ điều kiện trước khi vòng đấu khép lại.",
     image: "assets/images/289/289.webp",
-    banner: "assets/images/289/289b.webp"
+    banner: "assets/images/289/289b.webp",
+    videos: ["cmNPUnOeJDc"]
   },
   {
     id: "star-wars-imperial-assault",
@@ -5510,9 +6259,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Justin Kemppainen, Corey Konieczka, Jonathan Ying",
     publisher: null,
-    intro: "",
+    intro: "Game đưa bạn vào vũ trụ Chiến tranh giữa các vì sao ngay sau sự kiện ngôi sao chết đầu tiên bị phá hủy. Một người chơi điều khiển toàn bộ lực lượng Đế chế hùng mạnh, trong khi những người còn lại nhập vai nhóm anh hùng Quân nổi dậy thực hiện các nhiệm vụ chiến dịch. Điểm lôi cuốn nhất là cảm giác nhập vai hành động kịch tính kết hợp với cốt truyện phân nhánh, nơi kết quả mỗi màn chơi quyết định diễn biến của màn tiếp theo.",
     image: "assets/images/290/290.webp",
-    banner: "assets/images/290/290b.webp"
+    banner: "assets/images/290/290b.webp",
+    videos: ["sOhIGNqpoM0"]
   },
   {
     id: "lords-of-hellas",
@@ -5529,7 +6279,7 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Adam Kwapiński",
     publisher: null,
-    intro: "",
+    intro: "Bối cảnh game là một Hy Lạp cổ đại giả tưởng kết hợp giữa thần thoại và công nghệ khoa học viễn tưởng kỳ bí. Bạn điều khiển một vị anh hùng nâng cấp chỉ số, đi săn quái vật, xây dựng tượng thần khổng lồ và điều binh khiển tướng chiếm đóng lãnh thổ. Điểm hấp dẫn nhất là nhiều con đường chiến thắng song song: bạn có thể thắng bằng sức mạnh quân sự, kiểm soát đền thờ hoặc hạ gục đủ số lượng quái vật trên bản đồ.",
     image: "assets/images/291/291.webp",
     banner: "assets/images/291/291b.webp"
   },
@@ -5548,9 +6298,10 @@ const GAMES = [
     collections: [],
     designer: "Maxime Tardif",
     publisher: null,
-    intro: "",
+    intro: "Game tôn vinh hệ sinh thái tự nhiên đa dạng của Trái Đất, nơi mỗi người chơi tự tay kiến tạo một hòn đảo sinh thái trù phú. Bạn trồng các loài thực vật, phát triển địa hình và kích hoạt hàng loạt hiệu ứng chuỗi trên lưới 16 lá bài của mình mỗi khi bất kỳ ai chọn hành động. Điểm thư giãn và vui nhất là cảm giác \"bội thu\" tài nguyên liên tục, vì ngay cả trong lượt của đối thủ thì hệ sinh thái của bạn vẫn hoạt động hết công suất.",
     image: "assets/images/292/292.webp",
-    banner: "assets/images/292/292b.webp"
+    banner: "assets/images/292/292b.webp",
+    videos: ["FeVE7KeHMnw"]
   },
   {
     id: "hansa-teutonica",
@@ -5567,9 +6318,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Andreas Steding",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi mô phỏng mạng lưới giao thương của liên minh các thương nhân tại nước Đức thời trung cổ. Người chơi đặt các thương nhân của mình dọc theo các tuyến đường nối liền các thành phố để thiết lập trạm buôn bán và nâng cấp khả năng hành động. Điểm đặc sắc nhất là sự tương tác trực diện đầy khôn khéo: bạn có thể đẩy quân của đối thủ ra khỏi đường để chiếm chỗ, nhưng điều đó lại vô tình tặng thêm quân miễn phí cho họ.",
     image: "assets/images/293/293.webp",
-    banner: "assets/images/293/293b.webp"
+    banner: "assets/images/293/293b.webp",
+    videos: ["C9IrkCv51z4"]
   },
   {
     id: "carnegie",
@@ -5586,9 +6338,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Xavier Georges",
     publisher: null,
-    intro: "",
+    intro: "Lấy cảm hứng từ cuộc đời nhà công nghiệp và từ thiện nổi tiếng Andrew Carnegie, game đưa bạn vào hành trình xây dựng đế chế kinh doanh tại Mỹ. Người chơi điều động nhân viên qua các phòng ban trong công ty, mở rộng tuyến đường sắt, phát triển bất động sản và quyên góp từ thiện. Điểm cuốn hút nhất là cơ chế chọn hành động tập trung: bạn phải khéo léo luân chuyển nhân viên giữa các phòng ban để luôn sẵn sàng nhân lực khi đối thủ kích hoạt hành động mình cần.",
     image: "assets/images/294/294.webp",
-    banner: "assets/images/294/294b.webp"
+    banner: "assets/images/294/294b.webp",
+    videos: ["kV0JMoi_fYM"]
   },
   {
     id: "beyond-the-sun",
@@ -5605,9 +6358,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Dennis K. Chan",
     publisher: null,
-    intro: "",
+    intro: "Game đưa nhân loại bước vào kỷ nguyên chinh phục không gian sâu thẳm sau khi tài nguyên trên Trái Đất đã cạn kiệt. Người chơi cùng nhau mở khóa một cây công nghệ chung khổng lồ, sản xuất tài nguyên và đưa phi thuyền đi thuộc địa hóa các hệ sao mới. Điểm thú vị nhất là cây công nghệ biến đổi linh hoạt qua từng ván, khiến chiến thuật phát triển khoa học và chạy đua thuộc địa luôn mới mẻ.",
     image: "assets/images/295/295.webp",
-    banner: "assets/images/295/295b.webp"
+    banner: "assets/images/295/295b.webp",
+    videos: ["g260CdlkGEk"]
   },
   {
     id: "ra",
@@ -5624,7 +6378,7 @@ const GAMES = [
     collections: [],
     designer: "Reiner Knizia",
     publisher: null,
-    intro: "",
+    intro: "Lấy bối cảnh Ai Cập cổ đại dưới ánh mặt trời của thần Ra, trò chơi xoay quanh việc thu thập các biểu tượng văn hóa, đền đài và các triều đại Pharaoh. Người chơi rút ngẫu nhiên các mảnh ghép từ túi vải để làm đầy dãy đấu giá, rồi dùng các đồng xu mặt trời có giá trị cố định để đấu thầu. Điểm hồi hộp nhất là sự giằng co tâm lý: bạn phải quyết định xem nên dùng đồng xu giá trị cao ngay bây giờ hay chờ đợi một lô hàng ngon hơn trước khi vòng đấu bất ngờ kết thúc.",
     image: "assets/images/296/296.webp",
     banner: "assets/images/296/296b.webp"
   },
@@ -5643,9 +6397,10 @@ const GAMES = [
     collections: [],
     designer: "Reiner Knizia",
     publisher: null,
-    intro: "",
+    intro: "Game biến người chơi thành những chủ phòng tranh sành sỏi cạnh tranh mua đi bán lại các tác phẩm nghệ thuật đương đại. Bạn tổ chức đấu giá các bức tranh của năm họa sĩ bằng nhiều hình thức khác nhau như đấu giá kín, đấu giá một vòng hay mua đứt giá cố định. Điểm vui và sôi nổi nhất là giá trị của mỗi họa sĩ hoàn toàn do chính người chơi tự thổi phồng lên thông qua số lượng tranh được bán ra trong từng mùa.",
     image: "assets/images/297/297.webp",
-    banner: "assets/images/297/297b.webp"
+    banner: "assets/images/297/297b.webp",
+    videos: ["uI7tcYLqt6Y"]
   },
   {
     id: "maracaibo",
@@ -5662,9 +6417,10 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Alexander Pfister",
     publisher: null,
-    intro: "",
+    intro: "Trò chơi đưa bạn giong buồm khám phá vùng biển Caribe đầy biến động vào thế kỷ 17, nơi các cường quốc châu Âu đang tranh giành thuộc địa. Bạn điều khiển con tàu đi vòng quanh bản đồ để giao hàng, làm nhiệm vụ, nâng cấp tàu và gia tăng tầm ảnh hưởng với các quốc gia. Điểm hấp dẫn nhất là nhịp độ di chuyển do chính người chơi kiểm soát: đi chậm thì làm được nhiều việc, nhưng đi nhanh lại ép đối thủ phải kết thúc vòng đấu sớm hơn dự tính.",
     image: "assets/images/298/298.webp",
-    banner: "assets/images/298/298b.webp"
+    banner: "assets/images/298/298b.webp",
+    videos: ["w2GvHt_aFY0"]
   },
   {
     id: "nucleum",
@@ -5681,7 +6437,7 @@ const GAMES = [
     collections: ["dong-nao"],
     designer: "Dávid Turczi, Richard Amann, Viktor Péter",
     publisher: null,
-    intro: "",
+    intro: "Ở một nước Đức thế kỷ 19 tưởng tượng, người ta tìm ra nucleum, loại khoáng chất giúp chạy nhà máy điện. Người chơi xây đường ray nối các thành phố, mở mỏ và dựng nhà máy để cấp điện cho cả vùng. Cái hay là mỗi mảnh hành động sau khi dùng sẽ được đặt xuống bản đồ làm đường ray, nên chọn hành động nào cũng là đang quyết định mạng lưới của mình mở rộng ra sao.",
     image: "assets/images/299/299.webp",
     banner: "assets/images/299/299b.webp"
   },
@@ -5700,7 +6456,7 @@ const GAMES = [
     collections: ["dong-nguoi", "dong-nao"],
     designer: "Chad Jensen",
     publisher: null,
-    intro: "",
+    intro: "Kỷ băng hà sắp tràn xuống, mỗi người chơi là một lớp động vật như thú, chim, bò sát hay côn trùng tranh nhau sinh tồn. Bạn đặt quân hành động để thích nghi với thức ăn, sinh sôi, di cư sang vùng đất mới và đẩy loài khác ra khỏi đó. Khí hậu và địa hình đổi liên tục theo từng lượt, nên loài đang dẫn đầu có thể bị đẩy tới bờ tuyệt chủng chỉ sau một vòng.",
     image: "assets/images/300/300.webp",
     banner: "assets/images/300/300b.webp"
   }

@@ -109,6 +109,13 @@ const PANEL_CONTENT = {
         .filter((section) => game.rules[section.key])
         .map((section) => `<h3>${section.title}</h3>${renderText(game.rules[section.key], section.ordered)}`)
         .join("");
+      // Luật đầy đủ nhập từ rulebooks/*.md: các mục tự đặt tên, nội dung đã là HTML
+      if (Array.isArray(game.rules.sections)) {
+        html += game.rules.sections.map((section) => `<h3>${section.title}</h3>${section.html}`).join("");
+      }
+    }
+    if (game.rulebook) {
+      html += `<p class="rulebook-link"><a class="lux-btn lux-btn-gold" href="${game.rulebook}" target="_blank" rel="noopener">📖 Xem sách luật gốc</a></p>`;
     }
     return html || emptyNote("📜 Luật chơi đang được cập nhật.");
   },
@@ -123,7 +130,9 @@ const PANEL_CONTENT = {
 
   "thanh-phan": (game) => {
     if (!game.rules || !game.rules.components) return emptyNote("🧩 Thành phần trong hộp đang được cập nhật.");
-    return renderText(game.rules.components);
+    const components = game.rules.components;
+    // Chuỗi bắt đầu bằng thẻ HTML là nội dung đã chuyển sẵn từ rulebooks/*.md
+    return typeof components === "string" && components.startsWith("<") ? components : renderText(components);
   },
 
   "tuong-tu": (game) => {

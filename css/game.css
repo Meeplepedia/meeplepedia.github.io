@@ -319,6 +319,10 @@
 .panel-body ul,
 .panel-body ol { margin: 0 0 10px; padding-left: 22px; }
 
+/* Nút "Xem sách luật gốc" cuối mục Luật chơi */
+.panel-body .rulebook-link { margin-top: 18px; }
+.panel-body .rulebook-link .lux-btn { padding: 11px 20px; }
+
 .stat-table { width: 100%; border-collapse: collapse; }
 
 .stat-table tbody {
