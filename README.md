@@ -19,22 +19,32 @@ Mở `index.html` bằng trình duyệt, hoặc dùng extension **Live Server** 
 ## Cấu trúc
 
 ```
-index.html          trang chủ
-games.html          khám phá: bộ lọc + tìm kiếm
-game.html           chi tiết game (một khuôn cho mọi game, game.html?id=<id>)
-about.html          giới thiệu + ghi nguồn
-css/style.css       màu, chữ, header, footer, thẻ game dùng chung + trang chủ
-css/pages.css       trang Khám phá, Giới thiệu
-css/game.css        trang chi tiết
-js/games.js         dữ liệu 300 game
-js/main.js          hàm dùng chung: định dạng số liệu, thẻ game, header, menu
-js/home.js          trang chủ
-js/explore.js       bộ lọc, tìm kiếm trang Khám phá
-js/game.js          trang chi tiết
-assets/images/<stt>/<stt>.webp    ảnh bìa 600×800
-assets/images/<stt>/<stt>b.webp   ảnh nền 1600×1000
-rulebooks/          luật tóm tắt mỗi thành viên viết
-docs/               file Excel danh sách game, slide báo cáo
+.
+├── index.html          trang chủ
+├── games.html          khám phá: bộ lọc + tìm kiếm
+├── game.html           chi tiết game (một khuôn cho mọi game,
+│                       game.html?id=<id>)
+├── about.html          giới thiệu + ghi nguồn
+├── css/
+│   ├── style.css       màu, chữ, header, footer, thẻ game dùng chung
+│   ├── home.css        trang chủ
+│   ├── pages.css       trang Khám phá, Giới thiệu
+│   └── game.css        trang chi tiết
+├── js/
+│   ├── games.js        dữ liệu 300 game
+│   ├── main.js         hàm dùng chung: định dạng số liệu,
+│   │                   thẻ game, header, menu
+│   ├── home.js         trang chủ
+│   ├── explore.js      bộ lọc, tìm kiếm trang Khám phá
+│   └── game.js         trang chi tiết
+├── assets/
+│   ├── meeple.svg      biểu tượng
+│   └── images/<stt>/   ảnh từng game, 2 loại:
+│       ├── <stt>.webp  ảnh bìa 600×800
+│       └── <stt>b.webp ảnh nền 1600×1000
+├── noi-dung/           nội dung game mỗi thành viên viết
+├── rulebooks/          luật tóm tắt mỗi thành viên viết
+└── docs/               file Excel danh sách game, slide báo cáo
 ```
 
 `stt` là số thứ tự game trong `docs/boardgame.xlsx`; không đổi STT vì ảnh gắn theo STT.
