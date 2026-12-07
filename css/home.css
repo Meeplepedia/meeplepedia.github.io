@@ -612,15 +612,35 @@
   font-size: clamp(1.55rem, 2.6vw, 2rem);
 }
 
-.home-col-count {
-  margin: 0 0 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
+.home-bento .lux-collection::before {
+  background: linear-gradient(
+    0deg,
+    rgba(7, 11, 19, 0.96) 0%,
+    rgba(10, 15, 26, 0.86) 38%,
+    rgba(10, 15, 26, 0.48) 72%,
+    rgba(10, 15, 26, 0.22) 100%
+  );
 }
 
-.home-col-samples {
+.home-bento .lux-collection:not(:first-child)::before {
+  background: linear-gradient(
+    0deg,
+    rgba(7, 11, 19, 0.96) 0%,
+    rgba(10, 15, 26, 0.88) 48%,
+    rgba(10, 15, 26, 0.58) 82%,
+    rgba(10, 15, 26, 0.34) 100%
+  );
+}
+
+.home-bento .lux-collection-text {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.home-bento .lux-collection-text p {
+  color: rgba(236, 230, 218, 0.9);
+}
+
+.home-bento .lux-collection-text p.home-col-samples {
   margin: 12px 0 0;
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.16);

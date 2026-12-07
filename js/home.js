@@ -335,17 +335,22 @@ function setupMatcher() {
 }
 
 function renderLuxCollections() {
+  const usedBanners = new Set();
   document.getElementById("lux-collections").innerHTML = COLLECTIONS.map((collection) => {
     const games = GAMES
       .filter((game) => game.collections.includes(collection.id))
       .sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    const cover = games.find((game) => game.banner);
+    const uniqueBanners = games.filter((game) => game.banner && !usedBanners.has(game.banner));
+    const candidates = uniqueBanners.length > 0 ? uniqueBanners : games.filter((game) => game.banner);
+    const cover = candidates.length > 0
+      ? candidates[Math.floor(Math.random() * candidates.length)]
+      : null;
+    if (cover) usedBanners.add(cover.banner);
     const samples = games.slice(0, 3).map((game) => escapeHtml(game.nameVi || game.name)).join(" · ");
     return `
       <a class="lux-collection" href="games.html?col=${encodeURIComponent(collection.id)}">
         ${cover ? `<img src="${escapeHtml(cover.banner)}" alt="" loading="lazy">` : ""}
         <div class="lux-collection-text">
-          <p class="home-col-count">${games.length} game</p>
           <h3>${escapeHtml(collection.title)}</h3>
           <p>${escapeHtml(collection.desc)}</p>
           ${samples ? `<p class="home-col-samples">${samples}</p>` : ""}
