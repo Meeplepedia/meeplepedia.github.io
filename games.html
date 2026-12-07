@@ -139,14 +139,16 @@
         <div class="lux-footer-brand">
           <p class="lux-footer-logo"><img src="assets/meeple.svg" alt="" width="36" height="36"><span class="metal-text">MeeplePedia</span></p>
           <p>Wiki board game tiếng Việt: tra thông tin, đọc luật và tìm game hợp với buổi chơi của bạn.</p>
+          <p class="lux-footer-stats"><strong data-stat="games">300</strong> board game · <strong data-stat="rules">30</strong> bộ luật tiếng Việt</p>
         </div>
-        <nav aria-labelledby="ft-nav">
-          <h2 id="ft-nav">Trang</h2>
+        <nav aria-labelledby="ft-explore">
+          <h2 id="ft-explore">Khám phá</h2>
           <ul>
-            <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="games.html">Khám phá</a></li>
-            <li><a href="games.html?saved=1">Tủ game</a></li>
-            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="games.html">Tất cả board game</a></li>
+            <li><a href="games.html?saved=1">Tủ game của tôi</a></li>
+            <li><a href="games.html?col=nguoi-moi">Dành cho người mới</a></li>
+            <li><a href="games.html?col=dong-nguoi">Chơi đông người</a></li>
+            <li><a href="games.html?col=dong-nao">Đấu trí</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="ft-cat">
@@ -160,25 +162,19 @@
             <li><a href="games.html?cat=suy-luan">Suy luận</a></li>
           </ul>
         </nav>
-        <nav aria-labelledby="ft-col">
-          <h2 id="ft-col">Bộ sưu tập</h2>
-          <ul>
-            <li><a href="games.html?col=nguoi-moi">Dành cho người mới</a></li>
-            <li><a href="games.html?col=dong-nguoi">Chơi đông người</a></li>
-            <li><a href="games.html?col=dong-nao">Đấu trí</a></li>
-          </ul>
-        </nav>
         <nav aria-labelledby="ft-about">
           <h2 id="ft-about">Dự án</h2>
           <ul>
+            <li><a href="about.html">Về MeeplePedia</a></li>
             <li><a href="about.html#team-title">Nhóm thực hiện</a></li>
             <li><a href="about.html#source-title">Nguồn tham khảo</a></li>
-            <li><a href="https://boardgamegeek.com/" target="_blank" rel="noopener">BoardGameGeek</a></li>
+            <li><a href="https://github.com/Tran-Le-Thien-Bao/IE104---BOARDGAME-INTERACT-WIKI" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a></li>
+            <li><a href="https://boardgamegeek.com/" target="_blank" rel="noopener">BoardGameGeek ↗</a></li>
           </ul>
         </nav>
       </div>
       <div class="lux-footer-bottom">
-        <p>© 2026 MeeplePedia · Đồ án môn IE104 – Internet và công nghệ web</p>
+        <p>© <span id="year">2026</span> MeeplePedia · Đồ án môn IE104 – Internet và công nghệ web</p>
         <p>Tên game và hình ảnh thuộc bản quyền của tác giả và nhà phát hành.</p>
       </div>
     </div>

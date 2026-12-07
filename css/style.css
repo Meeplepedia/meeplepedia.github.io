@@ -720,8 +720,8 @@ img { display: block; max-width: 100%; }
 
 .lux-footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 0.8fr 1.3fr 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: 1.6fr 1.1fr 1.2fr 1fr;
+  gap: 36px;
 }
 
 .lux-footer p { margin: 0; }
@@ -737,6 +737,18 @@ img { display: block; max-width: 100%; }
 }
 
 .lux-footer-brand p { max-width: 300px; }
+
+.lux-footer-stats {
+  margin-top: 14px !important;
+  font-size: 0.8rem;
+  color: var(--mist);
+  font-variant-numeric: tabular-nums;
+}
+
+.lux-footer-stats strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
 
 .lux-footer h2 {
   margin: 8px 0 14px;
@@ -757,10 +769,19 @@ img { display: block; max-width: 100%; }
   column-gap: 16px;
 }
 
-.lux-footer a { text-decoration: none; }
+.lux-footer a {
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
 
 .lux-footer a:hover,
 .lux-footer a:focus-visible { color: var(--gold-light); }
+
+.lux-footer a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
 .lux-footer-bottom {
   display: flex;
@@ -801,6 +822,8 @@ img { display: block; max-width: 100%; }
 
 .to-top:hover { background: #1a2539; }
 
+.to-top:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
 /* Chừa chỗ để nút không che chữ cuối footer */
 .lux-footer { padding-bottom: 80px; }
 
@@ -809,7 +832,7 @@ img { display: block; max-width: 100%; }
 
 /* ===== Máy tính bảng ===== */
 @media (max-width: 1000px) {
-  .lux-footer-grid { grid-template-columns: 1fr 1fr; }
+  .lux-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lux-footer-brand { grid-column: 1 / -1; }
   .lux-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lux-categories { grid-template-columns: repeat(3, 1fr); }
@@ -819,6 +842,7 @@ img { display: block; max-width: 100%; }
 
 /* ===== Điện thoại ===== */
 @media (max-width: 720px) {
+  .lux-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .lux-footer-two { grid-template-columns: 1fr; }
 
   .lux-container { padding: 0 16px; }
@@ -873,7 +897,9 @@ img { display: block; max-width: 100%; }
   .lux-card .card-inner,
   .lux-card .cover,
   .lux-card-more,
-  .lux-collection img { transition: none; }
+  .lux-collection img,
+  .lux-footer a,
+  .to-top { transition: none; }
 }
 
 /* ===== Tủ game của tôi ===== */

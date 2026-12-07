@@ -9,6 +9,7 @@ out/
 __pycache__/
 *.pyc
 .venv/
+.venv*/
 venv/
 .vscode/
 .idea/
@@ -27,3 +28,10 @@ rulebooks/*.pdf
 
 # Ảnh gốc chờ xử lý (chỉ đẩy ảnh đã nén trong assets/images)
 anh-moi/
+
+# Tài liệu phân công và báo cáo giữa kỳ cũ (giữ cục bộ, không đẩy lên GitHub)
+docs/yeu-cau-tim-anh.md
+docs/giao-viec-final.md
+docs/kich-ban-thuyet-trinh.md
+docs/Nhóm19_Bao_Cao_Tien_Do.pptx
+
