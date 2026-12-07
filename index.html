@@ -58,7 +58,7 @@
   </header>
 
   <main>
-    <!-- Hero PA 1: ảnh nền đổi dần + tìm kiếm gợi ý trực tiếp + 3 số liệu + thanh chọn 4 slide -->
+    <!-- Hero PA 1: ảnh nền đổi dần + tìm kiếm gợi ý trực tiếp + thanh chọn 4 slide -->
     <section class="lux-hero home-hero" aria-labelledby="hero-title">
       <div class="lux-hero-slides" id="hero-slides" aria-hidden="true"></div>
       <div class="lux-container lux-hero-content">
@@ -71,7 +71,7 @@
           <div class="home-search-field">
             <form class="lux-search" action="games.html" role="search">
               <label class="visually-hidden" for="hero-search">Tìm board game</label>
-              <input id="hero-search" name="q" type="search" placeholder="Tìm tên game không dấu: nemesis, mat danh…" autocomplete="off">
+              <input id="hero-search" name="q" type="search" placeholder="Tìm game" autocomplete="off">
               <button type="submit" class="lux-btn lux-btn-gold">Tìm game</button>
             </form>
             <div class="home-dropdown" id="hero-dropdown" role="listbox" aria-label="Gợi ý tìm kiếm" hidden></div>
@@ -79,7 +79,17 @@
           <p class="home-search-hint">Gợi ý trực tiếp khi gõ (không cần dấu) · Mở thẳng trang luật chơi.</p>
         </div>
 
-        <ul class="lux-stats home-stats" id="hero-stats" aria-label="Số liệu"></ul>
+        <div class="hero-holo-stage">
+          <div class="hero-holo-card" id="hero-holo-card">
+            <span class="hero-holo-text">
+              <span>NHANH CHÓNG</span>
+              <span class="hero-holo-dot" aria-hidden="true">·</span>
+              <span>TRỰC QUAN</span>
+              <span class="hero-holo-dot" aria-hidden="true">·</span>
+              <span>CHUẨN XÁC</span>
+            </span>
+          </div>
+        </div>
       </div>
 
       <div class="lux-container home-hero-bar">
@@ -232,7 +242,6 @@
         <div class="lux-footer-brand">
           <p class="lux-footer-logo"><img src="assets/meeple.svg" alt="" width="36" height="36"><span class="metal-text">MeeplePedia</span></p>
           <p>Wiki board game tiếng Việt: tra thông tin, đọc luật và tìm game hợp với buổi chơi của bạn.</p>
-          <p class="lux-footer-stats"><strong data-stat="games">300</strong> board game · <strong data-stat="rules">30</strong> bộ luật tiếng Việt</p>
         </div>
         <nav aria-labelledby="ft-explore">
           <h2 id="ft-explore">Khám phá</h2>
@@ -261,7 +270,7 @@
             <li><a href="about.html">Về MeeplePedia</a></li>
             <li><a href="about.html#team-title">Nhóm thực hiện</a></li>
             <li><a href="about.html#source-title">Nguồn tham khảo</a></li>
-            <li><a href="https://github.com/Tran-Le-Thien-Bao/IE104---BOARDGAME-INTERACT-WIKI" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a></li>
+            <li><a href="https://github.com/Meeplepedia/meeplepedia.github.io" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a></li>
             <li><a href="https://boardgamegeek.com/" target="_blank" rel="noopener">BoardGameGeek ↗</a></li>
           </ul>
         </nav>

@@ -262,6 +262,7 @@
 .info-panel {
   grid-area: info;
   align-self: end;
+  scroll-margin-top: calc(var(--header-h) + 16px);
   padding: 20px 24px;
   background: color-mix(in srgb, var(--surface) 82%, transparent);
   border: 1px solid var(--border);
@@ -393,13 +394,35 @@
   border-radius: inherit;
 }
 
+.video-wrap {
+  margin-bottom: 14px;
+}
+
 .video-frame {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  margin-bottom: 12px;
-  border: 0;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
   border-radius: 12px;
+  background: var(--ink-2);
+}
+
+.video-fallback {
+  margin: 0;
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+.video-fallback a {
+  color: var(--gold-text);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-fallback a:hover {
+  border-bottom-color: currentColor;
 }
 
 .similar-tiles {
@@ -786,8 +809,8 @@ body { background: var(--bg); color: var(--text); }
 }
 
 .node[aria-pressed="true"] {
-  background: var(--metal);
-  color: var(--ink);
+  background: var(--metal-btn);
+  color: var(--on-metal);
 }
 
 .node-label {
@@ -805,8 +828,8 @@ body { background: var(--bg); color: var(--text); }
 .node-center .node-label {
   padding: 2px 12px;
   border-radius: 999px;
-  background: var(--metal);
-  color: var(--ink);
+  background: var(--metal-btn);
+  color: var(--on-metal);
 }
 
 /* ===== Footer ===== */
@@ -839,8 +862,8 @@ body { background: var(--bg); color: var(--text); }
 
 .shelf-btn[aria-pressed="true"] {
   border-color: transparent;
-  background: var(--metal);
-  color: var(--ink);
+  background: var(--metal-btn);
+  color: var(--on-metal);
 }
 
 /* Tiêu đề bảng: dải sáng vàng lướt qua chữ (cùng kiểu với tiêu đề các trang, keyframes ở style.css) */

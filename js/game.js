@@ -147,10 +147,16 @@ const PANEL_CONTENT = {
 
   "video": (game) => {
     if (!game.videos || game.videos.length === 0) return emptyNote("Video hướng dẫn đang được cập nhật.");
-    return game.videos.map((videoId) => `
-      <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}"
-              title="Video hướng dẫn ${escapeHtml(game.name)}" loading="lazy"
-              allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`).join("");
+    return game.videos.map((videoId) => {
+      const safeId = encodeURIComponent(videoId);
+      return `
+      <div class="video-wrap">
+        <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${safeId}"
+                title="Video hướng dẫn ${escapeHtml(game.name)}" loading="lazy"
+                allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <p class="video-fallback"><a href="https://www.youtube.com/watch?v=${safeId}" target="_blank" rel="noopener">Mở video trên YouTube ↗</a></p>
+      </div>`;
+    }).join("");
   },
 
   "tuong-tu": (game) => {
@@ -194,12 +200,17 @@ function renderPanel(game, panelId) {
 // Bấm nút đang mở thì đóng lại, về bảng thông số
 function openPanel(panelId) {
   currentPanel = currentPanel === panelId ? null : panelId;
-  document.getElementById("info-panel").innerHTML = currentPanel
+  const panelEl = document.getElementById("info-panel");
+  panelEl.innerHTML = currentPanel
     ? renderPanel(currentGame, currentPanel)
     : renderStats(currentGame);
   document.querySelectorAll(".node").forEach((node) => {
     node.setAttribute("aria-pressed", node.dataset.panel === currentPanel);
   });
+  if (currentPanel && window.matchMedia("(max-width: 900px)").matches) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panelEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }
 }
 
 // Nút lưu game vào "Tủ game của tôi" (hàm lưu nằm trong main.js)

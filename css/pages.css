@@ -1,6 +1,18 @@
 /* ===== Trang con: Khám phá (games.html) và Giới thiệu (about.html) =====
    Dùng chung biến màu, header, nút, thẻ game trong css/style.css (nạp trước file này). */
 
+/* Cố định nền tối kính cho Header trang con để Light mode không bị chìm chữ khi cuộn */
+.lux-header {
+  background: rgba(10, 15, 26, 0.88);
+  border-bottom-color: rgba(201, 164, 92, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.lux-header.scrolled {
+  background: rgba(10, 15, 26, 0.96);
+  border-bottom-color: var(--line);
+}
+
 /* ===== Đầu trang con ===== */
 .lux-page-hero {
   position: relative;
@@ -150,8 +162,8 @@
 
 .lux-chip input:checked + span {
   border-color: transparent;
-  background: var(--metal);
-  color: var(--ink);
+  background: var(--metal-btn);
+  color: var(--on-metal);
   font-weight: 600;
 }
 

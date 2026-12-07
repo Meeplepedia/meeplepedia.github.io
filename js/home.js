@@ -12,7 +12,10 @@ function renderHero() {
   if (!slideBox || !caption || !dock || slides.length === 0) return;
 
   slideBox.innerHTML = slides
-    .map((game, index) => `<img src="${escapeHtml(game.banner)}" alt="" class="${index === 0 ? "active" : ""}">`)
+    .map((game, index) => {
+      const photo = game.banner || game.image;
+      return photo ? `<img src="${escapeHtml(photo)}" alt="" class="${index === 0 ? "active" : ""}">` : "";
+    })
     .join("");
 
   dock.innerHTML = slides
@@ -56,19 +59,6 @@ function renderHero() {
     showSlide(Number(btn.dataset.slideIndex));
     startAuto();
   });
-
-  const statsEl = document.getElementById("hero-stats");
-  if (statsEl) {
-    const withRules = GAMES.filter((game) => game.rulesSummary || game.rules).length;
-    const stats = [
-      [GAMES.length, "board game"],
-      [Object.keys(CATEGORIES).length, "thể loại"],
-      withRules ? [withRules, "game có luật"] : [COLLECTIONS.length, "bộ sưu tập"]
-    ];
-    statsEl.innerHTML = stats
-      .map(([number, label]) => `<li><strong class="metal-text">${number}</strong> ${label}</li>`)
-      .join("");
-  }
 }
 
 function setupHeroSearch() {
