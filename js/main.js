@@ -598,6 +598,26 @@ function setupHeader() {
   window.addEventListener("scroll", update, { passive: true });
 }
 
+// Nút tròn ở góc phải dưới: hiện khi đã cuộn xuống, bấm để về đầu trang
+function setupBackToTop() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "to-top";
+  button.setAttribute("aria-label", "Lên đầu trang");
+  button.title = "Lên đầu trang";
+  button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  document.body.appendChild(button);
+
+  const update = () => button.classList.toggle("visible", window.scrollY > 400);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+
+  button.addEventListener("click", () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+}
+
 // ===== Nền sáng / tối =====
 
 const THEME_ICONS = {
@@ -657,6 +677,7 @@ function setupMenu() {
 document.addEventListener("DOMContentLoaded", () => {
   setupMenu();
   setupHeader();
+  setupBackToTop();
   setupTheme();
   setupGamePreview();
 
