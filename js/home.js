@@ -536,8 +536,31 @@ function renderLuxCategories() {
   });
 }
 
+// 3 thẻ vàng ở Hero: nghiêng 3D và đổi vị trí ánh sáng theo con trỏ
+function setupGoldCards() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".gold-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const box = card.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width;
+      const y = (event.clientY - box.top) / box.height;
+      card.classList.add("is-active");
+      card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      card.style.setProperty("--ry", `${((x - 0.5) * 18).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${((0.5 - y) * 14).toFixed(2)}deg`);
+      card.style.setProperty("--glare", "1");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("is-active");
+      ["--mx", "--my", "--rx", "--ry", "--glare"].forEach((name) => card.style.removeProperty(name));
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderHero();
+  setupGoldCards();
   setupHeroSearch();
   renderShelf();
   setupMatcher();
