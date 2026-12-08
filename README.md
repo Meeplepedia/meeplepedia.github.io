@@ -39,17 +39,14 @@ Mở `index.html` bằng trình duyệt, hoặc dùng extension **Live Server** 
 │   ├── home.js         trang chủ
 │   ├── explore.js      bộ lọc, tìm kiếm trang Khám phá
 │   └── game.js         trang chi tiết
-├── assets/
-│   ├── meeple.svg      biểu tượng
-│   └── images/<stt>/   ảnh từng game, 2 loại:
-│       ├── <stt>.webp  ảnh bìa 600×800
-│       └── <stt>b.webp ảnh nền 1600×1000
-├── noi-dung/           nội dung game mỗi thành viên viết
-├── rulebooks/          luật tóm tắt mỗi thành viên viết
-└── docs/               file Excel danh sách game, slide báo cáo
+└── assets/
+    ├── meeple.svg      biểu tượng
+    └── images/<stt>/   ảnh từng game, 2 loại:
+        ├── <stt>.webp  ảnh bìa 600×800
+        └── <stt>b.webp ảnh nền 1600×1000
 ```
 
-`stt` là số thứ tự game trong `docs/boardgame.xlsx`; không đổi STT vì ảnh gắn theo STT.
+`stt` là số thứ tự định danh ảnh của từng game trong `js/games.js`; không đổi STT vì đường dẫn ảnh gắn theo STT.
 
 ## Nhóm thực hiện
 
