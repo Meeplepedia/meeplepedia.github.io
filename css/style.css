@@ -1592,7 +1592,7 @@ body.gm-open { overflow: hidden; }
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(96px, 10vw, 128px);
+  min-height: clamp(104px, 11vw, 140px);
   padding: 16px 12px;
   border-radius: 14px;
   overflow: hidden;
@@ -1655,7 +1655,7 @@ body.gm-open { overflow: hidden; }
   position: relative;
   z-index: 2;
   font-family: "Playfair Display", serif;
-  font-size: clamp(1.2rem, 2.1vw, 2rem);
+  font-size: clamp(1.45rem, 2.6vw, 2.5rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.03em;
@@ -1692,7 +1692,7 @@ body.gm-open { overflow: hidden; }
 @media (max-width: 720px) {
   .hero-holo-stage { gap: 8px; margin-top: 22px; }
   .gold-card { min-height: 84px; padding: 12px 6px; border-radius: 10px; }
-  .gold-card-text { font-size: clamp(0.92rem, 4vw, 1.2rem); letter-spacing: 0.01em; }
+  .gold-card-text { font-size: clamp(1.05rem, 4.6vw, 1.4rem); letter-spacing: 0.01em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
