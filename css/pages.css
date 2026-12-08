@@ -315,11 +315,16 @@
 .lux-team {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 16px;
   text-align: center;
 }
 
-.lux-team li { padding: 32px 16px; }
+.lux-team li {
+  padding: 32px 6px;
+  transition: transform 0.4s var(--ease);
+}
+
+.lux-team li:hover { transform: translateY(-4px); }
 
 /* Ảnh đại diện: chữ cái đầu trong vòng tròn viền kim loại */
 .lux-avatar {
@@ -337,12 +342,21 @@
     radial-gradient(circle, var(--ink-3) 60%, transparent 62%),
     conic-gradient(from 200deg, #8a6a2f, #fff4d6, #c9a45c, #6e5424, #f1dca5, #8a6a2f);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.lux-team li:hover .lux-avatar {
+  transform: scale(1.04);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    0 0 22px color-mix(in srgb, var(--gold) 38%, transparent);
 }
 
 .lux-team p {
   margin: 0;
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--mist);
 }
