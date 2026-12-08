@@ -35,3 +35,7 @@ docs/giao-viec-final.md
 docs/kich-ban-thuyet-trinh.md
 docs/Nhóm19_Bao_Cao_Tien_Do.pptx
 
+
+# Thư mục lưu trữ và file zip nộp bài (giữ cục bộ)
+archive/
+*.zip
